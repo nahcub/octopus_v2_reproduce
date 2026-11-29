@@ -354,6 +354,8 @@ CLAUDE.md 기준(공개 모델을 따른다)이면 정수가 맞지만, 바꾸�
 
   - 뺀 말투(howto·fragment)에서 ours 가 이미 거의 틀리지 않아 ours − S_all 차이가 5%p 미만 → 미리 정한 규칙대로 **판정 안 함**. howto 15%·fragment 5% 이상 거절 예측은 빗나감
   - ours 가 크게 깨진 건 form(`topic: ...`, `message type: ...` 같은 key: value 꼴) 하나. 거절 못 한 negative 35개 중 13개가 `get_trending_news`, 8개가 `send_text_message` 로 감 → 칸 이름 단어에 끌린 것으로 보임 (추정)
+  - 심화 분석 (2026-11-29, 결과를 본 뒤): 놓친 35개는 같은 원문을 다른 말투로 쓰면 거의 다 거절(orig 35/35) → 형태 탓. 함수·인자 이름과 겹치는지로는 설명 안 되고, key 에 `topic` 이 있을 때만 크게 깨짐 (24개 중 11개 거절 vs 나머지 89%).
+    fragment·nonnative 정확도는 대소문자 라벨·요약된 본문 때문에 모든 모델이 같이 틀리는 문항이 많아, 말투끼리 정확도 절대값은 비교하지 않는다
   - 해석 (추정): 어조만 바뀐 말투는 거절을 흔들지 못하고, 문장 구조와 겹치는 단어가 흔든다. 공식 210 의 낮은 점수는 질문형 말투만으로는 설명되지 않음
   - 자세한 표·분석은 EXPERIMENT_DESIGN.md 4.4절
 - **추가 실험 S_minus_form** (`notebooks/13_exp_S_form.ipynb`, 사후 선택): 차이가 큰 form 을 빼고 나머지 4개 말투로 학습 (`data/style/train_S_minus_form.jsonl`). 노트북 12 의 채점 결과는 재사용하고 이 모델만 학습·채점해 form 에서 메운 비율을 본다. 예측은 4.4절에 돌리기 전에 기록. 결과: 아직 없음
