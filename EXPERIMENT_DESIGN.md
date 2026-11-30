@@ -344,6 +344,13 @@ AUROC(irr) 는 ours form 0.994 를 빼면 모든 모델·말투에서 1.000. `*`
   - 사용자: (노트북 13 맨 위 칸에 적은 것을 여기에 옮김)
 - **보조로 볼 것** (2026-11-29 추가, S_minus_form 결과 보기 전, 위 심화 분석에서 나옴): form negative 중 key 에 `topic` 이 있는 24개의 거절 수 (ours 11, S_all 24).
   판정은 위 주 지표 그대로이고, 이건 "칸 이름 단어 하나에 끌림" 이 form 을 안 본 모델에도 남는지 보는 참고 숫자
+- **(참고) 우리 test 800 · 공식 210 채점** (2026-11-30 추가, 돌리기 전. 노트북 13 4절): S_all·S_minus_howto·S_minus_fragment·S_minus_form 을 ours·A00·OE 와 같은 절차로 채점
+  (greedy 생성 → 채점 → `<nexa_20>` 확률 → 우리 test 에서 정한 문턱값(positive recall 90%)을 공식 210 에 적용 → ours 와 짝지은 bootstrap)
+  - 공식 210 은 말투를 고를 때 오답을 본 셋이라 **참고용**. 실험 S 가설 판정에는 쓰지 않는다 (위 "말투 축" 설명, 8절)
+  - ours 기준: 우리 test positive 정확도 88.8%. 공식 210 엄격 정확도 69.0% (positive 67.5%), positive greedy 거절 17/200, 문턱값 적용 거절 65/200, AUROC 0.994
+  - Claude 예측 (확신 낮음): 우리 test positive 정확도는 ours 와 ±3%p 안. 공식 210 positive greedy 거절은 howto 를 배운 모델(S_all·S_minus_fragment·S_minus_form)에서 17 → 12 이하, S_minus_howto 는 그 사이.
+    엄격 정확도는 ours 와 ±5%p 안 (ours 공식 오답 다수가 인자 값 차이 33개라 말투로는 안 고쳐짐)
+  - 사용자 예측: (노트북 13 4절 맨 위 칸에 적은 것을 옮김)
 
 ## 5. 실험 B: 내용 (Q2)
 
@@ -452,3 +459,4 @@ negative 개수 2,000, 비율 50%, positive 고정. **바뀌는 건 negative 의
 | 2026-11-25 | 실험 S 결과 기록 (4.4절). 뺀 말투 howto·fragment 에서 ours 가 이미 거의 틀리지 않아(차이 5%p 미만) 판정 안 함. form 말투에서만 ours negative 거절 82.4% | 미리 정한 규칙대로. form 분석은 결과를 본 뒤 추가 |
 | 2026-11-25 | 실험 S 에 S_minus_form 추가 (사후 선택). `style_report` 판정에 positive 정확도 메운 비율 추가. 예측을 돌리기 전에 기록 | 4.4절 결과에서 차이가 5%p 넘은 말투가 form 하나뿐이라 원래 질문(일반화 vs 말투 암기)을 거기서 묻는다 |
 | 2026-11-29 | 실험 S 심화 분석 추가 (4.4절, 결과를 본 뒤): 짝지은 bootstrap 구간, p_irr 확신도, form 실패의 원문 짝 비교, 칸 이름 가설을 "`topic` 단어 하나" 로 좁힘, 말투별 정확도의 데이터 문제(대소문자·요약된 본문). S_minus_form 보조 지표로 `topic` key 24개 추가 (돌리기 전) | form 실패 원인을 더 좁히고, S_minus_form 결과를 읽을 기준을 미리 적어 두려고 |
+| 2026-11-30 | 노트북 13 에 4절 추가: 실험 S 모델 4개(S_all·S_minus_howto·S_minus_fragment·S_minus_form)를 우리 test 800·공식 210 으로 채점 (참고용). 예측을 돌리기 전에 기록 | 말투 test 만으로는 평소 문장 정확도와 공식 평가셋 결과를 몰라서 (사용자 요청). 공식 210 은 말투 선택에 쓴 셋이라 판정에는 안 씀 |

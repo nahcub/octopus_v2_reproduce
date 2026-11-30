@@ -77,6 +77,7 @@
   - [ ] (사후 선택) form 을 뺀 S_minus_form 학습으로 form 에서 일반화 확인 (`notebooks/13_exp_S_form.ipynb`)
     - [x] 학습 파일 빌드, `style_report` 에 form·정확도 판정 추가, 예측 기록 (4.4절)
     - [ ] Colab 학습 + 채점
+    - [ ] (참고) S 모델 4개를 우리 test 800 · 공식 210 으로 채점 (노트북 13 4절, 예측 4.4절)
     - [ ] 결과를 4.4절 예측과 비교해 README 에 정리
 - [ ] 학습 타깃에 `Function description` 을 붙이는 것 vs 안 붙이는 것 (논문은 붙이지만 효과를 따로 실험하지 않음)
 - [ ] negative 비율 (논문 1:1 vs 더 적게)
