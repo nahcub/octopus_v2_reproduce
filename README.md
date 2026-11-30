@@ -351,19 +351,55 @@ CLAUDE.md 기준(공개 모델을 따른다)이면 정수가 맞지만, 바꾸�
   가운데에 **ND (N+설명)** 를 둔다: ours 에서 함수 토큰만 함수 이름(JSON)으로 바꾼 모델 (`python -m src.train --format json --no-list --json-desc`)
   - 프롬프트·정답 뒤 `Function description` 은 ours 와 글자·토큰까지 같다 (train 4,000개 전체 확인). 생성은 ours 가 `<nexa_end>` 에서 멈추듯 JSON 뒤 빈 줄에서 멈춘다 (G 도 같은 규칙)
   - 비교: **ours vs G = 주 비교** (함수 토큰 모델만의 현상인가), 다르면 ours vs ND (새 토큰 때문인가) / ND vs G (설명을 보고 고르기 때문인가)
-  - 학습 조건은 ours 와 모두 같다 (설계 문서 4.5절 표). 최종 학습은 ours 와 같은 Colab A100 80GB.
-    GPU PC(A6000 48GB) 에서는 ours 조건(`adamw_torch`, batch 16)이 메모리에 안 들어가 코드 확인용으로만 쓴다
+  - 학습 조건은 ours 와 모두 같다 (설계 문서 4.5절 표). 장비만 다르다: ours 는 Colab A100 80GB (기존 결과), ND·G 는 GPU PC RTX A6000 48GB
+    (2026-11-26 바꿈, `--optim adamw_torch_fused`, batch 16 = 2×8, G 는 gradient checkpointing. 한계에 적음)
   - 작은 모델 확인: 학습 3 step → 생성 → 채점 → 거절 점수까지 돈다. 진짜 gemma-2b 로 빈 줄 멈춤 동작과 ND 학습 전 loss(1.449) 확인
 - 아래는 G 설명
 - **바꾸는 것: 출력 방식 하나.** 프롬프트에 함수 21개 JSON 스키마(BFCL·OpenAI 식)를 넣고, 정답을 `{"name": …, "arguments": {…}}` 로 학습. 거절은 `irrelevant_function` 을 목록 21번째로.
   새 토큰 없음. 나머지(gemma-2b, train 4,000, full FT, lr·epoch·batch 16, seed 0)는 ours 와 같다 (`src/general.py`, `python -m src.train --format json`)
-- 문장이 약 2,350 토큰(ours 의 약 21배)이라 batch 16 을 4×4 로 나눠 담고, loss 는 정답 자리만 출력층에 통과시켜 계산한다 (값은 같고 메모리만 줄어듦)
+- 문장이 약 2,350 토큰(ours 의 약 21배)이라 batch 16 을 나눠 담고 (A100 4×4, A6000 2×8), loss 는 정답 자리만 출력층에 통과시켜 계산한다 (값은 같고 메모리만 줄어듦)
 - **채점**: JSON 출력을 `<nexa_i>(…)<nexa_end>` 로 바꿔 기존 채점기 그대로. 거절 점수는 함수 이름 21개를 하나씩 넣어 본 확률 → 기존 `probs.jsonl` 형식이라 `refusal_metrics`·`negcat_report`·`style_report` 그대로.
   ours 는 전체 사전 기준 확률, G 는 21개 안의 확률이라 문턱값 숫자끼리는 비교하지 않는다
 - **설계·예측·판정 규칙**: EXPERIMENT_DESIGN.md 4.5절 (돌리기 전에 기록)
 - **랩탑 확인** (작은 무작위 모델, CPU): 학습 2 step → 생성 → 채점 → 거절 점수 → `refusal_metrics` 까지 돈다. 정답 자리만 계산한 loss 와 기본 loss 차이 1e-6,
   빠른 이름 점수(앞부분 한 번 + KV cache)와 느린 점수(21개 문장 각각) 차이 3e-6, 정답 JSON 7,140개를 바꾸면 data 의 `call` 과 글자까지 같음
-- **결과**: 아직 없음
+- **결과 (2026-11-30, seed 0 한 번, MASSIVE·BFCL 전)**
+  - 학습: ND 750 step 50분 (loss 0.61 → 0.0007), G 750 step 10시간 (평균 loss 0.034). 둘 다 A6000 한 장, 온도 82°C 넘으면 쉬게 함
+  - 차이의 95% 구간 = test 문항을 짝지어 다시 뽑는 bootstrap 1,000회 (seed 0). **구간이 0 을 포함하면 "차이가 있다고 말할 수 없다"**, 0 을 벗어나면 진짜 차이 (`*`)
+
+  | | ours (새 토큰 + 설명 외움) | ND (이름 + 설명 외움) | G (이름 + 설명 보고 고름) |
+  |---|---|---|---|
+  | dev 800 정답률 (positive / negative) | 94.3% (88.8% / 99.8%) | 94.4% (88.8% / 100%) | 94.5% (89.3% / 99.8%) |
+  | 공식 210 정답률 (positive) | 69.0% (67.5%) | 75.2% (74.0%) | 67.6% (66.0%) |
+  | ① 공식 210 positive 과잉 거절, greedy | 17 / 200 | 14 | 17 |
+  | ① 공식 210 positive 과잉 거절, dev 문턱값 | 65 / 200 | 55 | 70 |
+  | ② dev near-miss negative 거절 (smart_home·phone_settings·other_apps) | 149 / 150 | 150 | 149 |
+  | ③ 말투 test positive 과잉 거절, 말투 6개 중 최대 − 최소 | 3.1%p | 2.6%p | 1.0%p |
+  | ④ AUROC dev / 공식 | 1.000 / 0.994 | 1.000 / 0.997 | 1.000 / 0.999 |
+  | (판정 밖) 말투 test 양식체(form) negative 거절 | **82.4%** (164/199) | 94.0% | 91.5% |
+
+  | 판정 항목 (돌리기 전에 정함) | ours vs G (주 비교) | ours vs ND | ND vs G | 판정 |
+  |---|---|---|---|---|
+  | ① greedy 과잉 거절 | 0.0%p [−3.5, +3.5] | −1.5 [−4.5, +2.0] | +1.5 [−2.0, +4.5] | **공통** |
+  | ① dev 문턱값 과잉 거절 (pos_recall 차이) | −2.5%p [−9.0, +4.0] | +5.0 [−2.5, +12.0] | −7.5 [−14.0, −0.5] * | **공통** (주 비교 기준) |
+  | ② near-miss negative greedy 거절 | 0.0%p [−2.0, +1.3] | +0.7 [0.0, +2.0] | −0.7 [−2.0, 0.0] | **공통** |
+  | ③ 말투 의존 (최대 − 최소 10%p 이상?) | 셋 다 10%p 미만 | | | **말투 의존 없음** (세 모델 모두) |
+
+  - **결론 1 (판정 항목)**: 과잉 거절·near-miss 거절·말투 의존 모두 ours 와 G 의 차이가 없다 → **함수 토큰 모델만의 현상이 아니라 함수 호출 모델 공통.**
+    "토큰이라 더 심하다" 는 증거는 없다 (greedy 기준으로 토큰 모델이 더 심하다 해도 200개 중 7개 이내, 구간 위쪽 끝).
+    Claude 예측("G 는 설명을 보니 공식 positive 를 덜 거절한다", ① 다르다)은 빗나감. ②·③ 공통, AUROC 0.99 이상 예측은 맞음
+  - **결론 2 (탐색적 발견, 결과를 보고 찾음)**: 양식체 negative 를 **ours 만 덜 거절한다.**
+    G − ours +9.0%p [+4.0, +14.6] *, ND − ours +11.6%p [+6.0, +17.1] *, G − ND −2.5%p [−6.0, +1.0].
+    ours 와 ND 는 **정답 기호만** 다르다 (설명을 정답 뒤에 외우는 것까지 같음) → 차이는 "뜻 없는 새 토큰 `<nexa_i>` vs Gemma 가 이미 아는 단어로 된 함수 이름" 에서 온다. 설명을 입력에서 보는지(ND vs G)는 상관없었다
+    - ND·G 는 거절하고 ours 만 못 거절한 22개: 대부분 `topic: …; question: …` 꼴이고 ours 는 `get_trending_news`(`<nexa_1>`)를 불렀다. **같은 문장의 원문(orig)은 ours 도 22개 모두 거절**
+    - 해석 (추정): 새 토큰은 처음에 뜻이 없어 train 의 겉모양 단서("topic" ↔ 뉴스 검색 query)를 배웠고, 이름 `get_trending_news` 는 원래 아는 단어라 "뉴스 요청인가" 를 의미로 가렸을 수 있다. 원인 증명은 아님
+    - 주의: 판정 항목이 아니다. 말투 6개 × positive/negative 를 본 뒤 가장 눈에 띈 칸이라 우연일 수 있다 → MASSIVE·BFCL 전에 가설로 적어 둠 (설계 문서 4.5절), 거기서 다시 나와야 주장한다.
+      다른 말투의 negative 거절은 세 모델 모두 97% 이상이라 "토큰 모델은 거절을 못 한다" 로 넓히면 안 된다
+  - **dev 문턱값 주의**: ND·G 는 dev 가 너무 쉬워 문턱값이 1e-12 로 잡힘 (positive 의 거절 점수가 거의 0) → 문턱값 거절 수는 작은 점수 차이에 크게 흔들린다. ND vs G 의 −7.5%p 도 이 때문일 수 있다
+  - **한계**: seed 0 한 번, JSON 형식 하나, ours 와 ND·G 의 장비·옵티마이저 구현이 다름 (계산 오차 수준, 추정), 공식 210 은 참고용
+  - **재현**: 결과 `runs/eval{,_official,/style}/{ours,ND,G}/` (git 제외, ours 는 Colab 결과를 받아 옴), 비교 `runs/eval/compare3/`
+    (`refusal_metrics`·`negcat_report`·`style_report` 출력, 판정 밖 짝지은 비교 스크립트 `greedy_boot.py`·`form_negative_boot.txt`)
+  - **남은 것**: MASSIVE·BFCL 최종 채점 (사람 정답지 검수 뒤, 세 모델 모두 한 번). 권장: "topic" 단어를 바꾼 양식체 negative 로 결론 2 원인 확인, seed 1·2
 
 ## 이후 연구 (2부, 별도 저장소)
 2026-11-19 부터 함수 목록을 바꾼 통제 실험은 `../tool_calling_project` 에서 한다 (코드는 이 저장소 커밋 `8a00257` 에서 복사).

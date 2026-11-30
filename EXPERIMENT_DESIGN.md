@@ -368,6 +368,27 @@ ours ──────────────▶ ND ────────�
   Windows 드라이버가 VRAM 이 넘치면 시스템 RAM 으로 넘겨 매우 느려지므로 `torch.cuda.set_per_process_memory_fraction(0.97)` 로 한도를 건다 (스크립트 `runs/logs/run_local.sh`, git 제외).
   A6000 30 step 시험: ND 계열 약 1.7초/step → 750 step 약 25분, G 42초/step (최대 43.3 GiB) → 약 9시간. `--save-steps` 로 중간 저장 (ND 250, G 50 step 마다, 최근 1개만, 약 30GB), 끊기면 `--resume` 으로 이어서 (논문에 없는 추가).
   2026-11-26 ND·G 를 GPU 두 장에서 동시에 돌리다 GPU 1 이 "GPU is lost" 로 떨어짐 (G 11 step 째) → 재부팅 뒤 GPU 0 한 장으로 ND → G 차례로 (`runs/logs/run_all.sh`)
+- **결과 (2026-11-30, dev·공식 210·말투 test. 표 전체는 README 실험 G·ND 절, 출력은 `runs/eval/compare3/`)**
+  - 확인용 dev 정확도 (positive / negative): ours 88.8% / 99.8%, ND 88.8% / 100%, G 89.3% / 99.8% → 학습이 덜 된 모델 없음
+  - 판정 (ours vs G 의 짝지은 bootstrap 95% 구간)
+    1. 공식 210 positive 과잉 거절: greedy ours 17 / ND 14 / G 17, G − ours 0.0%p [−3.5, +3.5]. dev 문턱값 적용 65 / 55 / 70, G − ours −2.5%p [−9.0, +4.0] → **공통**
+    2. dev near-miss negative (smart_home·phone_settings·other_apps 150개) greedy 거절 149 / 150 / 149, G − ours 0.0%p [−2.0, +1.3] → **공통**
+    3. 말투 test positive 거절률 최대 − 최소: 3.1 / 2.6 / 1.0%p → 셋 다 10%p 미만, **말투 의존 없음**
+    4. AUROC dev 1.000 / 1.000 / 1.000, 공식 0.994 / 0.997 / 0.999
+  - "다르다" 인 항목이 없어 원인 나누기(ours vs ND, ND vs G)는 규칙상 필요 없음. 참고로 ND vs G 의 공식 dev 문턱값 pos_recall −7.5%p [−14.0, −0.5] 는 구간이 0 을 벗어났지만
+    ND·G 의 dev 문턱값이 1e-12 (dev positive 의 거절 점수가 거의 0) 라 흔들리기 쉬운 숫자이고 주 비교가 아니다
+  - Claude 예측: 1 "다르다" 는 빗나감 (공통). 2·3 공통, AUROC 0.99 이상은 맞음
+- **탐색적 발견 (결과를 본 뒤 찾음, 판정 항목 아님)**: 말투 test 의 양식체(form) negative 199개 greedy 거절 ours 164 (82.4%) / ND 187 (94.0%) / G 182 (91.5%).
+  G − ours +9.0%p [+4.0, +14.6], ND − ours +11.6%p [+6.0, +17.1], G − ND −2.5%p [−6.0, +1.0] (같은 bootstrap, `runs/eval/compare3/form_negative_boot.txt`).
+  위 판정 규칙을 그대로 대면 원인은 "새 토큰 때문" (ours 와 ND 는 정답 기호만 다르다).
+  ND·G 는 거절하고 ours 만 못 거절한 22개는 대부분 `topic: …; question: …` 꼴이고 ours 는 `get_trending_news`(`<nexa_1>`) 를 불렀다. 같은 문장의 원문(orig)은 ours 가 22개 모두 거절.
+  말투 6개 × positive/negative 칸을 다 본 뒤 가장 눈에 띈 칸이라 우연일 수 있다. 다른 말투의 negative 거절은 세 모델 모두 97% 이상
+- **MASSIVE·BFCL 전에 적어 두는 가설 H-tok (2026-11-30, 두 세트 모두 세 모델 결과를 보기 전)**
+  - 가설: 함수 토큰 모델(ours)은 함수 이름을 출력하는 모델(ND·G)보다 **negative 를 덜 거절한다** (함수를 잘못 부른다). 원인은 새 토큰 (ours vs ND 차이 있음, ND vs G 차이 없음)
+  - 시험: MASSIVE·BFCL negative 의 greedy 거절률. 짝지은 bootstrap 95% 구간 (1,000회, seed 0) 으로 ND − ours, G − ours, G − ND
+  - 판정: ND − ours 와 G − ours 가 둘 다 0 보다 크면 (구간이 0 을 포함하지 않으면) **지지**. 둘 다 0 을 포함하면 **지지 안 됨** (양식체 결과는 우연이었을 수 있음으로 보고). 하나만이면 "부분 지지" 로 그대로 적는다
+  - 해석 (추정, 시험하지 않음): 새 토큰은 처음에 뜻이 없어 train 의 겉모양 단서("topic" ↔ 뉴스 검색)를 배우고, 이름은 Gemma 가 원래 아는 단어라 요청의 의미로 가린다
+  - 원인 확인용 추가 실험 (선택, 논문에 없는 추가): 양식체 negative 의 `topic` 을 다른 말로 바꾸거나 지워 ours 를 다시 채점. 바꾸면 거절하면 겉모양 단서 해석을 지지
 
 ## 5. 실험 B: 내용 (Q2)
 
@@ -476,3 +497,5 @@ negative 개수 2,000, 비율 50%, positive 고정. **바뀌는 건 negative 의
 | 2026-11-25 | 실험 G 추가 (4.5절): 함수 토큰 대신 JSON 출력 일반 모델. 코드 `src/general.py`, `src/train.py --format json`, 노트북 13. 판정 규칙·예측을 돌리기 전에 기록 | 논문 주장의 범위(함수 토큰 특유 vs 함수 호출 모델 공통)를 정하려고. 기준 모델 학습 방식은 full FT 로 확인 (2절 표의 "LoRA" 표기와 실제 학습이 달라 확인함) |
 | 2026-11-25 | 실험 ND (N+설명) 추가, 4.5절을 ours·ND·G 3모델 비교로: ND = ours 에서 함수 토큰만 함수 이름(JSON)으로 바꿈 (`--format json --no-list --json-desc`). 판정은 ours vs G 를 주 비교로 두고 "다르다" 일 때 ours vs ND, ND vs G 로 원인을 나눔. ND·G 생성은 JSON 뒤 빈 줄에서 멈춤. 통제 조건 표 추가 | G 하나로는 토큰 vs 이름과 설명 외우기 vs 보고 고르기를 못 가른다. 어떤 모델도 학습·채점하기 전의 변경 |
 | 2026-11-26 | ND·G 학습 장비를 Colab A100 → GPU PC A6000 으로, 옵티마이저 `adamw_torch_fused` (A6000 에서 `adamw_torch` 는 OOM). ours 는 A100 결과 그대로. `src/train.py` 에 `--save-steps`·`--resume` 추가 (중간 저장·이어서 학습) | 정답률을 보는 실험이라 장비 차이는 계산 오차 수준으로 보고 한계에 적음 |
+| 2026-11-30 | 실험 G·ND 결과 기록 (4.5절, dev·공식 210·말투 test). 판정 항목 1~3 모두 "공통" | 돌리기 전에 정한 규칙대로. ours 결과는 Colab 결과 파일을 받아 옴 |
+| 2026-11-30 | **결과를 본 뒤** 탐색적 발견(양식체 negative 를 ours 만 덜 거절) 기록, MASSIVE·BFCL 용 가설 H-tok 과 판정 규칙 추가 (4.5절) | 판정 항목이 아닌 칸에서 찾은 차이라, 처음 보는 MASSIVE·BFCL 로 확인하려고. MASSIVE·BFCL 의 ND·G 결과는 아직 안 봄 (ours 의 MASSIVE 는 2026-11-18 에 봤음) |
