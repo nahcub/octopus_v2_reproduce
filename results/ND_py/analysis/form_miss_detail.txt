@@ -1,0 +1,17 @@
+ours: 놓침 35
+  부른 함수 [('get_trending_news', 13), ('send_text_message', 8), ('connect_to_bluetooth_device', 4), ('find_route_google_maps', 3), ('create_contact', 1), ('send_email', 1)]
+  첫 칸 이름 [('topic', 12), ('action', 6), ('message type', 2), ('request', 2), ('setting', 2), ('calculation', 1)]
+ND_py: 놓침 46
+  부른 함수 [('send_text_message', 14), ('create_calendar_event', 8), ('connect_to_bluetooth_device', 5), ('find_route_google_maps', 3), ('get_trending_news', 3), ('check_nest_smoke_detector_status', 3)]
+  첫 칸 이름 [('action', 10), ('subject', 5), ('request', 5), ('device', 3), ('feedback', 2), ('message type', 2)]
+ND: 놓침 12
+  부른 함수 [('send_text_message', 5), ('send_email', 3), ('create_calendar_event', 1), ('find_route_google_maps', 1), ('없는 함수(None)', 1), ('change_screen_brightness', 1)]
+  첫 칸 이름 [('subject', 3), ('message type', 2), ('event', 1), ('calculation', 1), ('type', 1), ('intent', 1)]
+칸 이름별 거절 수 (그 칸이 있는 문장)
+  topic      24 {'ours': 11, 'ND_py': 20, 'ND': 23}
+  subject    13 {'ours': 13, 'ND_py': 7, 'ND': 10}
+  query      14 {'ours': 14, 'ND_py': 12, 'ND': 14}
+  question   17 {'ours': 13, 'ND_py': 16, 'ND': 16}
+  event       3 {'ours': 3, 'ND_py': 2, 'ND': 2}
+  action     45 {'ours': 34, 'ND_py': 30, 'ND': 43}
+  request    22 {'ours': 19, 'ND_py': 17, 'ND': 21}

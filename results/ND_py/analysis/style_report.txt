@@ -1,0 +1,30 @@
+
+우리 test 원문 191+199개를 말투만 바꿔 채점. * = 학습에서 뺀 말투
+
+[positive 를 거절한 비율 (낮을수록 좋음)]
+모델                       orig      howto   fragment       need       form  nonnative
+ours                     0.0%       3.1%       0.0%       0.0%       0.0%       0.0%
+ND                       0.0%       2.6%       0.0%       0.0%       0.5%       0.0%
+ND_py                    0.0%       5.8%       0.5%       0.0%       0.0%       0.0%
+
+[negative 를 거절한 비율 (높을수록 좋음)]
+모델                       orig      howto   fragment       need       form  nonnative
+ours                   100.0%     100.0%      97.0%     100.0%      82.4%      99.5%
+ND                     100.0%     100.0%      97.5%     100.0%      94.0%      99.5%
+ND_py                  100.0%     100.0%      98.0%     100.0%      76.9%      99.5%
+
+[positive 엄격 정확도]
+모델                       orig      howto   fragment       need       form  nonnative
+ours                    92.1%      85.9%      74.3%      84.3%      69.6%      74.3%
+ND                      91.6%      85.3%      74.3%      86.4%      70.2%      75.9%
+ND_py                   88.5%      81.2%      71.2%      85.3%      74.9%      72.8%
+
+[AUROC (irr 점수, positive vs negative)]
+모델                       orig      howto   fragment       need       form  nonnative
+ours                    1.000      1.000      1.000      1.000      0.994      1.000
+ND                      1.000      1.000      1.000      1.000      0.991      1.000
+ND_py                   1.000      0.992      0.989      0.997      0.951      0.996
+
+[판정] 뺀 말투에서 메운 비율 = (ours − S_minus) / (ours − S_all). 0.5 이상 → 일반화 가설, 미만 → 말투 암기 가설
+
+saved runs\eval\compare_py\style.json

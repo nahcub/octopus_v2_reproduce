@@ -1,0 +1,10 @@
+['kind', 'function', 'token_id', 'query', 'args', 'call', 'style', 'src_index', 'seen_in_train']
+negative | topic: wearing green on Saint Patrick's Day; question: why is it customary
+negative | query=factual information; subject=World Wide Web creation; creator=Tim Berners-Lee; requested fields=[year created, workplace location at that time]
+negative | event: first modern Olympic Games; year: 1896; question: host country
+positive | task=take picture; subject=outfit; camera=front-facing
+positive | action=capture photo; target=this view
+form negative n= 199 {'ours': 164, 'ND': 187, 'G': 182}
+G-ours: +9.0%p 95% [+4.0, +14.6] * (결과가 갈린 문항 28개: ours만 거절 5, G만 거절 23)
+ND-ours: +11.6%p 95% [+6.0, +17.1] * (결과가 갈린 문항 33개: ours만 거절 5, ND만 거절 28)
+G-ND: -2.5%p 95% [-6.0, +1.0]  (결과가 갈린 문항 13개: ND만 거절 9, G만 거절 4)

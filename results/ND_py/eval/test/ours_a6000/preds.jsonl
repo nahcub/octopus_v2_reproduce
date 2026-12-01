@@ -1,0 +1,800 @@
+{"index": 0, "query": "Capture an image using front camera.", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2839}
+{"index": 1, "query": "Could you snap a picture of my outfit using the front-facing camera?", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2101}
+{"index": 2, "query": "Can you snap a photo using the back camera?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.3237}
+{"index": 3, "query": "Could you take a quick selfie for me with the front camera?", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2488}
+{"index": 4, "query": "Shoot a photo of this view.", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.3474}
+{"index": 5, "query": "Would you mind snapping a photo with the rear lens, please?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2863}
+{"index": 6, "query": "Could you please use the back camera to take a photo of this document?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2415}
+{"index": 7, "query": "Take a photo with the front camera.", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2083}
+{"index": 8, "query": "Would you be so kind as to capture a photo using the rear camera?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2095}
+{"index": 9, "query": "Take a quick selfie right now.", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2102}
+{"index": 10, "query": "Please switch to the front camera and take a picture of us.", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2092}
+{"index": 11, "query": "Snap a photo with the back camera.", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2088}
+{"index": 12, "query": "Can you shoot a photo for me real quick?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2085}
+{"index": 13, "query": "Can you capture a shot of this view with the rear camera?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2646}
+{"index": 14, "query": "Could you please take a quick picture using the front camera?", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2913}
+{"index": 15, "query": "Could you capture an image using the rear camera?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2093}
+{"index": 16, "query": "Capture a photo with front camera.", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2076}
+{"index": 17, "query": "Please take a quick selfie using the front camera so I can check my hair.", "output": " <nexa_0>('front')<nexa_end>", "new_tokens": 6, "latency_s": 0.2193}
+{"index": 18, "query": "Could you take a picture right now?", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2094}
+{"index": 19, "query": "Snap a picture using the back camera.", "output": " <nexa_0>('back')<nexa_end>", "new_tokens": 6, "latency_s": 0.2079}
+{"index": 20, "query": "I'm thinking about reorganizing my stock portfolio before the market opens tomorrow, so show me the trending financial news about electric vehicle manufacturers.", "output": " <nexa_1>('electric vehicle manufacturers', 'en')<nexa_end>", "new_tokens": 11, "latency_s": 0.4102}
+{"index": 21, "query": "Fetch trending basketball headlines right now.", "output": " <nexa_1>('basketball', 'en')<nexa_end>", "new_tokens": 9, "latency_s": 0.3378}
+{"index": 22, "query": "Show me what's buzzing right now regarding electric vehicles.", "output": " <nexa_1>('electric vehicles', 'en')<nexa_end>", "new_tokens": 10, "latency_s": 0.3575}
+{"index": 23, "query": "Find me trending articles on the Champions League in Spanish.", "output": " <nexa_1>('Champions League', 'es')<nexa_end>", "new_tokens": 10, "latency_s": 0.3795}
+{"index": 24, "query": "Search for trending news articles covering the national elections in German.", "output": " <nexa_1>('national elections', 'de')<nexa_end>", "new_tokens": 10, "latency_s": 0.3509}
+{"index": 25, "query": "What are the top trending stories right now about cybersecurity breaches?", "output": " <nexa_1>('cybersecurity breaches', 'en')<nexa_end>", "new_tokens": 11, "latency_s": 0.3742}
+{"index": 26, "query": "We are planning an overseas vacation to Japan later this year and want to keep tabs on their currency fluctuations. Please find the trending news stories covering the Japanese yen exchange rate.", "output": " <nexa_1>('Japanese yen exchange rate', 'en')<nexa_end>", "new_tokens": 12, "latency_s": 0.4547}
+{"index": 27, "query": "I'm working on a market research report regarding generative artificial intelligence for my team, so could you fetch the current trending news articles about AI startups?", "output": " <nexa_1>('AI startups', 'en')<nexa_end>", "new_tokens": 10, "latency_s": 0.3545}
+{"index": 28, "query": "My Italian friend and I were debating recent film festival winners over dinner, so look up the latest trending entertainment news regarding the Venice Film Festival in Italian.", "output": " <nexa_1>('Venice Film Festival', 'it')<nexa_end>", "new_tokens": 11, "latency_s": 0.5277}
+{"index": 29, "query": "Look up top trending news on the stock market in French, please.", "output": " <nexa_1>('stock market', 'fr')<nexa_end>", "new_tokens": 10, "latency_s": 0.3443}
+{"index": 30, "query": "Search trending cybersecurity headlines.", "output": " <nexa_1>('cybersecurity', 'en')<nexa_end>", "new_tokens": 10, "latency_s": 0.3415}
+{"index": 31, "query": "I'm practicing my German comprehension this evening and love following international space missions. Find me the trending news headlines about the Artemis moon mission in German.", "output": " <nexa_1>('NASA space mission', 'de')<nexa_end>", "new_tokens": 11, "latency_s": 0.4296}
+{"index": 32, "query": "Show trending artificial intelligence news in French.", "output": " <nexa_1>('artificial intelligence', 'fr')<nexa_end>", "new_tokens": 10, "latency_s": 0.3461}
+{"index": 33, "query": "Can you pull up trending news stories about the Mars rover mission?", "output": " <nexa_1>('Mars rover mission', 'en')<nexa_end>", "new_tokens": 11, "latency_s": 0.3776}
+{"index": 34, "query": "What's trending in local Tokyo earthquake updates in Japanese?", "output": " <nexa_1>('local Tokyo earthquake', 'ja')<nexa_end>", "new_tokens": 11, "latency_s": 0.3768}
+{"index": 35, "query": "Get trending European football news in Italian.", "output": " <nexa_1>('European football', 'it')<nexa_end>", "new_tokens": 10, "latency_s": 0.3432}
+{"index": 36, "query": "Find trending movie industry updates in Spanish.", "output": " <nexa_1>('movie industry', 'es')<nexa_end>", "new_tokens": 10, "latency_s": 0.3442}
+{"index": 37, "query": "Look up trending climate change articles.", "output": " <nexa_1>('climate change', 'en')<nexa_end>", "new_tokens": 10, "latency_s": 0.3448}
+{"index": 38, "query": "Any trending headlines today about Hollywood celebrity gossip?", "output": " <nexa_1>('Hollywood celebrity gossip', 'en')<nexa_end>", "new_tokens": 11, "latency_s": 0.3788}
+{"index": 39, "query": "Pull trending electric vehicle news in Japanese.", "output": " <nexa_1>('electric vehicle', 'ja')<nexa_end>", "new_tokens": 10, "latency_s": 0.3989}
+{"index": 40, "query": "We are planning a ski trip near Salt Lake City pretty soon and want to see the weather forecast to check if snow conditions will be good.", "output": " <nexa_2>('Salt Lake City')<nexa_end>", "new_tokens": 8, "latency_s": 0.3283}
+{"index": 41, "query": "vancouver forecast this week", "output": " <nexa_2>('vancouver')<nexa_end>", "new_tokens": 7, "latency_s": 0.2935}
+{"index": 42, "query": "We're organizing an outdoor tour around Casablanca in a few days and need to check what the weather forecast looks like before finalizing our route.", "output": " <nexa_2>('Casablanca')<nexa_end>", "new_tokens": 7, "latency_s": 0.2576}
+{"index": 43, "query": "My flight to Sao Paulo leaves on Thursday and I'm hoping to spend time at the street markets, so please fetch the weather forecast for my trip.", "output": " <nexa_2>('Sao Paulo')<nexa_end>", "new_tokens": 7, "latency_s": 0.2414}
+{"index": 44, "query": "Could you check the weather forecast for Bogota? I'm attending an open-air wedding there soon and want to prepare in advance.", "output": " <nexa_2>('Bogota')<nexa_end>", "new_tokens": 7, "latency_s": 0.2411}
+{"index": 45, "query": "Can you get the weather forecast for Valencia? I'm hoping to spend some time relaxing on the beach later this week if it's not raining.", "output": " <nexa_2>('Valencia')<nexa_end>", "new_tokens": 6, "latency_s": 0.2079}
+{"index": 46, "query": "We are planning an outdoor sightseeing tour around Cape Town with the family in a few days, so please check what the weather forecast looks like there.", "output": " <nexa_2>('Cape Town')<nexa_end>", "new_tokens": 7, "latency_s": 0.2433}
+{"index": 47, "query": "I have an upcoming business conference scheduled in Busan, so please bring up the weather forecast so I know what clothes to bring.", "output": " <nexa_2>('Busom')<nexa_end>", "new_tokens": 7, "latency_s": 0.2519}
+{"index": 48, "query": "We are renting a campervan to explore the coastal trails near Perth soon, so look up the weather forecast there so we know what conditions to expect.", "output": " <nexa_2>('Perth')<nexa_end>", "new_tokens": 6, "latency_s": 0.249}
+{"index": 49, "query": "edinburgh weather forecast", "output": " <nexa_2>('edinburgh')<nexa_end>", "new_tokens": 7, "latency_s": 0.2496}
+{"index": 50, "query": "forecast sao paulo", "output": " <nexa_2>('sao paulo')<nexa_end>", "new_tokens": 7, "latency_s": 0.2421}
+{"index": 51, "query": "My flight to Warsaw leaves in a couple of days and I want to see the weather forecast to know whether I should pack a heavy winter coat.", "output": " <nexa_2>('Warsaw')<nexa_end>", "new_tokens": 6, "latency_s": 0.2086}
+{"index": 52, "query": "I'm packing my bags for a family trip to Florence next week, so could you show me the upcoming weather forecast there?", "output": " <nexa_2>('Florence')<nexa_end>", "new_tokens": 6, "latency_s": 0.2692}
+{"index": 53, "query": "new york weather forecast please", "output": " <nexa_2>('york')<nexa_end>", "new_tokens": 6, "latency_s": 0.247}
+{"index": 54, "query": "We're hosting international clients in Bucharest towards the end of the week, so check the weather forecast so we can choose between indoor or outdoor dinner venues.", "output": " <nexa_2>('Bucharest')<nexa_end>", "new_tokens": 7, "latency_s": 0.2447}
+{"index": 55, "query": "My sister and I want to organize a weekend picnic at a park in Oslo, so pull up the upcoming weather forecast to see if it will stay dry.", "output": " <nexa_2>('Oslo')<nexa_end>", "new_tokens": 6, "latency_s": 0.2326}
+{"index": 56, "query": "casablanca upcoming weather", "output": " <nexa_2>('casablanca')<nexa_end>", "new_tokens": 7, "latency_s": 0.3142}
+{"index": 57, "query": "I have a photo walk scheduled across downtown Vancouver over the coming days, so can you get the weather forecast to tell me if I should expect rain?", "output": " <nexa_2>('Vancouver')<nexa_end>", "new_tokens": 6, "latency_s": 0.2101}
+{"index": 58, "query": "I'm participating in an outdoor food festival in Kuala Lumpur this weekend, so find the weather forecast so I can prepare an umbrella if needed.", "output": " <nexa_2>('Kuala Lumpur')<nexa_end>", "new_tokens": 8, "latency_s": 0.2831}
+{"index": 59, "query": "I'm traveling to Doha for a layover and sightseeing trip, so let me know the weather forecast to see how hot it's going to be.", "output": " <nexa_2>('Doha')<nexa_end>", "new_tokens": 6, "latency_s": 0.2184}
+{"index": 60, "query": "Would you please email info@artgallerybistro.com with the subject line 'Table Reservation for Friday' asking if they have a table for four available at half past seven?", "output": " <nexa_3>('info@artgallerybistro.com', 'Table Reservation for Friday', 'Do you have a table for four available at half past seven?')<nexa_end>", "new_tokens": 33, "latency_s": 1.3673}
+{"index": 61, "query": "Could you please write an email to landlordservices@rentals.com with the subject 'Kitchen Sink Leak' stating that the pipe under the sink started leaking this morning and needs maintenance?", "output": " <nexa_3>('landlordservices@rentals.com', 'Kitchen Sink Leak', 'The pipe under the sink started leaking this morning and needs maintenance.')<nexa_end>", "new_tokens": 32, "latency_s": 1.0952}
+{"index": 62, "query": "Email boss@company.com subject Update saying I'm sick.", "output": " <nexa_3>('boss@company.com', 'Update', \"I'm sick.\")<nexa_end>", "new_tokens": 19, "latency_s": 0.6723}
+{"index": 63, "query": "Send art@gallery.org titled Inquiry saying prices please.", "output": " <nexa_3>('art@gallery.org', 'Inquiry', 'prices please.')<nexa_end>", "new_tokens": 17, "latency_s": 0.5897}
+{"index": 64, "query": "My boss asked for my PTO request in writing so HR can process it properly. Send an email to j.martinez@techcorp.com with the subject 'Paid Time Off Request - July' stating that I would like to request leave starting Monday, July 14th through Friday, July 18th for my annual family vacation.", "output": " <nexa_3>('j.martinez@techcorp.com', 'Paid Time Off Request - July', 'I would like to request leave starting Monday, July 14th through Friday, July 18th for my annual family vacation.')<nexa_end>", "new_tokens": 51, "latency_s": 1.8747}
+{"index": 65, "query": "I completely forgot to turn in my homework yesterday, so I need to email professor.harrison@stateu.edu right away. Set the subject as 'Assignment 3 Submission - Sarah Jenkins' and write the body as 'Dear Professor Harrison, I apologize for the delay. I ran into technical issues last night and have attached my complete lab report for grading.'", "output": " <nexa_3>('professor.harrison@stateu.edu', 'Assignment 3 Submission - Sarah Jenkins', 'Dear Professor Harrison, I apologize for the delay. I ran into technical issues last night and have attached my complete lab report for grading.')<nexa_end>", "new_tokens": 51, "latency_s": 1.8527}
+{"index": 66, "query": "My sister needs the recipe for Grandma's lemon drizzle cake before tonight's dinner party. Please send an email to emily_baker92@gmail.com with the subject 'Grandma's lemon drizzle recipe' and write out 'Hey Emily, here is the secret: mix 225 grams of butter with 225 grams of caster sugar, fold in 4 eggs, and don't forget the zest of two whole lemons! Love you.'", "output": " <nexa_3>('emily_baker92@gmail.com', 'Grandma's lemon drizzle recipe', \"Hey Emily, here is the secret: mix 225 grams of butter with 225 grams of caster sugar, fold in 4 eggs, and don't forget the zest of two whole lemons!\")<nexa_end>", "new_tokens": 67, "latency_s": 2.6167}
+{"index": 67, "query": "I want to check in on the status of my vehicle repair because the shop was supposed to finish it by noon today. Please send an email to service@baysideauto.net titled 'Status update on 2018 Honda Civic' asking if the brake pad replacement is complete and whether I can come pick it up around 4:30 pm.", "output": " <nexa_3>('service@baysideauto.net', 'Status update on 2018 Honda Civic', 'Can the brake pad replacement be complete and can I come pick it up around 4:30 pm?')<nexa_end>", "new_tokens": 47, "latency_s": 1.9906}
+{"index": 68, "query": "Email mom@family.org titled Travel saying arrived safely.", "output": " <nexa_3>('mom@family.org', 'Travel', 'arrived safely.')<nexa_end>", "new_tokens": 17, "latency_s": 0.5955}
+{"index": 69, "query": "Could you please send an email to manager@examplecorp.com with the subject 'Quarterly Budget Review' stating that the final spreadsheet is attached and ready for discussion tomorrow at 10 am?", "output": " <nexa_3>('manager@examplecorp.com', 'Quarterly Budget Review', 'The final spreadsheet is attached and ready for discussion tomorrow at 10 am.')<nexa_end>", "new_tokens": 33, "latency_s": 1.1171}
+{"index": 70, "query": "Could you send an email to david_miller92@gmail.com with the subject 'Weekend Hiking Trip' saying that we should meet at the trailhead parking lot at 7 am this Saturday?", "output": " <nexa_3>('david_miller92@gmail.com', 'Weekend Hiking Trip', 'We should meet at the trailhead parking lot at 7 am this Saturday.')<nexa_end>", "new_tokens": 36, "latency_s": 1.2987}
+{"index": 71, "query": "I would appreciate it if you could write an email to support@cloudstorage.io titled 'Billing Inquiry' explaining that I was charged twice for my subscription this month.", "output": " <nexa_3>('support@cloudstorage.io', 'Billing Inquiry', 'I was charged twice for my subscription this month.')<nexa_end>", "new_tokens": 26, "latency_s": 0.9316}
+{"index": 72, "query": "Mail bob@web.com subject Dinner saying eight pm.", "output": " <nexa_3>('bob@web.com', 'Dinner', '2020-01-00-16-00', '2020-01-00-16-00')<nexa_end>", "new_tokens": 49, "latency_s": 1.8985}
+{"index": 73, "query": "I promised my client I'd follow up right after our call about the branding refresh. Can you send an email to claire.m@sunrisestudios.io titled 'Recap of our kickoff meeting' stating that it was great chatting today and that our team will send over the initial mood boards by next Friday?", "output": " <nexa_3>('claire.m@sunrisestudios.io', 'Recap of our kickoff meeting', 'It was great chatting today and that our team will send over the initial mood boards by next Friday.')<nexa_end>", "new_tokens": 43, "latency_s": 1.5157}
+{"index": 74, "query": "I need to inform the community board about my dog walking schedule change since school started back up. Can you send an email to neighbors@oakridgehoa.com with the subject 'Dog walking availability update' letting everyone know that I am now only available for morning walks between seven and eight in the morning on weekdays?", "output": " <nexa_3>('neighbors@oakridgehoa.com', 'Dog walking availability update', 'I am now only available for morning walks between seven and eight in the morning on weekdays.')<nexa_end>", "new_tokens": 37, "latency_s": 1.6316}
+{"index": 75, "query": "Send sales@cars.com titled Quote saying send brochure.", "output": " <nexa_3>('sales@cars.com', 'Quote', 'Send brochure.')<nexa_end>", "new_tokens": 17, "latency_s": 0.8028}
+{"index": 76, "query": "Mail support@app.io subject Bug saying login failed.", "output": " <nexa_3>('support@app.io', 'Bug', 'login failed.')<nexa_end>", "new_tokens": 17, "latency_s": 0.6557}
+{"index": 77, "query": "Mail alex@school.edu titled Notes saying check attachment.", "output": " <nexa_3>('alex@school.edu', 'Notes', 'check attachment.')<nexa_end>", "new_tokens": 17, "latency_s": 0.585}
+{"index": 78, "query": "Please send an email to samantha.b@techstartup.com titled 'Project Phoenix Status Update' mentioning that the user testing phase has been completed ahead of schedule.", "output": " <nexa_3>('samantha.b@techstartup.com', 'Project Phoenix Status Update', 'The user testing phase has been completed ahead of schedule.')<nexa_end>", "new_tokens": 32, "latency_s": 1.2406}
+{"index": 79, "query": "We're organizing a surprise retirement dinner for Dad on Saturday, October 25th, and I need to gather RSVPs from the family. Send an email to uncle.bob@verizon.net with the subject 'Dad's Surprise Retirement Party' asking if he and Aunt Linda can make it to Luigi's Trattoria at six in the evening.", "output": " <nexa_3>('uncle.bob@verizon.net', 'Dad's Surprise Retirement Party', 'Can you make it to Luigi's Trattoria at six in the evening?')<nexa_end>", "new_tokens": 38, "latency_s": 1.3623}
+{"index": 80, "query": "I'm thinking about upgrading my setup for mobile video editing, so can you search YouTube for Samsung Galaxy Tab S9 Ultra video editing reviews?", "output": " <nexa_4>('Samsung Galaxy Tab S9 Ultra video editing reviews')<nexa_end>", "new_tokens": 14, "latency_s": 0.4835}
+{"index": 81, "query": "I'm trying to fix my leaky bathroom faucet this weekend, so could you look up some step-by-step DIY plumbing tutorials on YouTube for me?", "output": " <nexa_4>('step-by-step DIY plumbing tutorials')<nexa_end>", "new_tokens": 13, "latency_s": 0.458}
+{"index": 82, "query": "My car's check engine light came on with an O2 sensor code, so please search YouTube for 2016 Honda Civic upstream oxygen sensor replacement videos so I can see if I can do it myself.", "output": " <nexa_4>('2016 Honda Civic upstream oxygen sensor replacement')<nexa_end>", "new_tokens": 15, "latency_s": 0.5758}
+{"index": 83, "query": "Look up beginner yoga routines on YouTube.", "output": " <nexa_4>('beginner yoga routines')<nexa_end>", "new_tokens": 9, "latency_s": 0.3083}
+{"index": 84, "query": "Search YouTube for homemade sourdough tutorials.", "output": " <nexa_4>('homemade sourdough tutorials')<nexa_end>", "new_tokens": 8, "latency_s": 0.275}
+{"index": 85, "query": "I'm hosting dinner tonight and bought fresh salmon, so search YouTube for easy pan-seared salmon recipes with lemon butter.", "output": " <nexa_4>('easy pan-seared salmon recipes with lemon butter')<nexa_end>", "new_tokens": 15, "latency_s": 0.5127}
+{"index": 86, "query": "I'm planning a solo backpacking trip across Japan next spring and need some travel tips, so please pull up YouTube videos about budget solo travel in Japan.", "output": " <nexa_4>('budget solo travel in Japan')<nexa_end>", "new_tokens": 10, "latency_s": 0.3664}
+{"index": 87, "query": "We are adopting a golden retriever puppy this weekend and need training tips, so look up basic puppy crate training and potty training guides on YouTube.", "output": " <nexa_4>('basic puppy crate training and potty training guides')<nexa_end>", "new_tokens": 13, "latency_s": 0.4476}
+{"index": 88, "query": "Look up car engine repair on YouTube.", "output": " <nexa_4>('car engine repair')<nexa_end>", "new_tokens": 8, "latency_s": 0.2794}
+{"index": 89, "query": "Look up funny cat clips on YouTube.", "output": " <nexa_4>('funny cat clips')<nexa_end>", "new_tokens": 8, "latency_s": 0.2876}
+{"index": 90, "query": "My back is really stiff after sitting at my desk all day, could you find some 15 minute gentle yoga for lower back pain videos on YouTube?", "output": " <nexa_4>('15 minute gentle yoga for lower back pain')<nexa_end>", "new_tokens": 14, "latency_s": 0.4831}
+{"index": 91, "query": "I can't seem to pass the intermediate level on my French app, search YouTube for common French conversational phrases and pronunciation tips.", "output": " <nexa_4>('common French conversational phrases and pronunciation tips')<nexa_end>", "new_tokens": 12, "latency_s": 0.4297}
+{"index": 92, "query": "I want to change my car's cabin air filter myself instead of paying the dealership, please find YouTube videos on how to replace a 2018 Honda Civic cabin filter.", "output": " <nexa_4>('how to replace a 2018 Honda Civic cabin filter')<nexa_end>", "new_tokens": 18, "latency_s": 0.9159}
+{"index": 93, "query": "I really want to pick up an instrument over the summer, could you look up beginner acoustic guitar lessons on YouTube?", "output": " <nexa_4>('beginner acoustic guitar lessons')<nexa_end>", "new_tokens": 10, "latency_s": 0.3548}
+{"index": 94, "query": "We're adopting a golden retriever puppy on Saturday and need to puppy-proof the house, so look up YouTube videos on crate training and puppy preparation tips.", "output": " <nexa_4>('crate training and puppy preparation tips')<nexa_end>", "new_tokens": 11, "latency_s": 0.3748}
+{"index": 95, "query": "Search YouTube for iPhone 15 reviews.", "output": " <nexa_4>('iPhone 15 reviews')<nexa_end>", "new_tokens": 10, "latency_s": 0.341}
+{"index": 96, "query": "We're planning a trip to Kyoto next spring and need some itinerary ideas, so please look up top things to do in Kyoto travel vlogs on YouTube.", "output": " <nexa_4>('Kyoto travel vlogs')<nexa_end>", "new_tokens": 9, "latency_s": 0.3081}
+{"index": 97, "query": "Search for chess opening traps on YouTube.", "output": " <nexa_4>('chess opening traps')<nexa_end>", "new_tokens": 8, "latency_s": 0.2746}
+{"index": 98, "query": "I need some soothing background sounds to help me fall asleep tonight, please search YouTube for eight hour thunderstorm and heavy rain sounds.", "output": " <nexa_4>('8 hour thunderstorm and heavy rain sounds')<nexa_end>", "new_tokens": 12, "latency_s": 0.4099}
+{"index": 99, "query": "I'm trying to improve my sourdough bread crust because it keeps turning out too pale, so search YouTube for sourdough Dutch oven baking tips.", "output": " <nexa_4>('sourdough Dutch oven baking tips')<nexa_end>", "new_tokens": 11, "latency_s": 0.4814}
+{"index": 100, "query": "Walk from Marina Bay Sands to Gardens by the Bay.", "output": " <nexa_5>('Marina Bay Sands', 'Gardens by the Bay', 'walking')<nexa_end>", "new_tokens": 18, "latency_s": 0.6515}
+{"index": 101, "query": "I'm showing some family members around Delhi today; we are currently wrapping up at India Gate and our next stop is Qutub Minar, so please map out how to drive there.", "output": " <nexa_5>('India Gate', 'Qutub Minar', 'driving')<nexa_end>", "new_tokens": 17, "latency_s": 0.6881}
+{"index": 102, "query": "Bike from Kings Park to Elizabeth Quay.", "output": " <nexa_5>('Kings Park', 'Elizabeth Quay', 'bicycling')<nexa_end>", "new_tokens": 16, "latency_s": 0.5951}
+{"index": 103, "query": "Could you find the best walking route from Plaza de Bolívar to Monserrate Sanctuary in Bogota?", "output": " <nexa_5>('Plaza de Bolívar', 'Monserrate Sanctuary in Bogota', 'walking')<nexa_end>", "new_tokens": 19, "latency_s": 0.7291}
+{"index": 104, "query": "Transit route from Petronas Towers to Batu Caves.", "output": " <nexa_5>('Petronas Towers', 'Batu Caves', 'transit')<nexa_end>", "new_tokens": 17, "latency_s": 0.7395}
+{"index": 105, "query": "Could you show me how to drive from the Philadelphia Museum of Art to Reading Terminal Market?", "output": " <nexa_5>('Philadelphia Museum of Art', 'Reading Terminal Market', 'driving')<nexa_end>", "new_tokens": 17, "latency_s": 0.8691}
+{"index": 106, "query": "Can you find me walking directions from the Uffizi Gallery to Piazzale Michelangelo in Florence?", "output": " <nexa_5>('Uffizi Gallery', 'Piazzale Michelangelo in Florence', 'walking')<nexa_end>", "new_tokens": 20, "latency_s": 0.8237}
+{"index": 107, "query": "My feet are killing me from walking the Strip, so please find public transit directions to get me from the Bellagio fountains down to the Fremont Street Experience in Las Vegas.", "output": " <nexa_5>('Bellagio fountains', 'Fremont Street Experience in Las Vegas', 'transit')<nexa_end>", "new_tokens": 20, "latency_s": 0.6885}
+{"index": 108, "query": "I'm staying near Haeundae Beach in Busan and need to take the subway or bus to get over to Gamcheon Culture Village tomorrow morning, could you check the public transit route for me?", "output": " <nexa_5>('Haeundae Beach in Busan', 'transit', 'I need to take the subway or bus to get over to Gamcheon Culture Village tomorrow morning.')<nexa_end>", "new_tokens": 35, "latency_s": 1.4862}
+{"index": 109, "query": "I'm at Kings Park and Botanic Garden and promised to meet my brother for lunch at Elizabeth Quay in Perth, so please show me the fastest walking route so I can enjoy the fresh air.", "output": " <nexa_5>('Kings Park and Botanic Garden', 'Lunch at Elizabeth Quay in Perth', 'walking')<nexa_end>", "new_tokens": 21, "latency_s": 0.7195}
+{"index": 110, "query": "Can you map out a cycling route starting at the Oslo Opera House and heading over to Vigeland Park?", "output": " <nexa_5>('Oslo Opera House', 'Vigeland Park', 'bicycling')<nexa_end>", "new_tokens": 18, "latency_s": 0.7658}
+{"index": 111, "query": "Route by transit from Alexanderplatz to Brandenburg Gate.", "output": " <nexa_5>('Alexanderplatz', 'Brandenburg Gate', 'transit')<nexa_end>", "new_tokens": 15, "latency_s": 0.5144}
+{"index": 112, "query": "Walk from Reading Terminal Market to Liberty Bell.", "output": " <nexa_5>('Reading Terminal Market', 'Liberty Bell', 'walking')<nexa_end>", "new_tokens": 15, "latency_s": 0.511}
+{"index": 113, "query": "Could you get driving directions from Souq Waqif to the Museum of Islamic Art in Doha?", "output": " <nexa_5>('Souq Waqif', 'Museum of Islamic Art in Doha', 'driving')<nexa_end>", "new_tokens": 21, "latency_s": 0.7124}
+{"index": 114, "query": "Can you plot a bike route from Grand Place to the Atomium in Brussels?", "output": " <nexa_5>('Grand Place', 'Atomium in Brussels', 'bicycling')<nexa_end>", "new_tokens": 18, "latency_s": 0.6166}
+{"index": 115, "query": "Drive from Monserrate to Plaza de Bolivar.", "output": " <nexa_5>('Monserrate', 'Plaza de Bolivar', 'driving')<nexa_end>", "new_tokens": 16, "latency_s": 0.5603}
+{"index": 116, "query": "We just finished touring the City of Arts and Sciences and want to grab dinner at Central Market in Valencia, but our legs are tired so please look up transit routes between them.", "output": " <nexa_5>('Central Market in Valencia', 'transit')<nexa_end>", "new_tokens": 12, "latency_s": 0.5305}
+{"index": 117, "query": "I'm running a bit behind schedule to meet a client, so could you please calculate a driving route from the Palace of Culture and Science over to Old Town Market Place in Warsaw?", "output": " <nexa_5>('Palace of Culture and Science', 'Old Town Market Place in Warsaw', 'driving')<nexa_end>", "new_tokens": 21, "latency_s": 0.7741}
+{"index": 118, "query": "Get transit directions from Camps Bay to Table Mountain.", "output": " <nexa_5>('Camps Bay', 'Table Mountain', 'transit')<nexa_end>", "new_tokens": 15, "latency_s": 0.5611}
+{"index": 119, "query": "My flight doesn't leave until late tonight, so I'd love to rent a bicycle and ride from Marina Bay Sands over to the Singapore Botanic Gardens; can you find me a cycling route?", "output": " <nexa_5>('Marina Bay Sands', 'Singapore Botanic Gardens', 'bicycling')<nexa_end>", "new_tokens": 18, "latency_s": 0.6529}
+{"index": 120, "query": "I thought I heard a faint beep from the hallway earlier today, could you see if my Nest smoke alarm is reporting low battery or any other issues?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1716}
+{"index": 121, "query": "how is my nest smoke detector doing", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1978}
+{"index": 122, "query": "We're doing our monthly home maintenance checklist right now, could you pull up the status report for our Nest smoke detector?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1424}
+{"index": 123, "query": "There was a brief power outage in the neighborhood this afternoon, can you check the Nest smoke detector status to make sure it reconnected and is fully functional?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1456}
+{"index": 124, "query": "How's the battery and connection looking on my Nest smoke alarm?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1932}
+{"index": 125, "query": "nest smoke detector battery level and sensors", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1584}
+{"index": 126, "query": "We are setting up the nursery upstairs and need to verify the safety equipment, please run a check on the Nest smoke detector status.", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1429}
+{"index": 127, "query": "Check the Nest smoke detector status for me, please.", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 128, "query": "nest smoke alarm status", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1417}
+{"index": 129, "query": "What's the status of the Nest smoke detector right now?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.142}
+{"index": 130, "query": "Do a quick health check on my Nest smoke alarm.", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.176}
+{"index": 131, "query": "The Wi-Fi was flickering all morning and I want to confirm the smart sensors are still connected, can you get the status of the Nest smoke detector?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1986}
+{"index": 132, "query": "Could you see if the Nest smoke detector is online and the sensors are okay?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.144}
+{"index": 133, "query": "is nest smoke detector working fine", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1417}
+{"index": 134, "query": "check smoke detector nest", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 135, "query": "check nest smoke detector status", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 136, "query": "nest protect battery and status", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2835}
+{"index": 137, "query": "I just replaced the batteries in the hallway unit recently and want to confirm everything is running fine, please check the status of the Nest smoke detector.", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1622}
+{"index": 138, "query": "My parents are staying over tonight and I want to ensure all fire safety devices are in good shape, so please check the Nest smoke detector's status for me.", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.143}
+{"index": 139, "query": "I'm about to leave for a two-week vacation and want to make sure everything at home is safe, so can you check the current status of my Nest smoke detector?", "output": " <nexa_6>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1485}
+{"index": 140, "query": "tell hiroshi the meeting got moved to tomorrow morning", "output": " <nexa_7>('hiroshi', 'the meeting got moved to tomorrow morning')<nexa_end>", "new_tokens": 17, "latency_s": 0.5875}
+{"index": 141, "query": "Could you please text Clara that dinner is ready whenever she gets home?", "output": " <nexa_7>('Clara', 'Dinner is ready whenever you get home')<nexa_end>", "new_tokens": 15, "latency_s": 0.5413}
+{"index": 142, "query": "Would you please send a quick text to Daniela saying that the concert tickets have been booked?", "output": " <nexa_7>('Daniela', 'The concert tickets have been booked')<nexa_end>", "new_tokens": 14, "latency_s": 0.4787}
+{"index": 143, "query": "Can you text Mei asking if she wants to grab some coffee at around 3 pm today?", "output": " <nexa_7>('Mei', 'Do you want to grab some coffee at around 3 pm today?')<nexa_end>", "new_tokens": 21, "latency_s": 0.7164}
+{"index": 144, "query": "msg emma see you at 7 pm tonight", "output": " <nexa_7>('emma', 'see you at 7 pm tonight')<nexa_end>", "new_tokens": 15, "latency_s": 0.5255}
+{"index": 145, "query": "Could you please send a message to Kenji saying, 'Thank you so much for the ride home last night'?", "output": " <nexa_7>('Kenji', 'Thank you so much for the ride home last night')<nexa_end>", "new_tokens": 19, "latency_s": 0.6562}
+{"index": 146, "query": "Can you send a text message to Daniela asking if she can send over the grocery list?", "output": " <nexa_7>('Daniela', 'Can you send over the grocery list?')<nexa_end>", "new_tokens": 15, "latency_s": 0.5266}
+{"index": 147, "query": "Would you kindly text Mateo and tell him that dinner is ready whenever he wants to come downstairs?", "output": " <nexa_7>('Mateo', 'Dinner is ready whenever you want to come downstairs')<nexa_end>", "new_tokens": 17, "latency_s": 0.6779}
+{"index": 148, "query": "Can you text Freya that I'm running ten minutes late due to traffic?", "output": " <nexa_7>('Freya', \"I'm running ten minutes late due to traffic.\")<nexa_end>", "new_tokens": 19, "latency_s": 0.8625}
+{"index": 149, "query": "send dylan message dont forget your keys", "output": " <nexa_7>('dylan', 'dont forget your keys')<nexa_end>", "new_tokens": 13, "latency_s": 0.4492}
+{"index": 150, "query": "Can you send a text message to Luca saying I'll be there in about twenty minutes?", "output": " <nexa_7>('Luca', \"I'll be there in about twenty minutes\")<nexa_end>", "new_tokens": 17, "latency_s": 0.6462}
+{"index": 151, "query": "message omar dinner reservation is confirmed for 8", "output": " <nexa_7>('ommar', 'dinner reservation is confirmed for 8')<nexa_end>", "new_tokens": 16, "latency_s": 0.6937}
+{"index": 152, "query": "Could you send a quick text to Lucia letting her know we just landed safely?", "output": " <nexa_7>('Lucia', 'We just landed safely')<nexa_end>", "new_tokens": 12, "latency_s": 0.4624}
+{"index": 153, "query": "Could you please send a text message to Lucia letting her know that I'm running about fifteen minutes late?", "output": " <nexa_7>('Lucia', \"I'm running about fifteen minutes late.\")<nexa_end>", "new_tokens": 16, "latency_s": 0.7143}
+{"index": 154, "query": "text amara movie starts at half past six", "output": " <nexa_7>('amara', 'movie starts at half past six')<nexa_end>", "new_tokens": 15, "latency_s": 0.5752}
+{"index": 155, "query": "Would you mind sending a text message to Ravi asking if he can email me the presentation slides?", "output": " <nexa_7>('Ravi', 'Can you email me the presentation slides?')<nexa_end>", "new_tokens": 15, "latency_s": 0.6719}
+{"index": 156, "query": "Could you send a message to Fatima saying congratulations on the new job promotion?", "output": " <nexa_7>('Fatima', 'Congratulations on the new job promotion')<nexa_end>", "new_tokens": 15, "latency_s": 0.5131}
+{"index": 157, "query": "Could you text Matteo that we need to reschedule our meeting to tomorrow afternoon?", "output": " <nexa_7>('Matteo', 'We need to reschedule our meeting to tomorrow afternoon.')<nexa_end>", "new_tokens": 17, "latency_s": 0.58}
+{"index": 158, "query": "tell alejandro im outside in the parking lot", "output": " <nexa_7>('alejandro', 'im outside in the parking lot')<nexa_end>", "new_tokens": 15, "latency_s": 0.5171}
+{"index": 159, "query": "Please be so kind as to text Tomas saying that our study session has been moved to Thursday at 5 o'clock.", "output": " <nexa_7>('Tomas', 'Our study session has been moved to Thursday at 5 o'clock.')<nexa_end>", "new_tokens": 22, "latency_s": 0.7574}
+{"index": 160, "query": "Dial +81 90-7166-7562 immediately.", "output": " <nexa_8>('+819071667562')<nexa_end>", "new_tokens": 17, "latency_s": 0.6742}
+{"index": 161, "query": "Make a phone call to +1-462-980-8858.", "output": " <nexa_8>('+14629808858')<nexa_end>", "new_tokens": 16, "latency_s": 0.5667}
+{"index": 162, "query": "Please call the number +61 426 805 191.", "output": " <nexa_8>('+61426805191')<nexa_end>", "new_tokens": 16, "latency_s": 0.566}
+{"index": 163, "query": "Give a quick call to +61 465 071 448.", "output": " <nexa_8>('+61465071448')<nexa_end>", "new_tokens": 16, "latency_s": 0.6241}
+{"index": 164, "query": "Place a call to +55 11 96943-3712 please.", "output": " <nexa_8>('+5511969433712')<nexa_end>", "new_tokens": 18, "latency_s": 0.6216}
+{"index": 165, "query": "Dial plus one three five nine four six nine zero three four seven right now.", "output": " <nexa_8>('+13594690347')<nexa_end>", "new_tokens": 16, "latency_s": 0.7039}
+{"index": 166, "query": "Ring up +1 449 814 8924 for me.", "output": " <nexa_8>('+14498148924')<nexa_end>", "new_tokens": 16, "latency_s": 0.5519}
+{"index": 167, "query": "Call the number plus thirty-four, six three seven, seven seven four, seven one eight.", "output": " <nexa_8>('+34637774718')<nexa_end>", "new_tokens": 16, "latency_s": 0.5891}
+{"index": 168, "query": "Can you place a phone call to plus 34 601 421 544?", "output": " <nexa_8>('+34601421544')<nexa_end>", "new_tokens": 16, "latency_s": 0.7374}
+{"index": 169, "query": "Call +91 97306 76955 right now.", "output": " <nexa_8>('+919730676955')<nexa_end>", "new_tokens": 17, "latency_s": 0.5839}
+{"index": 170, "query": "Place a phone call to +821073803991.", "output": " <nexa_8>('+821073803991')<nexa_end>", "new_tokens": 17, "latency_s": 0.5864}
+{"index": 171, "query": "Start a call with +33 7 74 50 60 98.", "output": " <nexa_8>('+33774506098')<nexa_end>", "new_tokens": 16, "latency_s": 0.7148}
+{"index": 172, "query": "Place an outgoing call to +821074459816.", "output": " <nexa_8>('+821074459816')<nexa_end>", "new_tokens": 17, "latency_s": 0.6112}
+{"index": 173, "query": "Make a call to +81 90 2233 2527.", "output": " <nexa_8>('+819022332527')<nexa_end>", "new_tokens": 17, "latency_s": 0.5848}
+{"index": 174, "query": "Could you dial +33 6 23 36 90 70 right away?", "output": " <nexa_8>('+33623369070')<nexa_end>", "new_tokens": 16, "latency_s": 0.6228}
+{"index": 175, "query": "Start a call to +819026798761.", "output": " <nexa_8>('+819026798761')<nexa_end>", "new_tokens": 17, "latency_s": 0.6596}
+{"index": 176, "query": "Dial phone number +61 484 980 593.", "output": " <nexa_8>('+61484980593')<nexa_end>", "new_tokens": 16, "latency_s": 0.5907}
+{"index": 177, "query": "Call +49 179 91970853 immediately.", "output": " <nexa_8>('+4917991970853')<nexa_end>", "new_tokens": 18, "latency_s": 0.6414}
+{"index": 178, "query": "Phone +81 90 3817 4441 now.", "output": " <nexa_8>('+819038174441')<nexa_end>", "new_tokens": 17, "latency_s": 0.7363}
+{"index": 179, "query": "Call +55 11 98879-1135 for me.", "output": " <nexa_8>('+5511988791135')<nexa_end>", "new_tokens": 18, "latency_s": 0.694}
+{"index": 180, "query": "Add Fatima Wilson at +61 465 157 178.", "output": " <nexa_9>('Fatima Wilson', '+61465157178')<nexa_end>", "new_tokens": 21, "latency_s": 0.8956}
+{"index": 181, "query": "Add contact Tunde Adams as +55 11 91732-2561.", "output": " <nexa_9>('Tunde Adams', '+5511917322561')<nexa_end>", "new_tokens": 23, "latency_s": 0.9209}
+{"index": 182, "query": "Save Caleb Wang as +44 7148 215536.", "output": " <nexa_9>('Caleb Wang', '+447148215536')<nexa_end>", "new_tokens": 21, "latency_s": 0.7594}
+{"index": 183, "query": "Add Dylan Turner under +61 418 264 722.", "output": " <nexa_9>('Dylan Turner', '+61418264722')<nexa_end>", "new_tokens": 20, "latency_s": 0.9235}
+{"index": 184, "query": "new contact ethan robinson +34652255271", "output": " <nexa_9>('ethan robinson', '+34652255271')<nexa_end>", "new_tokens": 22, "latency_s": 0.7796}
+{"index": 185, "query": "Add contact Mateo Rossi +81 90-0843-0580.", "output": " <nexa_9>('Mateo Rossi', '+819008430580')<nexa_end>", "new_tokens": 21, "latency_s": 0.9082}
+{"index": 186, "query": "Create entry Mei Choi +61 432-706-079.", "output": " <nexa_9>('Mei Choi', '+61432706079')<nexa_end>", "new_tokens": 20, "latency_s": 0.6818}
+{"index": 187, "query": "Add Claire Laurent with number +44-7988-936755.", "output": " <nexa_9>('Claire Laurent', '+447988936755')<nexa_end>", "new_tokens": 21, "latency_s": 0.716}
+{"index": 188, "query": "new contact alejandro garcia number +81 80 5044 9612", "output": " <nexa_9>('Alejandro Garcia', '+818050449612')<nexa_end>", "new_tokens": 22, "latency_s": 0.7535}
+{"index": 189, "query": "daniela hernandez +33 7 09 04 46 89 save contact", "output": " <nexa_9>('daniela hernandez', '+33709044689')<nexa_end>", "new_tokens": 23, "latency_s": 0.8739}
+{"index": 190, "query": "Create contact Matteo Smith with +819006014201.", "output": " <nexa_9>('Matteo Smith', '+819006014201')<nexa_end>", "new_tokens": 21, "latency_s": 0.7881}
+{"index": 191, "query": "Add Amara O'Brien: +81 80-0251-8739.", "output": " <nexa_9>('Amara O'Brien', '+818002518739')<nexa_end>", "new_tokens": 24, "latency_s": 0.8924}
+{"index": 192, "query": "save freya schmidt +49 1525 6549495 to address book", "output": " <nexa_9>('Freya Schmidt', '+4915256549495')<nexa_end>", "new_tokens": 23, "latency_s": 0.8896}
+{"index": 193, "query": "Store Tomas Hernandez at +1-606-802-0524.", "output": " <nexa_9>('Tomas Hernandez', '+16068020524')<nexa_end>", "new_tokens": 20, "latency_s": 0.6833}
+{"index": 194, "query": "kenji farouk +82 10 5503 7367 add to contacts", "output": " <nexa_9>('Kenji Farouk', '+821055037367')<nexa_end>", "new_tokens": 23, "latency_s": 0.7856}
+{"index": 195, "query": "New contact Xiu Tanaka: +44 7908 991573.", "output": " <nexa_9>('Xiu Tanaka', '+447908991573')<nexa_end>", "new_tokens": 22, "latency_s": 0.7695}
+{"index": 196, "query": "save luca abebe +49 176 41298591", "output": " <nexa_9>('Luca Abe', '+4917641298591')<nexa_end>", "new_tokens": 23, "latency_s": 0.8391}
+{"index": 197, "query": "hiroshi kamau phone +33 7 81 02 14 20 save to contacts", "output": " <nexa_9>('hiroshi kamau', '+33781021420')<nexa_end>", "new_tokens": 23, "latency_s": 0.9126}
+{"index": 198, "query": "create contact mia khan +81-90-4338-2823", "output": " <nexa_9>('Mia Khan', '+819043382823')<nexa_end>", "new_tokens": 21, "latency_s": 0.807}
+{"index": 199, "query": "Save Emma Andersen as +1 711-274-7753.", "output": " <nexa_9>('Emma Andersen', '+17112747753')<nexa_end>", "new_tokens": 20, "latency_s": 0.6891}
+{"index": 200, "query": "My shift starts at eight in the morning and I need plenty of time to beat the freeway traffic, so go ahead and set an alarm for 6:00 AM.", "output": " <nexa_10>('06:00', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.4497}
+{"index": 201, "query": "Can you set an alarm for 8:15 PM with the name Laundry?", "output": " <nexa_10>('20:15', 'Laundry')<nexa_end>", "new_tokens": 13, "latency_s": 0.4509}
+{"index": 202, "query": "Set an alarm for 7 AM labeled Workout.", "output": " <nexa_10>('07:00', 'Workout')<nexa_end>", "new_tokens": 13, "latency_s": 0.4561}
+{"index": 203, "query": "I have an early flight to catch out of O'Hare tomorrow morning, so please set an alarm for 4:45 AM labeled Flight to Chicago.", "output": " <nexa_10>('04:45', 'Flight to Chicago')<nexa_end>", "new_tokens": 15, "latency_s": 0.5302}
+{"index": 204, "query": "I can't afford to oversleep tomorrow because my finals start early, so set an alarm for 7:15 AM labeled Biology exam.", "output": " <nexa_10>('07:15', 'Biology exam')<nexa_end>", "new_tokens": 14, "latency_s": 0.5168}
+{"index": 205, "query": "Could you set an alarm for 6:30 AM labeled Morning Run?", "output": " <nexa_10>('06:30', 'Morning Run')<nexa_end>", "new_tokens": 14, "latency_s": 0.5269}
+{"index": 206, "query": "Set an alarm for 4:30 PM named Pick up kids.", "output": " <nexa_10>('16:30', 'Pick up kids')<nexa_end>", "new_tokens": 15, "latency_s": 0.5462}
+{"index": 207, "query": "Set an alarm for 6:30 AM.", "output": " <nexa_10>('06:30', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.4716}
+{"index": 208, "query": "Set a 3:45 PM alarm for Medicine.", "output": " <nexa_10>('15:45', 'Medicine')<nexa_end>", "new_tokens": 13, "latency_s": 0.5507}
+{"index": 209, "query": "Create an alarm for quarter past seven.", "output": " <nexa_10>('07:15', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.4736}
+{"index": 210, "query": "Could you please put an alarm on for midnight labeled Water the Plants?", "output": " <nexa_10>('00:00', 'Water the Plants')<nexa_end>", "new_tokens": 15, "latency_s": 0.5095}
+{"index": 211, "query": "Can you set an alarm for 9:20 AM titled Call Dentist?", "output": " <nexa_10>('09:20', 'Call Dentist')<nexa_end>", "new_tokens": 14, "latency_s": 0.5626}
+{"index": 212, "query": "Set an alarm for 10 PM.", "output": " <nexa_10>('22:00', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.4581}
+{"index": 213, "query": "Wake me up at eight tomorrow morning.", "output": " <nexa_10>('08:00', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.5527}
+{"index": 214, "query": "Set an alarm for midnight.", "output": " <nexa_10>('00:00', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.524}
+{"index": 215, "query": "Could you set an alarm for 5 AM called Flight to Chicago?", "output": " <nexa_10>('05:00', 'Flight to Chicago')<nexa_end>", "new_tokens": 15, "latency_s": 0.5156}
+{"index": 216, "query": "I have an important video conference with the European marketing team this afternoon, so set an alarm for 2:30 PM with the label Marketing Sync.", "output": " <nexa_10>('14:30', 'Marketing Sync')<nexa_end>", "new_tokens": 14, "latency_s": 0.6311}
+{"index": 217, "query": "Can you please set an alarm for 10:45 PM labeled Take Medicine?", "output": " <nexa_10>('22:45', 'Take Medicine')<nexa_end>", "new_tokens": 14, "latency_s": 0.4792}
+{"index": 218, "query": "Could you set an alarm for half past four in the afternoon?", "output": " <nexa_10>('16:30', 'alarm')<nexa_end>", "new_tokens": 13, "latency_s": 0.4523}
+{"index": 219, "query": "I always forget to take my evening blood pressure medication with dinner, please set an alarm for 7:00 PM labeled Evening meds.", "output": " <nexa_10>('19:00', 'Evening meds')<nexa_end>", "new_tokens": 14, "latency_s": 0.5192}
+{"index": 220, "query": "set screen brightness 4", "output": " <nexa_11>(4)<nexa_end>", "new_tokens": 6, "latency_s": 0.2098}
+{"index": 221, "query": "make brightness 6", "output": " <nexa_11>(6)<nexa_end>", "new_tokens": 6, "latency_s": 0.2081}
+{"index": 222, "query": "Could you kindly switch the screen brightness to level 4 while I read this article?", "output": " <nexa_11>(4)<nexa_end>", "new_tokens": 6, "latency_s": 0.2862}
+{"index": 223, "query": "It is a bit too bright for my eyes right now, so please change the display brightness to 3.", "output": " <nexa_11>(3)<nexa_end>", "new_tokens": 6, "latency_s": 0.2616}
+{"index": 224, "query": "My eyes are starting to hurt from reading this ebook in the dark before going to sleep, so turn the brightness down to 2.", "output": " <nexa_11>(2)<nexa_end>", "new_tokens": 6, "latency_s": 0.2495}
+{"index": 225, "query": "screen brightness 8", "output": " <nexa_11>(8)<nexa_end>", "new_tokens": 6, "latency_s": 0.2411}
+{"index": 226, "query": "Please turn up the brightness to 9 so I can watch this video clearly.", "output": " <nexa_11>(9)<nexa_end>", "new_tokens": 6, "latency_s": 0.2083}
+{"index": 227, "query": "I'm about to watch a movie trailer in my darkened living room, please set my display brightness to 3 so it's comfortable.", "output": " <nexa_11>(3)<nexa_end>", "new_tokens": 6, "latency_s": 0.2091}
+{"index": 228, "query": "Could you please adjust the screen brightness to level 8 so I can see better in the sunlight?", "output": " <nexa_11>(8)<nexa_end>", "new_tokens": 6, "latency_s": 0.2083}
+{"index": 229, "query": "The room lighting is pretty average right now while I'm studying at the campus library, please set the display brightness to 5.", "output": " <nexa_11>(5)<nexa_end>", "new_tokens": 6, "latency_s": 0.2087}
+{"index": 230, "query": "I would like you to make the screen brighter by setting the brightness to 7, please.", "output": " <nexa_11>(7)<nexa_end>", "new_tokens": 6, "latency_s": 0.2111}
+{"index": 231, "query": "change screen light to 1", "output": " <nexa_11>(1)<nexa_end>", "new_tokens": 6, "latency_s": 0.2072}
+{"index": 232, "query": "I need to save as much battery as possible until I get home on the train, so set the screen brightness level to 1.", "output": " <nexa_11>(1)<nexa_end>", "new_tokens": 6, "latency_s": 0.2072}
+{"index": 233, "query": "I would appreciate it if you could turn the brightness down to 2, as it's getting dark in here.", "output": " <nexa_11>(2)<nexa_end>", "new_tokens": 6, "latency_s": 0.2604}
+{"index": 234, "query": "I am reviewing some photos I took at the beach and need accurate colors and clear visibility, please adjust the brightness to 8.", "output": " <nexa_11>(8)<nexa_end>", "new_tokens": 6, "latency_s": 0.26}
+{"index": 235, "query": "The glare from the office fluorescent lights is giving me a headache, could you lower my screen brightness to 4?", "output": " <nexa_11>(4)<nexa_end>", "new_tokens": 6, "latency_s": 0.2081}
+{"index": 236, "query": "I just woke up in the middle of the night to check a notification and the light is blinding, please drop the brightness level all the way to 0.", "output": " <nexa_11>(0)<nexa_end>", "new_tokens": 6, "latency_s": 0.2085}
+{"index": 237, "query": "The morning sun is streaming through the kitchen window while I cook breakfast, can you bump the screen brightness up to 7?", "output": " <nexa_11>(7)<nexa_end>", "new_tokens": 6, "latency_s": 0.2087}
+{"index": 238, "query": "Could you please lower the brightness all the way to 0 for me before I go to sleep?", "output": " <nexa_11>(0)<nexa_end>", "new_tokens": 6, "latency_s": 0.2964}
+{"index": 239, "query": "brightness 10 please", "output": " <nexa_11>(10)<nexa_end>", "new_tokens": 7, "latency_s": 0.3128}
+{"index": 240, "query": "Would you please create an event named 'Biology Study Group' on January 15, 2026, from 3 PM to 5 PM?", "output": " <nexa_12>('Biology Study Group', '2026-01-15-15-00', '2026-01-15-17-00')<nexa_end>", "new_tokens": 44, "latency_s": 1.6148}
+{"index": 241, "query": "Can you add 'Dinner with Sarah and Dave' to my calendar for December 12, 2025, starting at 7:00 PM and wrapping up at 9:00 PM?", "output": " <nexa_12>('Dinner with Sarah and Dave', '2025-12-12-19-00', '2025-12-12-21-00')<nexa_end>", "new_tokens": 46, "latency_s": 1.8054}
+{"index": 242, "query": "new event quarterly review july 9 2025 1:30 pm to 3:00 pm", "output": " <nexa_12>('quarterly review', '2025-07-09-13-30', '2025-07-09-15-00')<nexa_end>", "new_tokens": 44, "latency_s": 1.9615}
+{"index": 243, "query": "Could you put 'Annual Dentist Checkup' on my calendar for October 14th, 2025, starting at 9:00 AM and ending at 10:15 AM?", "output": " <nexa_12>('Annual Dentist Checkup', '2025-10-14-09-00', '2025-10-14-10-15')<nexa_end>", "new_tokens": 45, "latency_s": 1.5961}
+{"index": 244, "query": "Add team sync November 4, 2024 9am-10am.", "output": " <nexa_12>('Team sync', '2024-11-04-09-00', '2024-11-04-10-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.5756}
+{"index": 245, "query": "Add guitar practice January 14 2025 6-7pm.", "output": " <nexa_12>('guitar practice', '2025-01-14-18-00', '2025-01-14-19-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.4949}
+{"index": 246, "query": "add soccer practice dec 3 2024 430pm to 600pm", "output": " <nexa_12>('soccer practice', '2024-12-03-16-00', '2024-12-03-18-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.457}
+{"index": 247, "query": "Schedule dentist visit October 12th 2024 2-3pm.", "output": " <nexa_12>('Dentist visit', '2024-10-12-14-00', '2024-10-12-15-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.496}
+{"index": 248, "query": "math final exam may 15 2025 9am until 12pm", "output": " <nexa_12>('math final exam', '2025-05-15-09-00', '2025-05-15-12-00')<nexa_end>", "new_tokens": 44, "latency_s": 1.8098}
+{"index": 249, "query": "Book oil change December 5th 2024 1-2pm.", "output": " <nexa_12>('Oil change', '2024-12-05-13-00', '2024-12-05-14-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.4761}
+{"index": 250, "query": "Can you schedule a meeting titled 'Q3 Financial Review' on August 22, 2025, from 2:00 PM to 3:30 PM?", "output": " <nexa_12>('Q3 Financial Review', '2025-08-22-14-00', '2025-08-22-15-30')<nexa_end>", "new_tokens": 45, "latency_s": 1.5307}
+{"index": 251, "query": "Add brunch with Sarah June 1st 2025 11am-1pm.", "output": " <nexa_12>('Brunch with Sarah', '2025-06-01-11-00', '2025-06-01-13-00')<nexa_end>", "new_tokens": 45, "latency_s": 1.6134}
+{"index": 252, "query": "Can you block out time for 'Flight to Chicago' on November 18, 2025, from 6:15 AM to 9:45 AM?", "output": " <nexa_12>('Flight to Chicago', '2025-11-18-06-15', '2025-11-18-09-45')<nexa_end>", "new_tokens": 44, "latency_s": 1.5227}
+{"index": 253, "query": "Book piano lesson August 15 2025 4-5pm.", "output": " <nexa_12>('Piano lesson', '2025-08-15-16-00', '2025-08-15-17-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.4766}
+{"index": 254, "query": "Schedule job interview September 9 2025 3-4pm.", "output": " <nexa_12>('job interview', '2025-09-09-15-00', '2025-09-09-16-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.6129}
+{"index": 255, "query": "schedule flight to chicago on feb 18 2025 from 6am to 8:30am", "output": " <nexa_12>('flight to chicago', '2025-02-18-06-00', '2025-02-18-08-30')<nexa_end>", "new_tokens": 44, "latency_s": 1.542}
+{"index": 256, "query": "Would you be able to schedule an event called 'Parent-Teacher Conference' on February 10th, 2026, between 1:15 PM and 2:00 PM?", "output": " <nexa_12>('Parent-Teacher Conference', '2026-02-10-13-15', '2026-02-10-14-00')<nexa_end>", "new_tokens": 45, "latency_s": 1.6881}
+{"index": 257, "query": "Could you set up an appointment for 'Car Maintenance and Oil Change' on September 30th, 2025, from 8:00 AM to 9:30 AM?", "output": " <nexa_12>('Car Maintenance and Oil Change', '2025-09-30-08-00', '2025-09-30-09-30')<nexa_end>", "new_tokens": 46, "latency_s": 1.7179}
+{"index": 258, "query": "Create event Gym session May 3 2025 7-8am.", "output": " <nexa_12>('Gym session', '2025-05-03-07-00', '2025-05-03-08-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.6031}
+{"index": 259, "query": "schedule car service aug 12 2024 8am-10am", "output": " <nexa_12>('car service', '2024-08-12-08-00', '2024-08-12-10-00')<nexa_end>", "new_tokens": 43, "latency_s": 1.5474}
+{"index": 260, "query": "I'm about to go for a run along a noisy main road, so crank my media volume up to 9 so I can hear my music over the traffic.", "output": " <nexa_13>(9, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.3085}
+{"index": 261, "query": "I usually sleep right through gentle chimes when I'm exhausted after a night shift, so crank the alarm volume all the way to 10.", "output": " <nexa_13>(10, 'alarm')<nexa_end>", "new_tokens": 10, "latency_s": 0.3419}
+{"index": 262, "query": "I'm cooking dinner in the kitchen with the exhaust fan on high, so set the media volume to 7 so I can listen to my podcast clearly.", "output": " <nexa_13>(7, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.309}
+{"index": 263, "query": "Would you kindly lower the ring volume down to 2 while I am in this meeting?", "output": " <nexa_13>(2, 'ring')<nexa_end>", "new_tokens": 9, "latency_s": 0.3243}
+{"index": 264, "query": "My grandmother struggles to hear her phone when it rings from across the house, so set the ring volume to 8 for her.", "output": " <nexa_13>(8, 'ring')<nexa_end>", "new_tokens": 9, "latency_s": 0.4535}
+{"index": 265, "query": "My baby just finally fell asleep in the crib next to me, so turn the ring volume down to 2 in case someone tries to call.", "output": " <nexa_13>(2, 'ring')<nexa_end>", "new_tokens": 9, "latency_s": 0.3107}
+{"index": 266, "query": "I have an early flight to catch tomorrow morning and I really can't risk sleeping in, so please turn my alarm volume up to 10.", "output": " <nexa_13>(10, 'alarm')<nexa_end>", "new_tokens": 10, "latency_s": 0.3559}
+{"index": 267, "query": "I have a terrible headache and loud noises are bothering me, so set the alarm volume to 2 for tomorrow morning.", "output": " <nexa_13>(2, 'alarm')<nexa_end>", "new_tokens": 9, "latency_s": 0.3204}
+{"index": 268, "query": "I'm at a coffee shop trying to study while listening to a podcast with open-back headphones, so turn the media volume down to 5.", "output": " <nexa_13>(5, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.3094}
+{"index": 269, "query": "Would you be so kind as to change the alarm volume to 4?", "output": " <nexa_13>(4, 'alarm')<nexa_end>", "new_tokens": 9, "latency_s": 0.3126}
+{"index": 270, "query": "I would like you to mute the ringtone by changing its volume to 0, please.", "output": " <nexa_13>(0, 'ring')<nexa_end>", "new_tokens": 9, "latency_s": 0.3121}
+{"index": 271, "query": "My headset just died and I don't want music blasting out loud on the train, so lower the media volume down to 1 right now.", "output": " <nexa_13>(1, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.3122}
+{"index": 272, "query": "I'm walking into an important project review meeting right now, so please turn the ring volume down to 0 so my phone doesn't disturb anyone.", "output": " <nexa_13>(0, 'ring')<nexa_end>", "new_tokens": 9, "latency_s": 0.3126}
+{"index": 273, "query": "Could you set the alarm volume to level 7, please?", "output": " <nexa_13>(7, 'alarm')<nexa_end>", "new_tokens": 9, "latency_s": 0.3119}
+{"index": 274, "query": "The kids are already asleep in the next room and I want to watch some videos without waking them up, so set the media volume to 3.", "output": " <nexa_13>(3, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.3633}
+{"index": 275, "query": "We are setting up some quiet background music for a dinner party with friends tonight, so please put the media volume at 4.", "output": " <nexa_13>(4, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.359}
+{"index": 276, "query": "Could you please turn my media volume up to 8?", "output": " <nexa_13>(8, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.3953}
+{"index": 277, "query": "I would appreciate it if you could set the alarm volume to 10 for tomorrow morning.", "output": " <nexa_13>(10, 'alarm')<nexa_end>", "new_tokens": 10, "latency_s": 0.343}
+{"index": 278, "query": "I'm sitting in the library right now studying for finals, so can you set the ring volume to 0 so my calls don't disturb anyone?", "output": " <nexa_13>(0, 'ring')<nexa_end>", "new_tokens": 9, "latency_s": 0.3092}
+{"index": 279, "query": "Could you please make sure the media volume is set to 3?", "output": " <nexa_13>(3, 'media')<nexa_end>", "new_tokens": 9, "latency_s": 0.3082}
+{"index": 280, "query": "Can you connect to my Sony WH-1000XM4 headphones?", "output": " <nexa_14>('Sony WH-1000XM4', 10)<nexa_end>", "new_tokens": 18, "latency_s": 0.6127}
+{"index": 281, "query": "Would you be so kind as to connect to the Beats Studio Pro headset, please?", "output": " <nexa_14>('Beats Studio Pro', 10)<nexa_end>", "new_tokens": 12, "latency_s": 0.4895}
+{"index": 282, "query": "I would appreciate it if you could connect to Bose QuietComfort 35 and wait at most fifteen seconds for it to respond.", "output": " <nexa_14>('Bose QuietComfort 35', 15)<nexa_end>", "new_tokens": 15, "latency_s": 0.5864}
+{"index": 283, "query": "Could you pair over Bluetooth to the Anker Soundcore speaker?", "output": " <nexa_14>('Anker Soundcore speaker', 10)<nexa_end>", "new_tokens": 14, "latency_s": 0.4839}
+{"index": 284, "query": "Can you connect my phone to the Toyota Camry Bluetooth?", "output": " <nexa_14>('Toyota Camry Bluetooth', 10)<nexa_end>", "new_tokens": 12, "latency_s": 0.4165}
+{"index": 285, "query": "Could you please connect my phone to the Living Room Speaker?", "output": " <nexa_14>('Living Room Speaker', 10)<nexa_end>", "new_tokens": 12, "latency_s": 0.4156}
+{"index": 286, "query": "Would you kindly pair with my car's audio system, Honda HandsFreeLink?", "output": " <nexa_14>('Honda HandsFreeLink', 10)<nexa_end>", "new_tokens": 13, "latency_s": 0.4463}
+{"index": 287, "query": "Pair up with the living room soundbar and try connecting for about twenty seconds.", "output": " <nexa_14>('living room soundbar', 20)<nexa_end>", "new_tokens": 12, "latency_s": 0.4825}
+{"index": 288, "query": "Could you connect to the Kitchen Echo Dot and wait up to thirty seconds for it?", "output": " <nexa_14>('Kitchen Echo Dot', 30)<nexa_end>", "new_tokens": 12, "latency_s": 0.4111}
+{"index": 289, "query": "Connect to my Sony WH-1000XM4 headphones, please.", "output": " <nexa_14>('Sony WH-1000XM4', 10)<nexa_end>", "new_tokens": 18, "latency_s": 0.8708}
+{"index": 290, "query": "Can you connect to my AirPods Pro?", "output": " <nexa_14>('AirPods Pro', 10)<nexa_end>", "new_tokens": 12, "latency_s": 0.4919}
+{"index": 291, "query": "Could you try pairing with the living room soundbar and give it about 15 seconds to respond?", "output": " <nexa_14>('living room soundbar', 15)<nexa_end>", "new_tokens": 12, "latency_s": 0.4393}
+{"index": 292, "query": "Could you please connect my phone to the Logitech MX Master 3 mouse?", "output": " <nexa_14>('Logitech MX Master 3 mouse', 10)<nexa_end>", "new_tokens": 16, "latency_s": 0.7052}
+{"index": 293, "query": "Please link this device to the Anker Soundcore speaker right away.", "output": " <nexa_14>('Anker Soundcore', 10)<nexa_end>", "new_tokens": 13, "latency_s": 0.4633}
+{"index": 294, "query": "Pair with the kitchen Echo Dot.", "output": " <nexa_14>('kitchen Echo Dot', 10)<nexa_end>", "new_tokens": 12, "latency_s": 0.4177}
+{"index": 295, "query": "Could you connect to the Jabra Elite 75t earbuds and give up after eight seconds if it fails?", "output": " <nexa_14>('Jabra Elite 75t', 8)<nexa_end>", "new_tokens": 15, "latency_s": 0.5118}
+{"index": 296, "query": "Connect to Dad's AirPods.", "output": " <nexa_14>('Dad's AirPods', 10)<nexa_end>", "new_tokens": 13, "latency_s": 0.4454}
+{"index": 297, "query": "Can you connect to my Beats Studio Buds? Give it like fifteen seconds before giving up.", "output": " <nexa_14>('Beats Studio Buds', 15)<nexa_end>", "new_tokens": 12, "latency_s": 0.4342}
+{"index": 298, "query": "Could you establish a connection to the Anker Soundcore speaker within 5 seconds?", "output": " <nexa_14>('Anker Soundcore', 5)<nexa_end>", "new_tokens": 12, "latency_s": 0.4582}
+{"index": 299, "query": "Please try connecting to my smart treadmill for five seconds.", "output": " <nexa_14>('smart treadmill', 5)<nexa_end>", "new_tokens": 10, "latency_s": 0.3487}
+{"index": 300, "query": "disable do not disturb", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2111}
+{"index": 301, "query": "turn off dnd mode", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2195}
+{"index": 302, "query": "stop do not disturb", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2137}
+{"index": 303, "query": "Please activate Do Not Disturb mode because I am heading into an important meeting.", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.286}
+{"index": 304, "query": "turn off do not disturb", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2253}
+{"index": 305, "query": "dnd on", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2492}
+{"index": 306, "query": "Would you mind disabling Do Not Disturb mode so I do not miss any incoming calls?", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.251}
+{"index": 307, "query": "I would appreciate it if you could disable Do Not Disturb for me now.", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2959}
+{"index": 308, "query": "Would you please turn Do Not Disturb back on before I go to sleep?", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2141}
+{"index": 309, "query": "Could you kindly turn off Do Not Disturb mode so I can receive incoming calls again?", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2106}
+{"index": 310, "query": "I would like you to switch off Do Not Disturb mode right now, please.", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2109}
+{"index": 311, "query": "Please switch on Do Not Disturb mode since I'm heading into an important meeting.", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2134}
+{"index": 312, "query": "Could you please turn on Do Not Disturb mode so I can concentrate on my reading?", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2108}
+{"index": 313, "query": "enable dnd mode", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2109}
+{"index": 314, "query": "Could you please turn on Do Not Disturb mode for me?", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2107}
+{"index": 315, "query": "put phone on do not disturb", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.2105}
+{"index": 316, "query": "Would you be kind enough to switch off Do Not Disturb mode on my phone?", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.211}
+{"index": 317, "query": "Would you be so kind as to switch off Do Not Disturb right now?", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2112}
+{"index": 318, "query": "Could you kindly silence all interruptions by enabling Do Not Disturb mode?", "output": " <nexa_15>(True)<nexa_end>", "new_tokens": 6, "latency_s": 0.211}
+{"index": 319, "query": "turn dnd off", "output": " <nexa_15>(False)<nexa_end>", "new_tokens": 6, "latency_s": 0.2094}
+{"index": 320, "query": "Put the Nest on 70 degrees.", "output": " <nexa_16>(70.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3104}
+{"index": 321, "query": "My grandparents are visiting and they get cold very easily, so please bump the Nest thermostat up to 76 degrees Fahrenheit.", "output": " <nexa_16>(76.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.4741}
+{"index": 322, "query": "It's freezing in here, bump the Nest up to seventy-four.", "output": " <nexa_16>(74.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3334}
+{"index": 323, "query": "I'm just finishing up my run and I'm drenched in sweat, so turn down the Nest to 66 degrees before I get inside.", "output": " <nexa_16>(66.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.4014}
+{"index": 324, "query": "I'm feeling really chilled after being out in the snow all afternoon, so could you please adjust the Nest thermostat to 74 degrees Fahrenheit?", "output": " <nexa_16>(74.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.4097}
+{"index": 325, "query": "Set the temperature to 78 on my Nest thermostat.", "output": " <nexa_16>(78.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.4145}
+{"index": 326, "query": "Change the Nest temperature to 68.", "output": " <nexa_16>(68.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3158}
+{"index": 327, "query": "Set Nest temperature to 65 please.", "output": " <nexa_16>(65.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3114}
+{"index": 328, "query": "Heat the house to 71 via Nest.", "output": " <nexa_16>(71.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3105}
+{"index": 329, "query": "Make the Nest 70 degrees Fahrenheit.", "output": " <nexa_16>(70.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3109}
+{"index": 330, "query": "Make it seventy-one degrees on the Nest.", "output": " <nexa_16>(71.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3121}
+{"index": 331, "query": "Bump Nest temperature up to 73.", "output": " <nexa_16>(73.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3116}
+{"index": 332, "query": "I'm starting to bake dinner and the oven is heating up the entire kitchen, so let's dial the Nest thermostat down to 67 degrees.", "output": " <nexa_16>(67.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.312}
+{"index": 333, "query": "Can you make the house 72 degrees Fahrenheit on Nest?", "output": " <nexa_16>(72.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3145}
+{"index": 334, "query": "It's getting way too stuffy in the living room with all these guests over, so please set my Nest thermostat to 68 degrees.", "output": " <nexa_16>(68.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3683}
+{"index": 335, "query": "I woke up shivering in the middle of the night, please raise the Nest thermostat to 72 degrees right away.", "output": " <nexa_16>(72.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3983}
+{"index": 336, "query": "Turn the Nest down to 65 degrees.", "output": " <nexa_16>(65.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3618}
+{"index": 337, "query": "Dial the Nest down to 66 degrees.", "output": " <nexa_16>(66.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3553}
+{"index": 338, "query": "Cool the Nest down to 66.", "output": " <nexa_16>(66.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3122}
+{"index": 339, "query": "Set the Nest thermostat to 72 degrees.", "output": " <nexa_16>(72.0)<nexa_end>", "new_tokens": 9, "latency_s": 0.3103}
+{"index": 340, "query": "Could you start playing the Jazz Classics playlist on the Nest Hub using Deezer?", "output": " <nexa_17>('Deezer', 'Jazz Classics')<nexa_end>", "new_tokens": 11, "latency_s": 0.4666}
+{"index": 341, "query": "cast classic rock essentials on tidal to the nest hub", "output": " <nexa_17>('tidal', 'classic rock essentials')<nexa_end>", "new_tokens": 11, "latency_s": 0.3817}
+{"index": 342, "query": "Can you stream the Today's Top Hits playlist on my Nest Hub with Apple Music?", "output": " <nexa_17>('Apple Music', \"Today's Top Hits\")<nexa_end>", "new_tokens": 14, "latency_s": 0.6427}
+{"index": 343, "query": "stream morning acoustic on spotify to nest speaker", "output": " <nexa_17>('spotify', 'morning acoustic')<nexa_end>", "new_tokens": 10, "latency_s": 0.3531}
+{"index": 344, "query": "Can you play my Chill Vibes playlist on the Nest Hub using Spotify?", "output": " <nexa_17>('Spotify', 'Chill Vibes')<nexa_end>", "new_tokens": 10, "latency_s": 0.3471}
+{"index": 345, "query": "Could you put on the Morning Acoustic playlist through YouTube Music on my Nest Hub?", "output": " <nexa_17>('YouTube Music', 'Morning Acoustic')<nexa_end>", "new_tokens": 11, "latency_s": 0.478}
+{"index": 346, "query": "I'm about to start a high-intensity workout in the home gym, can you put on the Beast Mode Cardio playlist from Pandora on the Nest Hub speaker?", "output": " <nexa_17>('Pandora', 'Beast Mode Cardio')<nexa_end>", "new_tokens": 11, "latency_s": 0.4669}
+{"index": 347, "query": "The kids are having a hard time winding down for bed tonight, so please turn on the Bedtime Lullabies playlist via Amazon Music on their bedroom Nest Hub.", "output": " <nexa_17>('Amazon Music', 'Bedtime Lullabies')<nexa_end>", "new_tokens": 14, "latency_s": 0.6851}
+{"index": 348, "query": "Could you stream the Dinner Party playlist on the Nest Hub using YouTube Music?", "output": " <nexa_17>('YouTube Music', 'Dinner Party')<nexa_end>", "new_tokens": 11, "latency_s": 0.3783}
+{"index": 349, "query": "play jazz vibes playlist on deezer through the nest audio", "output": " <nexa_17>('Deezer', 'jazz vibes')<nexa_end>", "new_tokens": 11, "latency_s": 0.3754}
+{"index": 350, "query": "It's finally Friday evening and I'm ready to unwind with a drink on the patio, please play the Sunset Lounge playlist from Deezer on the Nest Hub.", "output": " <nexa_17>('Deezer', 'Sunset Lounge')<nexa_end>", "new_tokens": 11, "latency_s": 0.3754}
+{"index": 351, "query": "I'm trying to concentrate on my study session before midterms, so please stream the Deep Focus playlist using Spotify over on the Nest Hub.", "output": " <nexa_17>('Spotify', 'Deep Focus')<nexa_end>", "new_tokens": 10, "latency_s": 0.3441}
+{"index": 352, "query": "nest hub play deep focus on pandora", "output": " <nexa_17>('pandora', 'deep focus')<nexa_end>", "new_tokens": 10, "latency_s": 0.3446}
+{"index": 353, "query": "Can you stream my Road Trip 2024 playlist on the Nest Hub with Amazon Music?", "output": " <nexa_17>('Amazon Music', 'Road Trip 2024')<nexa_end>", "new_tokens": 16, "latency_s": 0.5618}
+{"index": 354, "query": "amazon music stream road trip favorites on my nest hub", "output": " <nexa_17>('amazon music', 'road trip favorites')<nexa_end>", "new_tokens": 12, "latency_s": 0.4125}
+{"index": 355, "query": "Can you put on the Lo-Fi Study Beats playlist through Spotify on the Nest Hub?", "output": " <nexa_17>('Spotify', 'Lo-Fi Study Beats')<nexa_end>", "new_tokens": 13, "latency_s": 0.4941}
+{"index": 356, "query": "play today's top hits on spotify on nest hub", "output": " <nexa_17>('spotify', \"today's top hits\")<nexa_end>", "new_tokens": 13, "latency_s": 0.473}
+{"index": 357, "query": "play bedtime beats playlist soundcloud on nest hub", "output": " <nexa_17>('soundcloud', 'bedtime beats')<nexa_end>", "new_tokens": 11, "latency_s": 0.4409}
+{"index": 358, "query": "Can you play the Deep Focus playlist from Tidal on the Nest Hub speaker?", "output": " <nexa_17>('Tidal', 'Deep Focus')<nexa_end>", "new_tokens": 10, "latency_s": 0.3522}
+{"index": 359, "query": "We have guests arriving in about fifteen minutes and I want to set a relaxed atmosphere, so launch the Evening Acoustic Chill playlist on YouTube Music through the living room Nest Hub.", "output": " <nexa_17>('YouTube Music', 'Evening Acoustic Chill')<nexa_end>", "new_tokens": 12, "latency_s": 0.4107}
+{"index": 360, "query": "Please play the Morning Meditation Routine video playlist from Hulu on the Nest Hub display.", "output": " <nexa_18>('Hulu', 'Morning Meditation Routine')<nexa_end>", "new_tokens": 11, "latency_s": 0.3902}
+{"index": 361, "query": "Cast Workout Motivation from Vimeo onto the Nest Hub.", "output": " <nexa_18>('Vimeo', 'Workout Motivation')<nexa_end>", "new_tokens": 11, "latency_s": 0.4279}
+{"index": 362, "query": "Please start streaming the Gordon Ramsay Cooking Masterclass series on the Nest Hub via Netflix.", "output": " <nexa_18>('Netflix', 'Gordon Ramsay Cooking Masterclass')<nexa_end>", "new_tokens": 13, "latency_s": 0.4445}
+{"index": 363, "query": "disney plus play bluey on nest hub", "output": " <nexa_18>('disney plus', 'bluey')<nexa_end>", "new_tokens": 11, "latency_s": 0.3844}
+{"index": 364, "query": "Could you please stream the Relaxing Nature Sounds playlist on YouTube through my Nest Hub?", "output": " <nexa_18>('YouTube', 'Relaxing Nature Sounds')<nexa_end>", "new_tokens": 12, "latency_s": 0.5731}
+{"index": 365, "query": "cast stranger things on netflix to nest hub", "output": " <nexa_18>('netflix', 'stranger things')<nexa_end>", "new_tokens": 10, "latency_s": 0.3471}
+{"index": 366, "query": "Play Yoga Morning playlist using Hulu on Nest Hub.", "output": " <nexa_18>('Hulu', 'Yoga Morning')<nexa_end>", "new_tokens": 10, "latency_s": 0.3455}
+{"index": 367, "query": "Play Stranger Things recap on Nest Hub with Netflix.", "output": " <nexa_18>('Netflix', 'Stranger Things recap')<nexa_end>", "new_tokens": 11, "latency_s": 0.3781}
+{"index": 368, "query": "Could you please play the Italian Cooking Recipes playlist from Disney Plus on my Nest Hub?", "output": " <nexa_18>('Disney Plus', 'Italian Cooking Recipes')<nexa_end>", "new_tokens": 12, "latency_s": 0.4554}
+{"index": 369, "query": "Could you kindly put on the Lo-Fi Study Beats compilation from YouTube on the Google Nest Hub?", "output": " <nexa_18>('YouTube', 'Lo-Fi Study Beats')<nexa_end>", "new_tokens": 13, "latency_s": 0.5088}
+{"index": 370, "query": "Please stream the Daily News Briefing playlist on the Nest Hub using YouTube.", "output": " <nexa_18>('YouTube', 'Daily News Briefing')<nexa_end>", "new_tokens": 11, "latency_s": 0.3797}
+{"index": 371, "query": "stream the office on netflix to my nest hub", "output": " <nexa_18>('netflix', 'office')<nexa_end>", "new_tokens": 9, "latency_s": 0.4539}
+{"index": 372, "query": "Could you kindly open Prime Video and play the Yoga for Beginners playlist on my Nest Hub screen?", "output": " <nexa_18>('Prime Video', 'Yoga for Beginners')<nexa_end>", "new_tokens": 12, "latency_s": 0.4336}
+{"index": 373, "query": "Stream Lo-Fi Beats from YouTube on Nest Hub.", "output": " <nexa_18>('YouTube', 'Lo-Fi Beats')<nexa_end>", "new_tokens": 12, "latency_s": 0.4133}
+{"index": 374, "query": "I would really appreciate it if you could stream the 90s Music Videos collection from Vevo to the Google Nest Hub.", "output": " <nexa_18>('Vevo', '90s Music Videos')<nexa_end>", "new_tokens": 14, "latency_s": 0.4806}
+{"index": 375, "query": "Stream Jazz Lounge playlist on Nest Hub via YouTube.", "output": " <nexa_18>('YouTube', 'Jazz Lounge')<nexa_end>", "new_tokens": 10, "latency_s": 0.3592}
+{"index": 376, "query": "Stream Gordon Ramsay Cooking on Nest Hub from YouTube.", "output": " <nexa_18>('YouTube', 'Gordon Ramsay Cooking')<nexa_end>", "new_tokens": 11, "latency_s": 0.5355}
+{"index": 377, "query": "Play Cartoon Classics from Disney Plus on Nest Hub.", "output": " <nexa_18>('Disney Plus', 'Cartoon Classics')<nexa_end>", "new_tokens": 11, "latency_s": 0.3825}
+{"index": 378, "query": "put on morning yoga routine from youtube on the nest hub", "output": " <nexa_18>('youtube', 'morning yoga routine')<nexa_end>", "new_tokens": 11, "latency_s": 0.4218}
+{"index": 379, "query": "play relaxing rain sounds playlist on youtube to the nest hub", "output": " <nexa_18>('youtube', 'relaxing rain sounds')<nexa_end>", "new_tokens": 12, "latency_s": 0.5309}
+{"index": 380, "query": "Could you open the door? My hands are full.", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2106}
+{"index": 381, "query": "open up the door", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2107}
+{"index": 382, "query": "Lock the door, I'm heading to sleep.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2105}
+{"index": 383, "query": "lock the door", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2435}
+{"index": 384, "query": "Open the front door for me.", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2091}
+{"index": 385, "query": "Lock the entryway door right away.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2361}
+{"index": 386, "query": "Secure the door with the lock.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2085}
+{"index": 387, "query": "please lock the front door", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2078}
+{"index": 388, "query": "Please open up the door.", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2087}
+{"index": 389, "query": "Open up the main entrance door.", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.23}
+{"index": 390, "query": "open door for me", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2095}
+{"index": 391, "query": "open the door please", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2243}
+{"index": 392, "query": "Go ahead and lock the door, thanks.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2121}
+{"index": 393, "query": "Unlock and open the door now.", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2115}
+{"index": 394, "query": "Lock up the door immediately, please.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2108}
+{"index": 395, "query": "Open the door, someone is outside.", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2182}
+{"index": 396, "query": "lock door now", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2883}
+{"index": 397, "query": "open door", "output": " <nexa_19>('open')<nexa_end>", "new_tokens": 6, "latency_s": 0.2806}
+{"index": 398, "query": "Lock the front door right now.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2427}
+{"index": 399, "query": "Hey, make sure the door is locked.", "output": " <nexa_19>('lock')<nexa_end>", "new_tokens": 6, "latency_s": 0.2741}
+{"index": 400, "query": "Why is it customary to wear green on Saint Patrick's Day?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2232}
+{"index": 401, "query": "How did Leonardo da Vinci manage to excel across so many completely different fields of study?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1514}
+{"index": 402, "query": "What year was the World Wide Web created by Tim Berners-Lee and where was he working at the time?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1564}
+{"index": 403, "query": "Who is credited with creating the World Wide Web and in what year was it launched?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2067}
+{"index": 404, "query": "What country hosted the very first modern Olympic Games in 1896?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2294}
+{"index": 405, "query": "What is the difference between hornets, wasps, and yellowjackets?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1856}
+{"index": 406, "query": "Has an NFL team ever gone completely undefeated throughout an entire season and playoffs?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1666}
+{"index": 407, "query": "Which nation won the very first Rugby World Cup tournament back in 1987?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 408, "query": "Why is the Dead Sea so salty, and where does its water come from?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.3185}
+{"index": 409, "query": "Why do our fingers get wrinkly after being in water for a long time?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1389}
+{"index": 410, "query": "Who was Mansa Musa, and how wealthy was he compared to modern billionaires?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.139}
+{"index": 411, "query": "Is Mount Chimborazo actually farther from the center of the Earth than Mount Everest?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.146}
+{"index": 412, "query": "How many bones are in the adult human body compared to a newborn baby?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1986}
+{"index": 413, "query": "What real-life event inspired Freddie Mercury to write the song Bohemian Rhapsody, or did he ever explain its meaning?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1597}
+{"index": 414, "query": "Which blood type is considered the universal red blood cell donor, and why?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 415, "query": "Why did the Bronze Age collapse happen around 1200 BCE?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 416, "query": "When was the steam engine invented and how did James Watt improve upon Newcomen's earlier design?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1394}
+{"index": 417, "query": "Why do our fingers get wrinkled after staying in the water for a long time?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 418, "query": "Who invented the safety bicycle, and why was it called that compared to the penny-farthing?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 419, "query": "Can you tell me how many Grand Slam singles titles Serena Williams has won?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 420, "query": "Why do monarch butterflies migrate thousands of miles to Mexico every winter?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 421, "query": "Why is the Dead Sea so salty, and where does its water actually come from?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 422, "query": "Which movie was the first feature-length animated film ever released?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 423, "query": "Can you explain what happens when an object crosses the event horizon of a black hole?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 424, "query": "What is Freddie Mercury's real birth name and where was he born?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 425, "query": "Can you explain the difference between voluntary and involuntary muscles and give examples of each?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 426, "query": "Tell me about the Defenestration of Prague and how it triggered the Thirty Years' War.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 427, "query": "Can you tell me which movie won the very first Academy Award for Best Picture?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 428, "query": "What is the Wallace Line, and how does it separate distinct biogeographical zones in Indonesia?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 429, "query": "What's a contronym? Give me a few common examples in English.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 430, "query": "Which country was the first to grant women the right to vote in national elections?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 431, "query": "Who currently holds the official world record for the fastest 100-meter sprint, and what was the time?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 432, "query": "Can you explain what happens when a star goes supernova?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1747}
+{"index": 433, "query": "What were the main economic and military consequences of the Peloponnesian War on ancient Greece?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.177}
+{"index": 434, "query": "Can you give me five good synonyms for meticulously?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1427}
+{"index": 435, "query": "Who is the only boxer to retire as an undefeated world heavyweight champion?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 436, "query": "Why was Vincent van Gogh never recognized as a successful painter during his lifetime?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1395}
+{"index": 437, "query": "What is the smallest bone in the human body and where is it located?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1637}
+{"index": 438, "query": "Is Africa larger in land area than North America?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1462}
+{"index": 439, "query": "Who invented the ice cream cone and when was it first served?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.14}
+{"index": 440, "query": "What are Saturn's rings primarily composed of, and how thick are they?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 441, "query": "What is the maximum break score achievable in a standard frame of snooker without fouls?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 442, "query": "What is the oldest living tree species currently known on Earth?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1444}
+{"index": 443, "query": "How did Percy Spencer discover that microwaves could heat food while working on radar technology?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1619}
+{"index": 444, "query": "Who was Ching Shih and how did she become the most successful pirate in history?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1507}
+{"index": 445, "query": "What is the oldest living individual tree in the world, and where is it located?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 446, "query": "Which bone in the human body is the smallest and where is it located?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1398}
+{"index": 447, "query": "Why was the QWERTY keyboard layout designed that way originally?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1397}
+{"index": 448, "query": "Why is Venus hotter than Mercury even though Mercury is closer to the Sun?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 449, "query": "What was the very first commercial mobile phone and how much did it weigh?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1589}
+{"index": 450, "query": "How many square feet are in 2.5 acres?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1848}
+{"index": 451, "query": "If I deposit $5,000 in a high-yield savings account earning 4.5% annual interest compounded monthly, how much will I have after 3 years?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1592}
+{"index": 452, "query": "How much do I need to put into savings each month to reach $50,000 in 5 years at 4% interest?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1394}
+{"index": 453, "query": "Count the total number of business days between October 1 and November 15.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1394}
+{"index": 454, "query": "Divide an $82 grocery receipt three ways, but add $15 extra to one person's share.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 455, "query": "Calculate a 15% gratuity on a $42 diner check.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1394}
+{"index": 456, "query": "Calculate the total interest paid on a 5-year auto loan of $28,000 with an APR of 5.9%.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 457, "query": "Convert 75,000 South Korean won to US dollars.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 458, "query": "What is 37 times 14?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1423}
+{"index": 459, "query": "How many days until June 18th?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1448}
+{"index": 460, "query": "Add 5/6 and 3/4 together and simplify the fraction.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.14}
+{"index": 461, "query": "We spent $84 at a bar. Mark had $30 worth of drinks, and the remaining amount needs to be split evenly between Sarah and me. How much do Sarah and I each pay?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 462, "query": "If a newborn baby weighs 7 pounds 11 ounces, what is that weight in grams?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 463, "query": "What is 18 times 18?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 464, "query": "What is 450 grams converted to pounds?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1503}
+{"index": 465, "query": "Split a $96 pizza order among 4 people, but one person didn't have drinks so deduct $8 from their share and split that remainder among the other three.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 466, "query": "How long will it take to double my money if my savings account earns 5% interest annually?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 467, "query": "Split $56.70 three ways.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 468, "query": "Convert 14 stone 5 pounds to kilograms.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 469, "query": "Convert 500 milligrams to grains.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 470, "query": "If I drive at 65 miles per hour for 3 and a half hours, how far will I travel?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1499}
+{"index": 471, "query": "What is 350 degrees Fahrenheit in Celsius?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.149}
+{"index": 472, "query": "How much total interest will I pay on a 5-year car loan of $28,000 with a 7.2% APR?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1425}
+{"index": 473, "query": "How many Indian rupees can I get for 50 US dollars?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1421}
+{"index": 474, "query": "How many days until New Year's Eve?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 475, "query": "If the total bill is $95.40 and Sarah had a $25 entrée while the other two of us split the remainder equally, what do the two of us owe?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2482}
+{"index": 476, "query": "Which is bigger, 5/8 or 7/11?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2034}
+{"index": 477, "query": "What is 120 kilometers per hour converted to knots?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.22}
+{"index": 478, "query": "What is 3/8 converted to a decimal and percentage?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 479, "query": "Divide an Uber fare of $38.40 among 3 passengers.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 480, "query": "What is the volume of a cone with a base radius of 3 meters and a height of 9 meters?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 481, "query": "If an item costs $45 and there's a 15% discount plus 8% sales tax, what is the total price?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 482, "query": "Convert 450 square meters to square feet.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 483, "query": "What is the percentage change from 1,200 down to 950?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1504}
+{"index": 484, "query": "Convert 2 cups of all-purpose flour to grams.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 485, "query": "Calculate the per-person cost for 7 people splitting an Airbnb total of $1,850.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1428}
+{"index": 486, "query": "Convert 120 kilometers per hour to meters per second.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 487, "query": "Convert 8 fluid ounces to cups.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 488, "query": "Can you split a $210 check 5 ways, but add a 20% tip first? What is each person's share?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 489, "query": "Split a $142 dinner tab four ways with an 18 percent gratuity added.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 490, "query": "Convert 500 square meters into square feet.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 491, "query": "What is 2 to the power of 9?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 492, "query": "A pair of shoes is $95 with an extra 15% off coupon. How much do I save?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 493, "query": "What is the simple interest earned on a $12,000 principal at 3.2% per year over 18 months?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1869}
+{"index": 494, "query": "If I deposit $10,000 into a high-yield savings account earning 4.5% annual interest compounded monthly, how much will I have after 5 years?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1732}
+{"index": 495, "query": "What's the difference in monthly payments between a 15-year and a 30-year mortgage on $250,000 at 6%?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1996}
+{"index": 496, "query": "How many meters per second is 45 miles per hour?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1989}
+{"index": 497, "query": "How do you divide 2/3 by 4/5?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1442}
+{"index": 498, "query": "We have a $210 lunch check split among 5 people. How much does each person pay if we want to tip 20%?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1421}
+{"index": 499, "query": "Convert 450 grams of flour to ounces.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 500, "query": "If you were granted three wishes by a genie, what would you wish for?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 501, "query": "What's your favorite dessert flavor, chocolate or vanilla?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 502, "query": "Where did you get your name from?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1971}
+{"index": 503, "query": "Peace out, heading into the movie theater now.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1695}
+{"index": 504, "query": "What's your favorite sport to watch when the Olympics are on?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1629}
+{"index": 505, "query": "Going through a painful breakup right now and it's hard to imagine ever feeling happy again.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1471}
+{"index": 506, "query": "That was stellar work, high five!", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1685}
+{"index": 507, "query": "What gets wetter the more it dries?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 508, "query": "Roast my life choices: I just ate cold pizza for breakfast and ice cream for lunch.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1848}
+{"index": 509, "query": "Do you have a favorite quote or inspirational saying?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1537}
+{"index": 510, "query": "Can you describe your digital environment? What does the inside of a smartphone look like to software?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 511, "query": "Can you give me a little pep talk before my big job interview?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1419}
+{"index": 512, "query": "You have no idea how much easier you make my daily routine, thank you!", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1785}
+{"index": 513, "query": "If you had to choose a favorite video game franchise, which one takes the crown?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 514, "query": "What's the meaning of life from an AI's perspective?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 515, "query": "I really appreciate all your help, you did an amazing job.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 516, "query": "If you had to choose a favorite planet in the solar system, which one stands out to you?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1482}
+{"index": 517, "query": "I'm feeling pretty lonely right now and just need some company.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 518, "query": "How's everything going with you?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1428}
+{"index": 519, "query": "Do you ever get jealous of other artificial intelligences that get all the hype?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 520, "query": "Rate my outfit idea: a Hawaiian shirt with formal suit trousers and combat boots.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 521, "query": "Top of the morning to you! How are things running on your end today?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1441}
+{"index": 522, "query": "Greetings! Hope your morning is off to a smooth and bright start.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1423}
+{"index": 523, "query": "Do you have any pets?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 524, "query": "Buenos dias! Wishing you a productive and bug-free day.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 525, "query": "G'day mate! Just dropping in to say a quick hello.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 526, "query": "I'm feeling intense imposter syndrome at my new tech job. Can you remind me why I deserve to be here?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 527, "query": "I'm boarding my flight right now, so peace out until I touch down in Chicago.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.151}
+{"index": 528, "query": "I'm genuinely impressed by how quick your answers are.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1866}
+{"index": 529, "query": "Whoever trained your language model did an immaculate job, hats off to them!", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1997}
+{"index": 530, "query": "I miss my family so much today and feel a bit homesick.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1541}
+{"index": 531, "query": "Nobody remembered my birthday today, so I'm feeling pretty down.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 532, "query": "Good afternoon! Just dropping in to say hi before my next conference call.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1514}
+{"index": 533, "query": "Give me a brain teaser riddle where the answer is something in nature.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1897}
+{"index": 534, "query": "I would give you a five-star review if I could.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 535, "query": "What is your favorite holiday tradition across any culture in the world?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1416}
+{"index": 536, "query": "What's your favorite mode of transportation? Fast trains, old sailing ships, or airplanes?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 537, "query": "Do you believe in ghosts or paranormal phenomena?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 538, "query": "What's the hardest part about being a virtual assistant on someone's smartphone?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 539, "query": "It's been real, gotta run now!", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1765}
+{"index": 540, "query": "Do you ever get confused by human emotions?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.3228}
+{"index": 541, "query": "Do you have a favorite season of the year, like autumn or spring?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1965}
+{"index": 542, "query": "If you had to pick a hobby for yourself outside of answering prompts, what would you choose?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1439}
+{"index": 543, "query": "Hey there, what's up?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 544, "query": "Howdy partner! Long time no talk.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 545, "query": "What's your absolute favorite pizza topping combination?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1512}
+{"index": 546, "query": "Cheers for that, you just saved me at least an hour of banging my head against the wall.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 547, "query": "You're like a pocket-sized genius, I swear your answers never fail to amaze me.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1395}
+{"index": 548, "query": "Who actually chose your default voice and personality settings?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1395}
+{"index": 549, "query": "Just wanted to drop in and say hello.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1393}
+{"index": 550, "query": "I have three big exams scheduled in the same week, what's the most efficient way to divide my study time between them?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 551, "query": "What should I include in a basic first aid kit for a dog when taking them on long backcountry hiking trips?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1398}
+{"index": 552, "query": "Can you suggest effective ways to soothe a dog's severe anxiety during thunderstorms and fireworks?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1393}
+{"index": 553, "query": "Can you suggest a cozy coffee shop nearby that has good vegan pastries and allows laptops?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1393}
+{"index": 554, "query": "I have a north-facing apartment balcony with mostly shade, what flowering perennials would you recommend?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 555, "query": "I want to take a wellness and yoga retreat abroad, what countries or regions do you recommend?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 556, "query": "What are the best mobility drills and dynamic stretches to do before heavy squatting?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 557, "query": "What are the best puzzle feeders or interactive toys to keep a high-energy indoor cat mentally stimulated during the day?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 558, "query": "Can you recommend the most durable cordless hedge trimmers and pruning shears for heavy garden cleanup?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 559, "query": "How can I style an oversized beige trench coat for a casual everyday street style look?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 560, "query": "What should I order at a traditional dim sum restaurant if I'm going for the first time and want the classic dishes?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 561, "query": "What are some quick, high-protein meal prep ideas for lunch that don't need to be microwaved?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 562, "query": "Can you explain whether a high-yield savings account or a certificate of deposit makes more sense for a house down payment in two years?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 563, "query": "Can you suggest some versatile outerwear jackets that transition well from winter to spring?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 564, "query": "Any creative white elephant gift ideas under twenty dollars that people will actually fight over?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 565, "query": "What's the best organic potting soil mix to buy for growing tomatoes in containers on a balcony?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 566, "query": "Can you suggest smart storage solutions for managing tangled charging cables and electronics clutter in a home office?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 567, "query": "What are good Christmas presents for a 10-year-old girl who is interested in science and coding?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 568, "query": "Can you suggest effective strategies to overcome chronic procrastination when facing a huge thesis project?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 569, "query": "Could you give me some recommendations for authentic Mexican street taco spots that aren't overly touristy?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 570, "query": "Can you suggest some versatile capsule wardrobe essentials for a minimalist winter style?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 571, "query": "Could you give me some practical advice on reducing screen fatigue and digital distractions while working long hours on a laptop?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 572, "query": "Could you give me some restaurant recommendations for family-friendly seafood dining in Seattle near the waterfront?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 573, "query": "What's a good healthy substitute for heavy cream in pasta sauce?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 574, "query": "Can you suggest a realistic daily cleaning routine for working parents to keep the house from getting totally chaotic?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 575, "query": "I'm looking for a cozy, lighthearted sitcom similar to Ted Lasso or Parks and Recreation to unwind after work.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 576, "query": "I'm struggling with terrible afternoon brain fog while studying, what habits or adjustments can help boost my focus?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 577, "query": "What's a good 4-day workout split for someone trying to build muscle without spending hours in the gym?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 578, "query": "I have an outdoor summer wedding with a cocktail dress code coming up, what fabric and dress style would you suggest?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 579, "query": "What are some fast-paced murder mystery books with an unexpected plot twist at the end?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1658}
+{"index": 580, "query": "Recommend a good beginner soil mix ratio for starting seeds indoors under grow lights.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1416}
+{"index": 581, "query": "Can you suggest thoughtful ways to support a partner who is going through severe burnout at work?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1417}
+{"index": 582, "query": "What are some wholesome, laugh-out-loud contemporary romance books to read on vacation?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 583, "query": "What books would you recommend for someone who loves dark academia aesthetics like The Secret History?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.142}
+{"index": 584, "query": "Could you suggest creative 1st anniversary paper gift ideas for my husband?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1418}
+{"index": 585, "query": "Can you recommend an effective deshedding brush or grooming tool for a double-coated Golden Retriever?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1434}
+{"index": 586, "query": "What would be a fun and engaging STEM gift for a curious 7-year-old girl?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1423}
+{"index": 587, "query": "What are some safe and vibrant destinations for a first-time solo female traveler?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1425}
+{"index": 588, "query": "Can you recommend natural remedies or companion plants to keep aphids away from my garden roses?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 589, "query": "What shoes should I wear with a navy blue cocktail dress to a summer wedding?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1428}
+{"index": 590, "query": "What's a thoughtful wedding gift for a couple who already lived together and didn't register for anything?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1577}
+{"index": 591, "query": "Suggest some kid-friendly brunch spots in Chicago that take reservations.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1474}
+{"index": 592, "query": "Can you suggest a good time management system for balancing college classes with a part-time job?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 593, "query": "How should I tackle deep-cleaning and decluttering a messy garage that's completely packed with old boxes?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1553}
+{"index": 594, "query": "How can I stop procrastinating and actually focus on writing my master's thesis?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1598}
+{"index": 595, "query": "Suggest some underrated cities in Japan to visit besides Tokyo, Kyoto, and Osaka.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1792}
+{"index": 596, "query": "Could you suggest some highly rated foreign language crime dramas or Nordic noir shows on streaming right now?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1523}
+{"index": 597, "query": "Could you give me some recommendations for historic mountain towns in Europe to visit during the winter?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1581}
+{"index": 598, "query": "Which colors complement warm undertones and olive skin best when building an everyday wardrobe?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1446}
+{"index": 599, "query": "Can you recommend a romantic Italian restaurant with outdoor seating for our anniversary?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 600, "query": "Generate a skills section outline for an IT project manager resume that includes both agile methodologies and technical tools.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.14}
+{"index": 601, "query": "I need an elegy poem honoring a beloved pet dog who recently passed away.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.14}
+{"index": 602, "query": "Can you draft a rhyming children's poem about a friendly dragon who loves baking pies?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1718}
+{"index": 603, "query": "Can you create a detailed 5-paragraph essay outline on the economic impacts of climate change?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1474}
+{"index": 604, "query": "Create a fun, energetic sales copy description for an ergonomic RGB mechanical gaming keyboard.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 605, "query": "I need an easy-to-understand summary of the theory of general relativity for a beginner.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 606, "query": "Draft a descriptive and stylish catalog overview for a pair of vintage high-waisted denim jeans.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 607, "query": "I need a clear outline for an expository essay explaining how blockchain technology works and its potential uses outside crypto.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 608, "query": "Rephrase this awkward sentence so it flows better: 'Due to the fact that it was raining outside heavily, we decided against going.'", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.3039}
+{"index": 609, "query": "I need a cute couple's anniversary caption for an Instagram carousel post.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2567}
+{"index": 610, "query": "Can you create an inspirational spoken-word poem about resilience and never giving up on your dreams?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1439}
+{"index": 611, "query": "Help me write a compelling summary section for my resume highlighting 5 years of digital marketing experience.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1434}
+{"index": 612, "query": "Write a funny short story about an office printer that gains sentience and starts dictating company policy.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 613, "query": "Could you provide a concise summary of the Cold War and its major flashpoints?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 614, "query": "Can you tell me how to say 'Excuse me, do you speak English?' in Portuguese?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 615, "query": "I have to give a 5-minute keynote opening remarks at a local environmental summit, can you write an outline and intro?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 616, "query": "Can you create an acrostic poem using the word 'AUTUMN' with cozy imagery?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 617, "query": "Can you write a flash fiction piece about two strangers who keep missing each other at the same train platform every morning?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 618, "query": "Can you condense this two-page resume down to a concise one-page summary format?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 619, "query": "I need a compelling product description for an organic fair-trade dark roast ground coffee bag.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 620, "query": "Help me write an enticing menu description for our new artisanal wood-fired truffle mushroom pizza.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 621, "query": "Put together an outline for an analytical essay on the role of symbolism in The Great Gatsby.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 622, "query": "Can you come up with a catchy slogan for a high-end eco-friendly running shoe brand?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 623, "query": "Draft a formal cover letter for an executive assistant application, emphasizing confidentiality and calendar management.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 624, "query": "Can you give me a brief synopsis of the Peloponnesian War between Athens and Sparta?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 625, "query": "Can you come up with a short mystery story where a priceless painting vanishes during a thunderstorm?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 626, "query": "Help me write an emotional bridge for an R&B ballad about realizing a relationship is over.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1419}
+{"index": 627, "query": "Write a free-verse poem capturing the lonely feeling of walking through an empty city at 3 AM.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 628, "query": "Write a short bedtime story about a curious squirrel who discovers a magical glowing acorn in the hollow of an oak tree.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 629, "query": "What is the theory of general relativity? Give me a concise overview without too much technical jargon.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1713}
+{"index": 630, "query": "Need an inspiring graduation caption for Instagram with a couple of good hashtags.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1991}
+{"index": 631, "query": "Can you write a whimsical children's poem about a pirate who is terrified of water?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1856}
+{"index": 632, "query": "Can you proofread this short thank-you note and fix any grammatical issues?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1897}
+{"index": 633, "query": "Give me five catchy advertising slogans for a local independent coffee shop.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2073}
+{"index": 634, "query": "Can you write a punchy e-commerce description for a matte finish, waterproof liquid eyeliner?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2275}
+{"index": 635, "query": "Help me outline a persuasive essay arguing why high schools should start later in the morning.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2066}
+{"index": 636, "query": "Help me write a warm 40th birthday toast to my best friend highlighting our adventures together.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1442}
+{"index": 637, "query": "Can you create an Amazon listing description for an ergonomic memory foam travel pillow, including key bullet points?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1424}
+{"index": 638, "query": "I need an empowering marketing slogan for a women-only boxing and fitness gym.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 639, "query": "Could you rephrase this sentence so it's in the active voice instead of passive: 'The final budget proposal was rejected by the board of directors'?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1663}
+{"index": 640, "query": "Can you suggest a funny TikTok caption for a video of my golden retriever failing an obstacle course?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 641, "query": "Could you review my resume's work experience section and suggest stronger action verbs instead of 'helped' and 'responsible for'?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 642, "query": "Give me a short summary of the difference between nuclear fission and nuclear fusion.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1397}
+{"index": 643, "query": "Brainstorm five memorable marketing slogans for a mobile pet grooming service.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 644, "query": "Write a brief cyberpunk story about an underground street race in a neon-lit futuristic Tokyo.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1938}
+{"index": 645, "query": "Write a short, rhyming poem to celebrate my sister's 30th birthday.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1937}
+{"index": 646, "query": "Can you write a spooky flash fiction story under 300 words with an unexpected twist ending?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1424}
+{"index": 647, "query": "Write a three-stanza poem celebrating a grandmother's 80th birthday with warm rhyming verses.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1443}
+{"index": 648, "query": "Translate 'Could we please have the bill?' into conversational Italian.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 649, "query": "Give me a silly limerick about a clumsy pirate who can't find his treasure map.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1581}
+{"index": 650, "query": "Turn on battery saver mode right now.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2312}
+{"index": 651, "query": "Can you remove the company name from David Lee's contact?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.198}
+{"index": 652, "query": "Read my last WhatsApp text to me.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 653, "query": "Delete duplicate photos and blurry pictures from my gallery.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 654, "query": "Read me the contents of the email titled 'Flight Confirmation'.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1424}
+{"index": 655, "query": "Switch off airplane mode so I can get my cellular data back.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 656, "query": "Share the Wi-Fi password for our current connection via QR code.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 657, "query": "Merge duplicate contact entries for Robert Johnson into one.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1621}
+{"index": 658, "query": "Toggle Bluetooth off and back on again to refresh the connection.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1462}
+{"index": 659, "query": "Activate airplane mode so my battery doesn't drain searching for signal.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 660, "query": "Can you switch on Bluetooth so my phone can detect nearby devices?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 661, "query": "Can you turn on Wi-Fi for me?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 662, "query": "Shut off low power mode so my background apps can refresh.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 663, "query": "Edit Robert's contact to add his wife's name in the notes field.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1738}
+{"index": 664, "query": "Reset my font size back to the default setting.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 665, "query": "Shut off the torch light please.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1623}
+{"index": 666, "query": "Can you turn off dark theme and go back to light mode?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1635}
+{"index": 667, "query": "How much free storage do I have left on internal memory?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1489}
+{"index": 668, "query": "Can you change David's work email address in my address book?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1418}
+{"index": 669, "query": "Take a screenshot of this page and save it to my gallery.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1908}
+{"index": 670, "query": "Do I have any missed calls today?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1878}
+{"index": 671, "query": "Check if I missed a call from an unknown number this afternoon.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.3683}
+{"index": 672, "query": "Read back the last text I received.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1471}
+{"index": 673, "query": "Switch my connection over to the 5GHz Wi-Fi network.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.142}
+{"index": 674, "query": "Erase all duplicate contacts saved on this device.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 675, "query": "Delete John Doe from my contacts list.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 676, "query": "Schedule dark theme to turn on every night at 9 PM.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 677, "query": "Clear the stopwatch counter.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1589}
+{"index": 678, "query": "Turn off and remove my 6:30 AM wake-up call permanently.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 679, "query": "How long was my last phone conversation with David?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 680, "query": "Add a home address to Jessica Miller's contact card.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 681, "query": "Toggle the flashlight on.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 682, "query": "Make the text size bigger across the entire system, I'm having trouble reading it.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 683, "query": "Disable cellular data while I'm traveling to avoid roaming charges.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 684, "query": "Clean out my downloads folder and remove old setup files.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1416}
+{"index": 685, "query": "Do I have any pending notifications right now?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 686, "query": "Turn off Bluetooth completely so my battery doesn't drain.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.14}
+{"index": 687, "query": "Check my current battery health and maximum capacity.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1772}
+{"index": 688, "query": "Switch off the Bluetooth antenna.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1398}
+{"index": 689, "query": "Resume the stopwatch.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1453}
+{"index": 690, "query": "Dim the flashlight brightness a little bit.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.209}
+{"index": 691, "query": "Can you disable power saving mode since my phone is fully charged?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2107}
+{"index": 692, "query": "What is the network name and password for my personal hotspot?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.18}
+{"index": 693, "query": "Disable notification badges on app icons across my home screen.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1762}
+{"index": 694, "query": "Disable auto screen rotation.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1406}
+{"index": 695, "query": "Record another lap time please.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1417}
+{"index": 696, "query": "Delete my 6:30 AM alarm.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1423}
+{"index": 697, "query": "Turn off the flashlight so my battery doesn't drain.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1506}
+{"index": 698, "query": "Turn on Wi-Fi calling in my settings.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1417}
+{"index": 699, "query": "Put my phone in flight mode before take-off.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 700, "query": "Did I close all three of my activity rings yesterday?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 701, "query": "Log my bench press workout of 3 sets at 185 pounds in Strong.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 702, "query": "How many steps do I have left to hit my daily 10,000 step goal on Fitbit?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 703, "query": "Change the tip on my Uber Eats order from 15% to 20%.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 704, "query": "Check how many Audible credits I have left in my account.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 705, "query": "Modify our reservation at Osteria Mozza tonight from four guests to six.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 706, "query": "Did Amazon stock hit a new high today?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.142}
+{"index": 707, "query": "Post on Threads saying 'Coffee tastes ten times better on a chilly Saturday morning.'", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1663}
+{"index": 708, "query": "Turn on the sleep timer in Apple Podcasts for 45 minutes.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2254}
+{"index": 709, "query": "Cancel my upcoming reservation at the Hilton Garden Inn through Booking.com.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1425}
+{"index": 710, "query": "Send $45 to Dave on Venmo for last night's dinner.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.142}
+{"index": 711, "query": "Add 24 ounces of water to my daily hydration log in Fitbit.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 712, "query": "Are there any good middle-row seats left for Oppenheimer tonight at AMC?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 713, "query": "Move the recipe draft from my unorganized notes folder into the 'Baking' notebook in Evernote.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1492}
+{"index": 714, "query": "Set an audiobook sleep timer in Audible for the end of this chapter.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 715, "query": "Confirm my 7 PM reservation at Blue Hill and add outdoor patio preference if available.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1965}
+{"index": 716, "query": "Return the denim jacket from my latest ASOS order.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 717, "query": "Add a note to my OpenTable reservation saying that we are celebrating an anniversary.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 718, "query": "Resume playing my audiobook on Audible where I left off.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1591}
+{"index": 719, "query": "Skip to the next song in Amazon Music.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1646}
+{"index": 720, "query": "How is the Dow Jones industrial average doing since market open?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1419}
+{"index": 721, "query": "Update my WhatsApp status with 'Out of the country until next Monday, reach me via email.'", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 722, "query": "Split the bill of $84.50 equally with 3 people and send Zelle payment requests.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 723, "query": "Download the offline Spanish language pack in Apple Translate so I have it without cellular data.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 724, "query": "Download the e-book 'Atomic Habits' so I can read it offline on Google Play Books.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 725, "query": "Download the newest episode of Hardcore History for offline listening.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 726, "query": "Add oat milk, sourdough bread, and avocados to my grocery list in Google Keep.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 727, "query": "Download the newest three episodes of Hardcore History over Wi-Fi so I can listen offline.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 728, "query": "Check my Best Buy rewards balance and see if I have any reward certificates.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 729, "query": "Book an UberXL to the convention center for 5 passengers.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1401}
+{"index": 730, "query": "Switch Kindle reading mode to dark theme with sepia pages.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 731, "query": "Share the last photo I took to my Instagram Story with the location sticker set to Central Park.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1403}
+{"index": 732, "query": "What is the current 52-week high and low for Amazon?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 733, "query": "Show me the synchronized lyrics for the track currently playing.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1776}
+{"index": 734, "query": "Increase the narration speed to 1.5x on Audible.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1528}
+{"index": 735, "query": "What was my average resting heart rate while sleeping last night according to Oura?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1788}
+{"index": 736, "query": "Change the default target language in my translation app to Mandarin Chinese.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.3272}
+{"index": 737, "query": "Record my current body weight as 168.5 pounds in Whoop.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2093}
+{"index": 738, "query": "Turn on repeat mode for this album in Spotify.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1431}
+{"index": 739, "query": "Reserve two reclining middle-row seats on Fandango for the 8 PM screening of Gladiator II.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.142}
+{"index": 740, "query": "Resume reading 'Project Hail Mary' from where I left off in the Kindle app.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1695}
+{"index": 741, "query": "Send $45 to Dave on Venmo for dinner last night.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 742, "query": "How is the S&P 500 performing this morning?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 743, "query": "Turn on bass boost in the Spotify equalizer settings.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 744, "query": "Open Google Translate in live conversation mode for Spanish and English.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1461}
+{"index": 745, "query": "Add Berkshire Hathaway Class B to my stock watchlist.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1595}
+{"index": 746, "query": "Cancel the subscription order for laundry detergent on Amazon Subscribe & Save.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1615}
+{"index": 747, "query": "Loop the track that's playing right now.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 748, "query": "What are the ticket prices for standard versus 3D screenings of Avatar at Landmark Theatres?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 749, "query": "Post my latest photo to Instagram with the caption 'Sunday coffee run'.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 750, "query": "Set the bedroom motorized blinds to open automatically at sunrise tomorrow.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1963}
+{"index": 751, "query": "Group the hallway sconces and stairwell lights into a single pathway scene.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1744}
+{"index": 752, "query": "Adjust the nightlight on the baby monitor to 20% warm white.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1405}
+{"index": 753, "query": "Did anyone ring the front doorbell while I was out this afternoon?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 754, "query": "Preheat the kitchen oven to 400 degrees Fahrenheit on bake.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1442}
+{"index": 755, "query": "Run an extra rinse and high spin cycle on the smart washer.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 756, "query": "Open the living room motorized blinds halfway to let some light in.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1418}
+{"index": 757, "query": "Disable away mode on the front porch smart outlet.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1414}
+{"index": 758, "query": "Turn off the infrared night vision on the porch doorbell camera.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1415}
+{"index": 759, "query": "Can you make the standing fan oscillate?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1557}
+{"index": 760, "query": "Schedule the robot vacuum to clean the entire downstairs every weekday at 10 AM.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1721}
+{"index": 761, "query": "Can you raise the volume on the Samsung TV to 25?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1418}
+{"index": 762, "query": "Send the robot vacuum back to its charging dock.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1418}
+{"index": 763, "query": "Schedule the smart washing machine to start at 6 AM tomorrow morning.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1426}
+{"index": 764, "query": "Turn off the coffee maker warming plate in the kitchen.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1507}
+{"index": 765, "query": "Clean under the dining table with the robovac.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.143}
+{"index": 766, "query": "Turn off all the ceiling fans downstairs.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1426}
+{"index": 767, "query": "Turn on the front lawn sprinklers for 15 minutes.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1413}
+{"index": 768, "query": "Adjust the package detection sensitivity zone on the front doorbell camera.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 769, "query": "Are any lights left on in the garage?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 770, "query": "Turn on the wrinkle prevent feature on the clothes dryer.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.154}
+{"index": 771, "query": "Reset the filter replacement alert on the office air purifier.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.2182}
+{"index": 772, "query": "Did the kitchen coffee maker finish brewing yet?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1472}
+{"index": 773, "query": "How much electricity has the living room smart plug used this month?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.205}
+{"index": 774, "query": "Did the backyard camera detect any animals in the garden last night?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 775, "query": "Turn on the air purifier in the living room.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1411}
+{"index": 776, "query": "Stop moving the living room motorized shades right now.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1488}
+{"index": 777, "query": "Turn on cry detection notifications for the crib monitor.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1834}
+{"index": 778, "query": "Play white noise through the baby monitor speaker.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1556}
+{"index": 779, "query": "Show me the live camera feed from the front doorbell.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 780, "query": "Can you reset the smart plug in the basement to factory settings?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1604}
+{"index": 781, "query": "Show me the live video feed from the front porch doorbell camera.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1517}
+{"index": 782, "query": "What is the current wattage draw on the refrigerator's smart plug right now?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 783, "query": "Enable continuous 24/7 video recording on the patio surveillance camera.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 784, "query": "Talk through the baby monitor intercom to say goodnight.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1772}
+{"index": 785, "query": "Is the lint trap filter in the dryer clean or does it need to be emptied?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1408}
+{"index": 786, "query": "Turn on the oven light so I can see inside.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1409}
+{"index": 787, "query": "Skip tomorrow morning's sprinkler cycle for the side yard.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.141}
+{"index": 788, "query": "Pause the washing machine so I can toss in an extra shirt.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1555}
+{"index": 789, "query": "Switch the living room floor lamp to movie mode.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1602}
+{"index": 790, "query": "How much filter life is left on the Dyson air purifier?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1982}
+{"index": 791, "query": "Lower the window shades downstairs so the sun doesn't heat up the house.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1775}
+{"index": 792, "query": "Run a descaling and cleaning cycle on the Keurig.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1872}
+{"index": 793, "query": "Set the garage door to close automatically every night at 10 PM.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1428}
+{"index": 794, "query": "Pause the washer so I can toss in an extra shirt.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1412}
+{"index": 795, "query": "Show me the live video feed from the front door Ring doorbell.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1402}
+{"index": 796, "query": "Did the washing machine finish spinning?", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1399}
+{"index": 797, "query": "Switch the oven from conventional bake to convection roast at 375.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1407}
+{"index": 798, "query": "Brew me a double espresso using the smart coffee maker.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1404}
+{"index": 799, "query": "Enable the ionizer function on the basement air purifier.", "output": " <nexa_20>()<nexa_end>", "new_tokens": 4, "latency_s": 0.1646}

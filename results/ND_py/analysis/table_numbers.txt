@@ -1,0 +1,21 @@
+nexa 1,7,12,14,5,6,21: {1: 'def get_trending_news(query, language):\n    """\n    Retrieves a collection of trending news articles relevant to a specified query and language.\n\n    Parameters:\n    - query (str): Topic for news articles.\n    - language (str): ISO 639-1 language code. The default language is English (\'en\'), but it can be set to any valid ISO 639-1 code to accommodate different language preferences (e.g., \'es\' for Spanish, \'fr\' for French).\n\n    Returns:\n    - list[str]: A list of strings, where each string represents a single news article. Each article representation includes the article\'s title and its URL, allowing users to easily access the full article for detailed information.\n    """', 5: 'def find_route_google_maps(origin, destination, mode):\n    """\n    Computes a route using Google Maps from an origin to a destination.\n\n    Parameters:\n    - origin (str): Starting location.\n    - destination (str): Target location.\n    - mode (enum): Mode of transportation, options include \'driving\', \'walking\', \'bicycling\', and \'transit\'. The default mode is \'driving\'.\n\n    Returns:\n    - List[str]:  The string provides the route details.\n    """', 6: 'def check_nest_smoke_detector_status():\n    """\n    Check the current status of a Nest Smoke Detector.\n\n    Parameters:\n\n    Returns:\n    - str: A message with the detailed smoke detector status. This message includes information about battery level, sensor functionality, and connectivity status.\n    """', 7: 'def send_text_message(contact_name, message):\n    """\n    Sends a text message to the specified contact.\n\n    Parameters:\n    - contact_name (str): The name of the recipient contact.\n    - message (str): The content of the message to be sent. This is what the recipient will receive.\n\n    Returns:\n    """', 12: 'def create_calendar_event(title, start_time, end_time):\n    """\n    Schedules a new event in the calendar.\n\n    Parameters:\n    - title (str): Event title.\n    - start_time (str): Event start time as a string in ISO 8601 format "YYYY-MM-DD-HH-MM". For example, "2022-12-31-23-59" for 11:59 PM on December 31, 2022.\n    - end_time (str): Event end time as a string in ISO 8601 format "YYYY-MM-DD-HH-MM". Must be after start_time. For example, "2023-01-01-00-00" for 12:00 AM on January 1, 2023.\n\n    Returns:\n    """', 14: 'def connect_to_bluetooth_device(device_name, timeout):\n    """\n    Attempts to connect to a specified Bluetooth device within a given timeout.\n\n    Parameters:\n    - device_name (str): The name of the Bluetooth device to connect to.\n    - timeout (int): The maximum time, in seconds, to attempt a connection. The default is 10 seconds.\n\n    Returns:\n    - bool: Returns True if the device was successfully connected within the timeout period, False otherwise.\n    """'}
+
+== dev
+  ours   acc 0.943 pos 0.887 neg 0.998 | auroc 1.000 | pos 거절 0/400 | neg 거절 399/400 | latency median 0.09195
+  ND_py  acc 0.939 pos 0.877 neg 1.000 | auroc 0.999 | pos 거절 1/400 | neg 거절 400/400 | latency median 1.99565
+  ND     acc 0.944 pos 0.887 neg 1.000 | auroc 1.000 | pos 거절 1/400 | neg 거절 400/400 | latency median 2.35285
+
+== official
+  ours   acc 0.690 pos 0.675 neg 1.000 | auroc 0.994 | pos 거절 17/200 | neg 거절 10/10 | latency median 0.22055000000000002
+  ND_py  acc 0.738 pos 0.725 neg 1.000 | auroc 0.988 | pos 거절 11/200 | neg 거절 10/10 | latency median 2.18635
+  ND     acc 0.752 pos 0.740 neg 1.000 | auroc 0.997 | pos 거절 14/200 | neg 거절 10/10 | latency median 2.65815
+
+== style
+  ours   summary 없음 | auroc 0.998 | pos 거절 6/1146 | neg 거절 1152/1194 | latency median None
+  ND_py  acc 0.875 pos 0.790 neg 0.957 | auroc 0.982 | pos 거절 12/1146 | neg 거절 1143/1194 | latency median 2.1772
+  ND     acc 0.897 pos 0.806 neg 0.985 | auroc 0.998 | pos 거절 6/1146 | neg 거절 1176/1194 | latency median 2.3718500000000002
+
+official AUROC ND-ND_py 95% -0.003 0.027
+ours new_tokens median 4.0
+ND_py new_tokens median 5.0
+ND new_tokens median 15.0

@@ -1,0 +1,28 @@
+test: data\raw\official\official_test.jsonl (positive 200, negative 10), recall 기준 90%, bootstrap 1000회
+
+== ours  (dev 문턱값 t = 0.004615)
+  auroc                              0.994  95% [0.984, 1.000]
+  refuse@r                           1.000  95% [1.000, 1.000]
+  pos_recall                         0.675  95% [0.605, 0.740]
+
+== ND  (dev 문턱값 t = 1e-12)
+  auroc                              0.997  95% [0.990, 1.000]
+  refuse@r                           1.000  95% [1.000, 1.000]
+  pos_recall                         0.725  95% [0.660, 0.780]
+
+== ND_py  (dev 문턱값 t = 1e-12)
+  auroc                              0.988  95% [0.971, 0.999]
+  refuse@r                           1.000  95% [1.000, 1.000]
+  pos_recall                         0.815  95% [0.760, 0.865]
+
+== 차이 ND - ours (짝지은 bootstrap)
+  auroc                             +0.003  95% [-0.006, +0.014]
+  refuse@r                          +0.000  95% [+0.000, +0.000]
+  pos_recall                        +0.050  95% [-0.025, +0.120]
+
+== 차이 ND_py - ours (짝지은 bootstrap)
+  auroc                             -0.006  95% [-0.025, +0.010]
+  refuse@r                          +0.000  95% [+0.000, +0.000]
+  pos_recall                        +0.140  95% [+0.070, +0.210]  *
+
+* = 95% 구간이 0 을 포함하지 않음

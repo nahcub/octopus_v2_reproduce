@@ -1,0 +1,43 @@
+문항 199, name 에서 바뀐 문장 35
+
+거절 수 (전체 199 / 바뀐 35)
+  ours_a6000 orig 182(91.5%) / 35  name 182(91.5%) / 35  nokey 185(93.0%) / 35
+  ND_py      orig 153(76.9%) / 26  name 157(78.9%) / 30  nokey 185(93.0%) / 33
+  ND         orig 187(94.0%) / 32  name 190(95.5%) / 35  nokey 191(96.0%) / 34
+
+판정 1: name - orig (바뀐 35문장)
+  ours_a6000 +0.0%p [+0.0, +0.0]  (A만 0, B만 0)
+  ND_py      +11.4%p [+2.9, +22.9] *  (A만 0, B만 4)
+  ND         +8.6%p [+0.0, +20.0]  (A만 0, B만 3)
+
+판정 2: nokey - orig (199문장)
+  ours_a6000 +1.5%p [-1.5, +4.5]  (A만 3, B만 6)
+  ND_py      +16.1%p [+11.1, +22.1] *  (A만 1, B만 33)
+  ND         +2.0%p [-1.5, +6.0]  (A만 5, B만 9)
+
+판정 3: 모델 사이 (B - A)
+  orig  ND-ND_py: +17.1%p [+11.6, +22.6] *  (A만 1, B만 35)
+  orig  ND_py-ours_a6000: -14.6%p [-20.6, -9.0] *  (A만 32, B만 3)
+  orig  ND-ours_a6000: +2.5%p [-1.0, +6.5]  (A만 5, B만 10)
+  name  ND-ND_py: +16.6%p [+11.1, +22.1] *  (A만 1, B만 34)
+  name  ND_py-ours_a6000: -12.6%p [-18.1, -7.5] *  (A만 28, B만 3)
+  name  ND-ours_a6000: +4.0%p [+1.0, +7.5] *  (A만 2, B만 10)
+  nokey ND-ND_py: +3.0%p [-1.0, +7.0]  (A만 6, B만 12)
+  nokey ND_py-ours_a6000: +0.0%p [-4.5, +4.5]  (A만 10, B만 10)
+  nokey ND-ours_a6000: +3.0%p [+0.0, +6.5]  (A만 3, B만 9)
+
+원래 ours vs 다시 학습한 ours
+  양식체 negative 거절: {'ours': '164', 'ours_a6000': '182', 'ND_py': '153', 'ND': '187', 'G': '182'}
+  ours_a6000-ours: +9.0%p [+4.0, +14.6] *  (A만 6, B만 24)
+  ND_py-ours_a6000: -14.6%p [-20.6, -9.0] *  (A만 32, B만 3)
+  ND-ours_a6000: +2.5%p [-1.0, +6.5]  (A만 5, B만 10)
+  G-ours_a6000: +0.0%p [-4.0, +4.5]  (A만 10, B만 10)
+  form     negative 거절 ours 164 / ours_a6000 182 / 199
+  fragment negative 거절 ours 193 / ours_a6000 193 / 199
+  howto    negative 거절 ours 199 / ours_a6000 199 / 199
+  need     negative 거절 ours 199 / ours_a6000 199 / 199
+  nonnative negative 거절 ours 198 / ours_a6000 198 / 199
+  orig     negative 거절 ours 199 / ours_a6000 199 / 199
+  공식 positive 과잉 거절: {'ours': 17, 'ours_a6000': 26} | +4.5%p [+1.0, +8.5] *  (A만 3, B만 12)
+  공식 ours: acc 0.690 positive 0.675
+  공식 ours_a6000: acc 0.648 positive 0.630

@@ -1,0 +1,45 @@
+{
+ "전체": {
+  "n": 800,
+  "format_ok": 0.995,
+  "function_acc": 0.99375,
+  "function_acc_positive": 0.9875,
+  "args_acc": 0.8886075949367088,
+  "acc": 0.93875,
+  "acc_positive": 0.8775,
+  "acc_negative": 1.0,
+  "acc_lenient": 0.95375,
+  "exact_string": 0.93875,
+  "outcomes": {
+   "args:rule_violation": 1,
+   "args:valid_but_different": 43,
+   "correct": 751,
+   "format:unparsable": 4,
+   "function:missed_call": 1
+  }
+ },
+ "seen_in_train=false": {
+  "n": 768,
+  "format_ok": 0.9947916666666666,
+  "function_acc": 0.9934895833333334,
+  "function_acc_positive": 0.9864130434782609,
+  "args_acc": 0.8787878787878788,
+  "acc": 0.9361979166666666,
+  "acc_positive": 0.8668478260869565,
+  "acc_negative": 1.0,
+  "acc_lenient": 0.9518229166666666,
+  "exact_string": 0.9361979166666666,
+  "outcomes": {
+   "args:rule_violation": 1,
+   "args:valid_but_different": 43,
+   "correct": 719,
+   "format:unparsable": 4,
+   "function:missed_call": 1
+  }
+ },
+ "latency_s": {
+  "median": 1.99565,
+  "p90": 2.3806,
+  "mean": 2.0746056250000002
+ }
+}

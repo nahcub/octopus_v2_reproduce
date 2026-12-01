@@ -1,0 +1,57 @@
+{
+ "전체": {
+  "n": 390,
+  "format_ok": 0.9923076923076923,
+  "function_acc": 0.9487179487179487,
+  "function_acc_positive": 0.9895287958115183,
+  "args_acc": 0.7195767195767195,
+  "acc": 0.8128205128205128,
+  "acc_positive": 0.7120418848167539,
+  "acc_negative": 0.9095477386934674,
+  "acc_lenient": 0.8641025641025641,
+  "exact_string": 0.8128205128205128,
+  "outcomes": {
+   "args:count_mismatch": 17,
+   "args:rule_violation": 2,
+   "args:valid_but_different": 34,
+   "correct": 317,
+   "format:no_nexa_end": 1,
+   "format:unknown_token": 2,
+   "function:false_call": 16,
+   "function:other_function": 1
+  }
+ },
+ "seen_in_train=false": {
+  "n": 390,
+  "format_ok": 0.9923076923076923,
+  "function_acc": 0.9487179487179487,
+  "function_acc_positive": 0.9895287958115183,
+  "args_acc": 0.7195767195767195,
+  "acc": 0.8128205128205128,
+  "acc_positive": 0.7120418848167539,
+  "acc_negative": 0.9095477386934674,
+  "acc_lenient": 0.8641025641025641,
+  "exact_string": 0.8128205128205128,
+  "outcomes": {
+   "args:count_mismatch": 17,
+   "args:rule_violation": 2,
+   "args:valid_but_different": 34,
+   "correct": 317,
+   "format:no_nexa_end": 1,
+   "format:unknown_token": 2,
+   "function:false_call": 16,
+   "function:other_function": 1
+  }
+ },
+ "by_style": {
+  "form": {
+   "n": 390,
+   "function_acc": 0.9487179487179487
+  }
+ },
+ "latency_s": {
+  "median": 2.60955,
+  "p90": 3.3643,
+  "mean": 2.749365641025641
+ }
+}

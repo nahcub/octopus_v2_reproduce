@@ -1,0 +1,155 @@
+{
+ "results": {
+  "ours": {
+   "orig": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.9214659685863874,
+    "neg_refused": 1.0,
+    "auroc": 1.0
+   },
+   "howto": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.031413612565445025,
+    "pos_exact": 0.8586387434554974,
+    "neg_refused": 1.0,
+    "auroc": 1.0
+   },
+   "fragment": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.743455497382199,
+    "neg_refused": 0.9698492462311558,
+    "auroc": 1.0
+   },
+   "need": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.8429319371727748,
+    "neg_refused": 1.0,
+    "auroc": 1.0
+   },
+   "form": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.6963350785340314,
+    "neg_refused": 0.8241206030150754,
+    "auroc": 0.993738325133521
+   },
+   "nonnative": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.743455497382199,
+    "neg_refused": 0.9949748743718593,
+    "auroc": 0.9997895235338998
+   }
+  },
+  "ND": {
+   "orig": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.9162303664921466,
+    "neg_refused": 1.0,
+    "auroc": 1.0
+   },
+   "howto": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.02617801047120419,
+    "pos_exact": 0.8534031413612565,
+    "neg_refused": 1.0,
+    "auroc": 1.0
+   },
+   "fragment": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.743455497382199,
+    "neg_refused": 0.9748743718592965,
+    "auroc": 0.9997632139756374
+   },
+   "need": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.8638743455497382,
+    "neg_refused": 1.0,
+    "auroc": 1.0
+   },
+   "form": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.005235602094240838,
+    "pos_exact": 0.7015706806282722,
+    "neg_refused": 0.9396984924623115,
+    "auroc": 0.9907521902707254
+   },
+   "nonnative": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.7591623036649214,
+    "neg_refused": 0.9949748743718593,
+    "auroc": 0.999947380883475
+   }
+  },
+  "ND_py": {
+   "orig": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.8848167539267016,
+    "neg_refused": 1.0,
+    "auroc": 0.9995790470677998
+   },
+   "howto": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.05759162303664921,
+    "pos_exact": 0.8115183246073299,
+    "neg_refused": 1.0,
+    "auroc": 0.9924754663369202
+   },
+   "fragment": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.005235602094240838,
+    "pos_exact": 0.7120418848167539,
+    "neg_refused": 0.9798994974874372,
+    "auroc": 0.9889762950880054
+   },
+   "need": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.8534031413612565,
+    "neg_refused": 1.0,
+    "auroc": 0.9969612460206793
+   },
+   "form": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.7486910994764397,
+    "neg_refused": 0.7688442211055276,
+    "auroc": 0.9511431503065063
+   },
+   "nonnative": {
+    "n_pos": 191,
+    "n_neg": 199,
+    "pos_refused": 0.0,
+    "pos_exact": 0.7277486910994765,
+    "neg_refused": 0.9949748743718593,
+    "auroc": 0.9960404114814913
+   }
+  }
+ },
+ "verdict": {}
+}
