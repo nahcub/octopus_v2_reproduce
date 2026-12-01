@@ -129,6 +129,16 @@ def target_json(row: dict) -> str:
     return json.dumps({"name": f["name"], "arguments": args}, ensure_ascii=False)
 
 
+def _gold_for_log(row: dict) -> str:
+    """진행 출력용 정답 글. MASSIVE·BFCL 처럼 인자 정답이 비어 있는 문항(score_args false)은 정답 JSON 을 못 만들어서
+    data 의 call 을 그대로 보여 준다 (2026-12-01: 전에는 이 출력 줄에서 KeyError 로 생성이 멈췄다. 결과 파일에는 영향 없음.
+    exp/general-py 의 복사본 src/general_py.py 에서 먼저 찾아 고친 것과 같은 방식)."""
+    try:
+        return target_json(row)
+    except (KeyError, TypeError):
+        return row.get("call") or f"{row.get('function', '?')} (인자 채점 제외)"  # MASSIVE 는 이때 call 이 null
+
+
 def build_target(row: dict, desc: bool = False) -> str:
     """desc=True (실험 ND): JSON 뒤에 ours(prompt.build_target) 와 글자까지 같은 Function description 부분을 붙인다."""
     text = " " + target_json(row)
@@ -212,7 +222,7 @@ def generate(a) -> None:
                                ensure_ascii=False) + "\n")
             f.flush()
             if k <= 3 or k % 100 == 0 or k == len(todo):
-                print(f"  {k}/{len(todo)} | Q: {r['query'][:60]}\n     정답: {target_json(r)}\n     생성: {raw[:120]!r}")
+                print(f"  {k}/{len(todo)} | Q: {r['query'][:60]}\n     정답: {_gold_for_log(r)}\n     생성: {raw[:120]!r}")
     print(f"[저장] {a.out}")
 
 
