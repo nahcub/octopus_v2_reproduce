@@ -19,7 +19,7 @@
 | 3 | 전처리: 특수 토큰 추가, 프롬프트 포맷, loss masking (`src/preprocess/`) | 랩탑 | ✅ |
 | 4 | 학습 (Gemma-2B full fine-tuning, `src/train.py`) | Colab A100 80GB | ✅ |
 | 5 | 평가 (함수 선택/인자 정확도, latency, `src/evaluate.py`) + 공식 평가셋 교차 평가 (`src/official_bench.py`) | Colab + 랩탑 | ✅ |
-| 6 | Ablation. 실험 A00 negative 없이 학습 + softmax 거절 (`notebooks/09_exp_A00.ipynb`, 결과 있음), 실험 OE negative 를 "어느 함수도 아님"으로 학습 (`notebooks/10_exp_OE.ipynb`, 결과 있음), 실험 X negative 범주 하나 빼고 학습 = 매핑 가설 (`notebooks/11_exp_X_mapping.ipynb`, 결과 있음), 실험 S 같은 문장을 말투만 바꿔 학습 (`notebooks/12_exp_S_style.ipynb`, 결과 있음), 실험 S 추가 form 말투 빼고 학습 (`notebooks/13_exp_S_form.ipynb`, 실행 전) | Colab | 🔄 |
+| 6 | Ablation. 실험 A00 negative 없이 학습 + softmax 거절 (`notebooks/09_exp_A00.ipynb`, 결과 있음), 실험 OE negative 를 "어느 함수도 아님"으로 학습 (`notebooks/10_exp_OE.ipynb`, 결과 있음), 실험 X negative 범주 하나 빼고 학습 = 매핑 가설 (`notebooks/11_exp_X_mapping.ipynb`, 결과 있음), 실험 S 같은 문장을 말투만 바꿔 학습 (`notebooks/12_exp_S_style.ipynb`, 결과 있음), 실험 S 추가 form 말투 빼고 학습 (`notebooks/13_exp_S_form.ipynb`, 결과 있음), 실험 P 학습 안 한 gemma-2b-it + 프롬프트만 (`notebooks/14_exp_P_prompt_only.ipynb`, 실행 전) | Colab | 🔄 |
 
 ## 0단계에서 확인한 것 (공개 모델)
 - 구조는 `GemmaForCausalLM`, vocab 256,022 = Gemma 256,000 + 특수 토큰 22개 (`<nexa_0>`~`<nexa_20>` = ID 256000~256020, `<nexa_end>` = 256021)
@@ -359,6 +359,20 @@ CLAUDE.md 기준(공개 모델을 따른다)이면 정수가 맞지만, 바꾸�
   - 해석 (추정): 어조만 바뀐 말투는 거절을 흔들지 못하고, 문장 구조와 겹치는 단어가 흔든다. 공식 210 의 낮은 점수는 질문형 말투만으로는 설명되지 않음
   - 자세한 표·분석은 EXPERIMENT_DESIGN.md 4.4절
 - **추가 실험 S_minus_form** (`notebooks/13_exp_S_form.ipynb`, 사후 선택): 차이가 큰 form 을 빼고 나머지 4개 말투로 학습 (`data/style/train_S_minus_form.jsonl`). 노트북 12 의 채점 결과는 재사용하고 이 모델만 학습·채점해 form 에서 메운 비율을 본다. 예측은 4.4절에 돌리기 전에 기록. 결과: 아직 없음
+
+## 실험 P: 학습하지 않은 모델 + 프롬프트만 (논문에 없는 추가, `notebooks/14_exp_P_prompt_only.ipynb`)
+- **묻는 것**: 거절 문제(form 말투 negative 를 놓침, 낯선 말투 과잉 거절, 틀려도 확신)가 **우리 합성 데이터로 미세조정해서** 생기나, 학습하지 않은 모델에도 원래 있나.
+  팀원의 실험 G·ND(브랜치 `exp/general-json`, "새 토큰 때문인가" → 아님)는 모두 같은 합성 데이터로 학습해서 이 질문에 답하지 못한다. 발표 피드백 "일반 에이전트와 비교" 대응
+- **모델**: `google/gemma-2b-it` 그대로 (ours 베이스 gemma-2b 의 대화형 공개 모델, 우리 데이터로 학습 안 함)
+- **프롬프트** (`src/prompt_only.py`): Gemma 대화 형식 + 실험 G 와 같은 함수 21개 JSON 목록(`src/general.py` 를 팀원 브랜치에서 그대로 가져옴) + train 에서 뽑은 예시 8개 (positive 4, negative 4).
+  답 앞부분 `{"name": "` 을 미리 채운다. **예시 묶음 3개**(`P_fs0~2`)로 예시를 바꾸면 얼마나 흔들리는지도 잰다
+- **채점**: JSON → 기존 `<nexa_i>(…)` 형식으로 바꿔 `src.evaluate score` 그대로. 거절 점수는 실험 G 와 같은 21개 이름 확률 → `refusal_metrics`·`style_report`·`negcat_report` 그대로
+- **시험지**: 우리 test 800, 공식 210, 말투 test 2,340, MASSIVE 463·BFCL 231 (확정 정답지)
+- **판정** (설계 문서 4.6절, 돌리기 전에 정함): D = 말투 test orig − form 의 negative 거절률. 유효한 예시 묶음 모두 D ≥ 10%p 면 "학습 안 해도 form 에서 놓친다", 모두 ≤ 5%p 면 "학습이 만든 약점 (가설 H 지지)", 그 밖은 "가르지 못함"
+- **런타임**: bf16 되는 GPU (A100·L4), 학습 없음, 메모리 약 6GB. 예시 묶음당 약 15분 (추정)
+- **랩탑 확인**: 대화 형식이 공식 chat template 과 같음, 후보 21개 토큰, 정답 변환 4,000개 일치, 예시와 test 겹침 없음, 작은 무작위 모델로 생성 → 채점 → 거절 점수, 가짜 결과로 분석 셀 전체
+- **결과 위치**: Drive `runs/eval{,_official,/style,_massive_final,_bfcl_final}/P_fs{0,1,2}/`
+- **결과**: 아직 없음
 
 ## 이후 연구 (2부, 별도 저장소)
 2026-11-19 부터 함수 목록을 바꾼 통제 실험은 `../tool_calling_project` 에서 한다 (코드는 이 저장소 커밋 `8a00257` 에서 복사).
