@@ -755,6 +755,31 @@ AUROC(irr) 는 ours form 0.994 를 빼면 모든 모델·말투에서 1.000. `*`
       - 예: "remind me to take my medicine at nine am" ↔ "todoist create task call dentist tomorrow at 10 am" (use_app), "please mute for five minutes" ↔ "Mute the microphone on the video doorbell." (control_home_security)
     - 함수별 U 만 거절 (MASSIVE): 일정 23/31, 볼륨 10/29, 경로 9/18, 날씨 9/30, 알람 8/30. ours 만 거절한 positive 는 0개
     - BFCL: U 만 거절 5, ours 만 거절 14 (positive 는 U 가 나음). 대신 U 가 새로 호출해 버린 negative 9개 (대기질·자외선 → 날씨, 사진 회전 → 카메라, 이더넷 상태 → 연기 감지기 등)
+  - **Biber 문체 지도** (2026-12-21, 결과를 본 뒤의 미리 정하지 않은 탐색 분석, `src/biber_map.py`, 출력 `data/raw/biber_map/biber_report.txt`·html 6개)
+    - 왜: 지금까지 말투를 잰 두 도구에 문제가 있었다. bge-small (`style_map`) 은 뜻을 보는 검색용 임베더라 말투를 무시하도록 학습됐고, 입력을 소문자로 바꿔 읽는다 (말투 6개 중심이 거의 겹침). 14개 특징 (`style_features`) 은 Claude 가 정한 것이라 검증되지 않았고 역시 소문자로 바꿔 쓴다
+    - 방법: Biber (1988) 특징 67개 (pybiber 0.3.1, spaCy en_core_web_sm). 1000토큰당 빈도. 문장 단위 (문장 = 문서) 와 덩어리 단위 (같은 무리 문장을 섞어 약 150단어씩, 문장마다 따로 구문 분석한 것을 이어 붙임, 나눔 seed 5개) 를 따로 본다.
+      축: (a) Biber 원래 차원 7개에 투영 (pybiber `mda_biber`. 표준화는 Biber 원래 말뭉치가 아니라 학습 3무리의 평균·표준편차 → 점수는 우리 데이터 안의 상대 위치. 차원 7 은 적재값 0.35 넘는 특징이 없어 항상 0), (b) 학습 3무리로 새 MDA (요인 3개, 그림 3축에 맞춘 선택) 와 PCA. MASSIVE·BFCL·dev_styled 는 같은 평균·적재값으로 투영만. BFCL 의 영어 아닌 질문 3개는 셀 수 없어 뺌
+    - pos/neg 가르기 (로지스틱 회귀, 5겹 교차검증 AUC)
+
+      | | ours (pos vs ours neg) | U (pos vs U neg) |
+      |---|---|---|
+      | 기존 14개 특징 (내용성 특징 뺌) | 0.889 | 0.683 |
+      | Biber 67 · 문장 단위 | **0.835** | **0.712** |
+      | Biber 67 · kNN(10) 정답률 (문장) | 0.788 | 0.644 |
+      | Biber 67 · 덩어리 단위 (seed 5개 평균) | 0.999 | 0.973 (0.951~0.990) |
+      | 대소문자·끝 부호 4개만 (별도, Biber 아님) | 0.606 | 0.548 |
+      | Biber 67 + 대소문자·부호 4개 (참고) | 0.875 | 0.718 |
+
+    - 차이가 큰 특징 (문장 단위, d = (neg − pos) / 합동 표준편차, 괄호는 그 특징이 나온 문장 비율 pos / ours neg / U neg): 꾸미는 형용사 d +0.66 → +0.39 (26.8 / 59.8 / 45.0%), be 본동사 +0.51 → +0.12 (2.6 / 18.6 / 4.2%), 가능 조동사 can·could −0.45 → +0.08 (32.3 / 13.7 / 35.2%), 현재형 +0.43 → +0.16, wh 의문문 +0.35 → +0.19, 2인칭 you −0.31 → **+0.22** (37.5 / 18.2 / 42.4%). |d| ≥ 0.2 인 특징 13개 → 5개, |d| 평균 0.126 → 0.079
+    - 무리 중심 거리 (67특징 z 공간, 문장 단위): pos↔ours neg 1.41, pos↔U neg 0.89. 덩어리 단위 4.56 → 3.01. 우리 MDA 3요인에서도 U 가 가깝다 (문장 1.11 → 0.64, 덩어리 6.48 → 4.12)
+    - **그러나 Biber 원래 7차원에서는 U 가 더 멀다** (문장 1.55 → 1.79, 덩어리 2.85 → 5.20). 차원 1 (관여적 ↔ 정보적) 덩어리 평균: positive −1.74, ours negative −1.33, **U negative +3.25**.
+      ours 는 차원 1 안에서 특징 차이가 서로 반대 방향이라 상쇄됐고 (형용사↑ 는 정보적, be 본동사·wh 의문문↑ 은 관여적, 합 0.41), U 는 같은 방향으로 모였다 (명사↓·wh 절↑·I↑·you↑·강조어↑, 합 4.99). 그래서 "Biber 차원 하나의 거리" 는 비대칭 크기를 재는 데 맞지 않는다 (특징 단위 AUC·d 를 주로 본다)
+    - 우리 MDA 덩어리 단위 (요인1 = 형용사·평균 단어 길이·TTR, 요인3 = −you·−can/could): 요인1 positive −2.88, ours neg +3.07, U neg −0.16 (U 가 positive 쪽으로 옴). 요인3 positive −0.39, ours neg +1.63, U neg −1.30 (U 는 positive 보다 더 "can you" 쪽). 요인2 (명사↓·부사·현재형·I) 는 U neg +1.47 로 ours neg (+0.11) 보다 멀다
+    - 생성 말투별 (U negative 는 positive 와 같은 말투 지시 6개로 생성): 같은 지시의 positive↔U negative 중심 거리 (1.07~1.42) 가 같은 positive↔U negative 전체 거리보다 6개 중 5개에서 작다 (예외: 구어체 1.36 vs 1.22). 말투 지시는 대체로 Biber 특징에도 반영됐다. 다만 같은 지시 안에서도 U negative 가 차원 1 에서 더 관여적이다 (공손한 문장 +0.03 vs +3.21, 질문형 +1.23 vs +3.27)
+    - 해석 (추정): U 는 ours 의 특정 비대칭 (형용사·be 본동사·공손 조동사) 을 줄여 문장 하나로 pos/neg 를 가르기 어렵게 만들었다 (14개 특징의 결과를 표준 특징으로 재확인). 하지만 negative 의 **내용** (가짜 API 요청: 지식 질문·잡담 등 "tell me …") 이 positive (기기 조작 명령, 명사 많음) 와 달라 Biber 차원 1 쪽의 새 평균 차이가 생겼다. Biber 특징은 문법 특징이지만 주제와 완전히 떨어지지 않는다
+    - 말투 6개 (dev_styled, 선택): orig 와의 중심 거리 vs ours 실패율 Spearman ρ positive +0.55 ~ +0.70, negative +0.52 ~ +0.70 (점 6개, p ≥ 0.12). form 이 가장 멀고 가장 많이 틀린다 (positive 30.4%, negative 17.6%). 문장 짝 단위 (같은 원문의 orig 문장과의 거리) 로는 실패를 못 가른다 (AUC positive 0.465, negative 0.498). 약한 근거
+    - 한계: 문장이 5~20단어라 문장 하나에 0 이 아닌 특징이 중앙값 7개 / 67개. spaCy 태깅은 대소문자에 영향을 받아 (예: 소문자 "set alarm 7am" 의 set → 과거형) Biber 특징에도 대소문자가 간접적으로 섞일 수 있다 (얼마나인지 안 잼). 덩어리 단위 AUC 는 평균이 조금만 달라도 1 에 가까워진다
+    - 다음 단계 후보: 말투 전용 임베딩 (StyleDistance, NAACL 2025 / AnnaWegmann/Style-Embedding), 표준 공손 지표 (ConvoKit politeness strategies, Danescu-Niculescu-Mizil 외 2013)
   - **다음** (결과를 본 뒤 정함, 판정은 바꾸지 않음)
     - 대소문자 인과 확인: MASSIVE 를 첫 글자 대문자 + 끝 문장부호로, BFCL 을 전부 소문자·문장부호 없이 바꿔 ours·U 를 다시 채점 (probs 만, Colab 약 15분). 예측(Claude): 대문자 MASSIVE 에서 ours 의 positive 거절이 크게 오르고 U 는 거의 그대로. 소문자 BFCL 에서 ours 의 positive 거절이 내려가고 negative 거절도 내려간다
     - 공식 210 (보조, 노트북 15 의 5절): U 가 positive 를 유지하는지 (공식 210 은 소문자 시작이 1개뿐이라 대소문자 시험은 안 됨).
@@ -930,3 +955,4 @@ negative 개수 2,000, 비율 50%, positive 고정. **바뀌는 건 negative 의
 | 2026-12-21 | 실험 U 결과를 본 뒤 분석 (4.8절): ours train negative 는 소문자 시작 문장 0% → ours 는 "소문자 = 호출" 지름길 (새 test 소문자 negative 거절 84.1% vs 대문자 99.4%). MASSIVE 는 100% 소문자. 짧은 명령·가까운 near-miss 후보는 약함. 대소문자 인과 확인을 다음으로 | `src/unified_analysis.py`, 미리 정하지 않은 분석 |
 | 2026-12-21 | 실험 U 공식 210 결과 (4.8절, 보조): U positive 거절 13/200 (ours 17), 엄격 정확도 71.4% (ours 69.0%), AUROC 0.981 (ours 0.994). 차이 모두 우연 범위 안 → 공식 210 에서는 U 가 무너지지 않음. Claude 예측 맞음 | 노트북 15 의 5절 출력 (`cf71cb7`). 판정에는 넣지 않음 |
 | 2026-12-21 | 4.8.1절 추가: 대소문자 인과 확인 (겉모양만 바꾼 MASSIVE·BFCL 로 ours·U 다시 채점, 학습 없음). 변형·지표·판정 규칙·예측을 돌리기 전에 기록. `src/recase.py`·`src/recase_verdict.py`·노트북 16 | 4.8절의 대소문자 상관이 인과인지 확인 (사용자 요청). U 를 대조군으로 써서 겉모양 변화 자체의 효과를 뺀다 |
+| 2026-12-21 | 탐색 분석 추가 (결과를 본 뒤, 미리 정하지 않음): Biber (1988) 특징 67개 문체 지도 `src/biber_map.py` (pybiber, 결과 `data/raw/biber_map/`). 4.8절 "Biber 문체 지도". pos/neg AUC 문장 단위 ours 0.835 → U 0.712 (14개 특징과 같은 방향), 그러나 Biber 차원 1 에서는 U negative 가 positive 와 반대쪽으로 더 멀어짐 | bge 는 뜻을 보고 소문자로 읽으며, 14개 특징은 임의로 정한 것이라 표준 도구로 다시 잼. 판정·규칙은 바꾸지 않음 |

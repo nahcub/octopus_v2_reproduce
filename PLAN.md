@@ -98,6 +98,7 @@
   - [x] Colab: U 학습 (seed 0) + 옛·새 test 채점 (ours·U) (2026-12-21, `dc5ac6c`)
   - [x] MASSIVE 463·BFCL 231 (확정 정답지) 한 번 채점 (ours 도 다시) → 판정 **나빠짐**, README·4.8절에 정리
   - [x] 문항별 분석 (`src/unified_analysis.py`): 짧은 명령·가까운 near-miss 후보는 약함. **ours 의 대소문자 지름길** 발견 (ours negative 소문자 0%, MASSIVE 소문자 100%)
+  - [x] (탐색, 결과를 본 뒤) Biber 문체 지도 (`src/biber_map.py`, Biber 특징 67개): 문체만으로 pos/neg 가르는 AUC ours 0.835 → U 0.712. Biber 차원 1 에서는 U negative 가 반대쪽으로 멀어짐 (설계 문서 4.8절)
   - [ ] 대소문자 인과 확인: 대문자로 바꾼 MASSIVE, 소문자로 바꾼 BFCL 로 ours·U 다시 채점 (Colab, probs 만)
     - [x] 설계·판정 규칙·예측 (설계 문서 4.8.1절), `src/recase.py`·`src/recase_verdict.py`, 노트북 `notebooks/16_exp_U_recase.ipynb` (2026-12-21, 랩탑에서 노트북 15 결과로 판정 경로 확인)
     - [ ] Colab 에서 노트북 16 실행 (학습 없음, 확률 생성 12번 약 30분 추정) → 결과 분석

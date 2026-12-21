@@ -9,3 +9,11 @@ bitsandbytes
 # 2단계 데이터 생성 (랩탑)
 google-genai>=2.3.0
 python-dotenv
+
+# 탐색 분석 (랩탑): src/biber_map.py. pybiber 0.3.1 은 polars 2.x 에서 깨지고 importlib_resources 를 따로 요구한다
+spacy  # + python -m spacy download en_core_web_sm
+pybiber==0.3.1
+polars<2
+importlib_resources
+plotly
+scikit-learn
