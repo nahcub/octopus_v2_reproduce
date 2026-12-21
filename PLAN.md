@@ -89,14 +89,17 @@
   - [ ] 결과를 4.6절 판정 규칙·예측과 비교해 README 에 정리
 - [ ] (논문에 없는 추가) 실험 U: positive·negative 를 같은 프롬프트로 생성 = 생성 파이프라인 비대칭이 거절 문제를 만드는지 (설계·예측은 `EXPERIMENT_DESIGN.md` 4.8절)
   - [x] 설계·판정 규칙·Claude 예측 기록 (2026-12-21)
-  - [ ] 사용자 예측 적기 (돌리기 전)
+  - [x] 사용자 예측 적기 → 적지 않고 돌림 (2026-12-21)
   - [x] 가짜 API 목록 확정 (`src/datagen/fake_apis.py`, 범주당 같은 수. "~하지 않는다" 문장 없음)
   - [x] 코드: `src/datagen/unified.py` (생성·검증·선택·보충·`data/unified/` 빌드), 확인 1·2 `src/unified_checks.py`
   - [x] `--dry-run` → 소규모 (가짜 API 5개 × 20) → 전체 생성 (2026-12-21, $1.17, verify 탈락 0/3,584)
   - [x] 학습 전 확인 3개: 1 공손 차이 5.4%p 실패 → 벗어난 점으로 기록하고 진행 (사용자 결정), 2 생성기 변화 AUC 0.623 통과, 3 사람 검수 오류 5/100 통과
   - [x] 노트북 `notebooks/15_exp_U_unified.ipynb` + 판정 스크립트 `src/unified_verdict.py` (2026-12-21, 랩탑에서 작은 모델로 학습·채점 경로 확인)
-  - [ ] Colab: U 학습 (seed 0) + 옛·새 test 채점 (ours·U)
-  - [ ] MASSIVE 463·BFCL 231 (확정 정답지) 한 번 채점 (ours 도 다시) → 4.8절 판정 규칙·예측과 비교해 README 에 정리
+  - [x] Colab: U 학습 (seed 0) + 옛·새 test 채점 (ours·U) (2026-12-21, `dc5ac6c`)
+  - [x] MASSIVE 463·BFCL 231 (확정 정답지) 한 번 채점 (ours 도 다시) → 판정 **나빠짐**, README·4.8절에 정리
+  - [x] 문항별 분석 (`src/unified_analysis.py`): 짧은 명령·가까운 near-miss 후보는 약함. **ours 의 대소문자 지름길** 발견 (ours negative 소문자 0%, MASSIVE 소문자 100%)
+  - [ ] 대소문자 인과 확인: 대문자로 바꾼 MASSIVE, 소문자로 바꾼 BFCL 로 ours·U 다시 채점 (Colab, probs 만)
+  - [ ] (보조) 공식 210 에서 U 채점: 노트북 15 의 5절 (2026-12-21 추가, Colab 에서 5절만 돌리면 됨)
 - [ ] (논문에 없는 추가) 실험 2: 말투 목록을 실제 사람 대화 데이터에서 가져오기 (U 다음, 설계 전)
 - [ ] (논문에 없는 추가) 실험 3: 사람 검수 반영 (U·실험 2 다음, 설계 전). 후보는 `EXPERIMENT_DESIGN.md` 4.8절 "U 에 넣지 않는 것" 의 검수 후보 목록
   (차고 문, 서비스 없는 음악·영상, 제목 없는 영상 추천, 번호 있는 택시 전화, 인자 표기)

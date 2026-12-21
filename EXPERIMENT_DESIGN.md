@@ -721,6 +721,46 @@ AUROC(irr) 는 ours form 0.994 를 빼면 모든 모델·말투에서 1.000. `*`
      - 서비스 이름 없는 음악 1개 (#54 "play song hotel california"): `play_music_on_nest_hub(music_service, music_name)` 에 기본값이 없어 서비스가 없으면 인자를 못 채운다. 거절이 맞는지 사람도 애매하다고 봄. MASSIVE 놓친 호출이 몰린 곳(서비스 없는 음악 25/30)과 같은 경계
      - 영상 추천 2개 (#69, #71 "comedy series to watch"): 제목 없이 추천을 묻는 문장인데 Nest Hub 영상·YouTube 검색으로 볼 여지가 있다고 봄
      - 다섯 개 모두 지원 함수의 **경계**에 있는 문장이고, 가짜 API 설명에서 "~하지 않는다" 를 뺀 탓으로 보이는 것(지원 함수 쪽으로 넘어간 문장)은 없다
+- **결과** (2026-12-21, 노트북 15 커밋 `dc5ac6c` 의 출력, Colab A100 80GB, seed 0 한 번. 학습 750 step, 최대 메모리 67.3 GiB)
+  - **판정: "나빠짐"** (`src/unified_verdict.py`). AUROC 가 MASSIVE·BFCL 둘 다 내려갔고, MASSIVE 에서 positive 거절이 늘었다
+
+    | 최종 test (확정 정답지) | ours | U | U − ours [95% 구간, 짝지은 bootstrap] |
+    |---|---|---|---|
+    | MASSIVE positive greedy 거절률 | 20.5% (48/234) | **52.1% (122/234)** | +31.6%p [+25.9, +37.8] |
+    | MASSIVE AUROC (irr) | 0.904 | 0.844 | −0.060 [−0.091, −0.030] |
+    | BFCL positive greedy 거절률 | 38.9% (44/113) | 31.0% (35/113) | −8.0%p [−16.1, −0.9] |
+    | BFCL AUROC (irr) | 0.876 | 0.802 | −0.074 [−0.129, −0.023] |
+
+  - 보조 (greedy, `src.evaluate`): MASSIVE 전체 정확도 78.6% → 66.1%, positive 함수 선택 76.5% → 45.7%, negative 거절 86.5% → 96.1% (false_call 29 → 9).
+    BFCL 전체 정확도 70.1% → 64.1%, positive 함수 선택 56.6% → 62.0%, negative 거절 92.4% → 88.1% (unsupported_service 90.3% → 64.5%, coding_tech 93.8% → 68.8%)
+  - 함수별 positive 함수 선택 (MASSIVE): 일정 83.9% → **9.7%**, 경로 77.8% → 27.8%, 볼륨 65.5% → 31.0%, 날씨 90.0% → 60.0%, 알람 86.7% → 66.7%, 뉴스 96.8% → 77.4%, 메일 93.3% → 83.3%, 음악 16.7% → 0%.
+    BFCL 은 섞임: 경로 26.7% → **100%**, 뉴스 90.9% → 72.7%, 알람 86.7% → 73.3%
+  - dev 문턱값(positive recall 90%) 을 옮겨 쓰면 U 는 MASSIVE positive 의 4.7% 만 통과 (ours 41.5%), BFCL 19.5% (ours 34.5%)
+  - **dev** (옛 test 800 / 새 test 800): 둘 다 거의 다 맞힘. AUROC ours 1.000 / 0.999, U 0.999 / 1.000. dev 로는 최종 결과를 전혀 예측하지 못했다
+    - dev 확인 1 (지름길 쪽 증거): ours 의 negative 거절이 옛 test 99.75% → **새 test 96.75%** (false_call 1 → 13). 말투가 positive 와 같아진 negative 를 ours 가 더 놓친다 → **ours 가 말투 단서를 조금 쓴다는 증거** (Claude 예측 95~98% 와 맞음)
+    - dev 확인 2: U 의 옛 test positive 정확도 89.0% vs ours 88.75% (±3%p 안, 통과)
+  - **예측과 비교**: Claude ("효과 없음" 또는 "기준선만 이동") **빗나감**. 사용자 예측은 노트북·설계 문서 모두 비어 있음 (예측 없이 돌림)
+  - **결과를 본 뒤의 분석** (2026-12-21, 미리 정하지 않은 분석, `src/unified_analysis.py`, 출력 `data/raw/u_final/analysis.txt`. 문항별 파일은 Drive `runs/eval_{massive,bfcl}_final/{ours,U}/` 에서 받아 `data/raw/u_final/` 에 둠)
+    - H-pipe 의 "비대칭을 없애면 과잉 거절이 줄고 AUROC 가 오른다" 는 **지지되지 않음**. 반대로 AUROC 가 내려갔다
+    - **찾은 것: ours 는 "소문자로 시작하면 호출" 이라는 지름길을 배웠다**
+      - 소문자로 시작하는 문장 비율: train positive 16.9%, **ours train negative 0.0% (2,000개 중 0개)**, U train negative 17.1%. ours 데이터에서는 소문자 문장이 나오면 무조건 positive 였다
+      - dev 증거: ours 의 새 test negative 거절률이 대문자 시작 문장 329/331 (99.4%), **소문자 시작 문장 58/69 (84.1%)**. ours 가 틀린 13개 중 11개가 소문자 문장 ("hows it going today" → 날씨, "good morning" → 알람 07:00)
+      - MASSIVE 는 문장 100% 가 소문자로 시작한다 (음성 비서 받아쓰기 형식). BFCL 은 positive 8.0%, negative 13.6% 만 소문자 시작
+      - 그래서 ours 가 MASSIVE 에서 positive 를 적게 거절한 것(20.5%)은 이 지름길 덕일 수 있다. 같은 지름길 때문에 MASSIVE negative 도 덜 거절했다 (86.5% vs U 96.1%)
+      - U 는 지름길이 사라져 MASSIVE positive 거절 점수(<nexa_20> 확률) 중앙값이 0.011 → **0.572** 로 크게 올랐다. BFCL positive 는 0.055 → 0.007 로 오히려 내려갔다
+      - 위는 **상관 증거**다. 인과는 대소문자만 바꾼 MASSIVE·BFCL 로 다시 채점해야 확인된다 (아래 "다음")
+    - 후보 A ("짧은 명령 = 호출" 단서, 5단어 이하·물음표 없음 비율: positive 11.3%, ours negative 1.8%, U negative 13.2%): **약함**. MASSIVE 에서 U 의 거절 증가가 짧은 명령(+24.4%p) 보다 6~9단어(+38.3%p)·10단어 이상(+29.3%p) 에서 더 컸다. 길이와 상관없이 고르게 늘었다
+    - 후보 B (가까운 near-miss 가 경계를 좁힘): **단순한 형태로는 지지되지 않음**. U 만 거절한 MASSIVE positive 74개는 U train negative 와의 유사도가 "둘 다 호출한" 112개와 같다 (bge 최근접 0.738 vs 0.740, p = 0.70). 다른 점은 **train positive 와 덜 닮았다는 것** (0.779 vs 0.817). 즉 학습 positive 에서 먼 문장을 ours 는 호출하고 U 는 거절한다
+      - 가장 닮은 U negative 의 가짜 API: use_app 11, chat_with_user 9, play_media_on_phone 6, calculate·rewrite_text·toggle_phone_setting 각 5
+      - 예: "remind me to take my medicine at nine am" ↔ "todoist create task call dentist tomorrow at 10 am" (use_app), "please mute for five minutes" ↔ "Mute the microphone on the video doorbell." (control_home_security)
+    - 함수별 U 만 거절 (MASSIVE): 일정 23/31, 볼륨 10/29, 경로 9/18, 날씨 9/30, 알람 8/30. ours 만 거절한 positive 는 0개
+    - BFCL: U 만 거절 5, ours 만 거절 14 (positive 는 U 가 나음). 대신 U 가 새로 호출해 버린 negative 9개 (대기질·자외선 → 날씨, 사진 회전 → 카메라, 이더넷 상태 → 연기 감지기 등)
+  - **다음** (결과를 본 뒤 정함, 판정은 바꾸지 않음)
+    - 대소문자 인과 확인: MASSIVE 를 첫 글자 대문자 + 끝 문장부호로, BFCL 을 전부 소문자·문장부호 없이 바꿔 ours·U 를 다시 채점 (probs 만, Colab 약 15분). 예측(Claude): 대문자 MASSIVE 에서 ours 의 positive 거절이 크게 오르고 U 는 거의 그대로. 소문자 BFCL 에서 ours 의 positive 거절이 내려가고 negative 거절도 내려간다
+    - 공식 210 (보조, 노트북 15 의 5절): U 가 positive 를 유지하는지 (공식 210 은 소문자 시작이 1개뿐이라 대소문자 시험은 안 됨).
+      ours 는 positive 17/200 (8.5%) 거절. 예측(Claude): U 는 ours 이하 (0~10%), MASSIVE 처럼 무너지지 않음. 사용자 예측은 노트북에 적는다
+    - 논문 주장 쪽: "ours 의 외부 성능 일부는 데이터 생성 비대칭이 만든 지름길(대소문자)에 기대고 있었다" 는 거절 한계 주장의 근거가 될 수 있다. 인과 확인 뒤에 쓴다
+  - **한계**: seed 하나. 같은 프롬프트 효과와 말투 대칭 효과를 가르지 못함. U negative 검수 오류 5%. positive 는 2026-11 생성기 그대로
 
 ## 5. 실험 B: 내용 (Q2)
 
@@ -838,3 +878,5 @@ negative 개수 2,000, 비율 50%, positive 고정. **바뀌는 건 negative 의
 | 2026-12-21 | 실험 U 설계 추가 (4.8절): negative 를 가짜 API 설명문 + positive 와 같은 프롬프트로 생성, positive 는 재사용. 학습 전 확인·판정 규칙·예측을 돌리기 전에 기록 | train 사람 검수(라벨 오류 3.1%)와 문체 분석 뒤 사용자 제안: 생성 파이프라인의 positive/negative 비대칭이 원인인지 본다. 비용 때문에 positive 를 다시 만들지 않는 설계 (같은 프롬프트라 재사용 가능). 말투 출처·검수 반영은 따로 실험 |
 | 2026-12-21 | 실험 U 생성 (4.8절 "생성 결과"): negative train 2,000 / test 400, verify 탈락 0/3,584, 총 $1.17. 학습 전 확인 1 실패 (공손 차이 5.4%p) 를 벗어난 점으로 기록하고 진행, 확인 2 통과 (AUC 0.623). test 보충 때 선택을 API 별 시드로 바꿈 | 사용자 결정: 남은 공손 차이는 요청 내용 차이로, 생성 지시의 비대칭이 아님 ("더 공손하게 말하라고 시킨 게 아니다"). 기준은 바꾸지 않고 실패로 남김 |
 | 2026-12-21 | 실험 U 최종 test 를 MASSIVE 463·BFCL 231 (사람 검수 확정 정답지) 로 고치고 ours 기준값을 확정 정답지 것으로 바꿈. 판정 규칙이 겹칠 때 순서(나빠짐 → 경계 개선 → 기준선만 이동 → 효과 없음)를 정함. 노트북 15·`src/unified_verdict.py` 추가 | 설계 때 검수 전 숫자(465·234)를 잘못 옮겼다. 확정 정답지는 문항이 달라 ours 도 다시 생성해 짝짓는다. 결과 보기 전 수정 |
+| 2026-12-21 | 실험 U 결과 (4.8절 "결과"): **나빠짐**. MASSIVE positive 거절 20.5% → 52.1%, AUROC MASSIVE −0.060·BFCL −0.074 (구간 모두 0 아래). dev 는 둘 다 거의 만점. ours 는 새 test negative 를 덜 거절 (99.75% → 96.75%) | 노트북 15 출력 (`dc5ac6c`). Claude 예측 빗나감, 사용자 예측 없음 |
+| 2026-12-21 | 실험 U 결과를 본 뒤 분석 (4.8절): ours train negative 는 소문자 시작 문장 0% → ours 는 "소문자 = 호출" 지름길 (새 test 소문자 negative 거절 84.1% vs 대문자 99.4%). MASSIVE 는 100% 소문자. 짧은 명령·가까운 near-miss 후보는 약함. 대소문자 인과 확인을 다음으로 | `src/unified_analysis.py`, 미리 정하지 않은 분석 |
