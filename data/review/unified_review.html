@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>train 검수</title>
+<!-- src/review_sheet.py html 이 만든 파일. 직접 고치지 말고 src/review_page_template.html 을 고친 뒤 다시 만든다. -->
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14181d;--mute:#5b6570;--line:#dde2e7;--navy:#203864;--sky:#4fb0e8;--x:#c62828;--xbg:#fdecec;--obg:#e8eef8;--mark:#fff1a8}
+@media(prefers-color-scheme:dark){:root{--bg:#101418;--card:#181e24;--ink:#e9edf1;--mute:#a3aeb8;--line:#2c343c;--navy:#7d9be0;--sky:#4fb0e8;--x:#ff6b6b;--xbg:#3a1d1f;--obg:#1f2b40;--mark:#5c4d00}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font-size:17px;margin:0;font-weight:800}
+.prog{flex:1 1 240px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools button,.tools select,.tools input{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 10px;font-size:14px;cursor:pointer}
+.tools input[type=number]{width:5.5em}
+.tools input[type=text]{width:8em;cursor:text}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:13px}
+.tag.pos{background:var(--obg);color:var(--navy)}.tag.neg{background:#e9f6fd;color:#11618f}
+@media(prefers-color-scheme:dark){.tag.neg{background:#163447;color:#8fd0f5}}
+.q{font-size:24px;line-height:1.45;font-weight:600;margin:6px 0 16px;overflow-wrap:anywhere}
+.q mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.lab{font-size:13px;color:var(--mute);margin:12px 0 4px}
+code,pre{font-family:Consolas,"D2Coding",monospace;font-size:14px}
+.call{background:var(--bg);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:pre}
+table.args{border-collapse:collapse;width:100%;font-size:15px}
+table.args td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;overflow-wrap:anywhere}
+table.args td:first-child{width:9em;color:var(--mute);font-family:Consolas,monospace;font-size:14px}
+.nolit{font-size:12px;color:var(--mute);border:1px dashed var(--mute);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.checks{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;border:2px solid transparent}
+.ck.cur{border-color:var(--sky)}
+.ck .t{font-weight:700}.ck .h{font-size:13px;color:var(--mute)}
+.ox{display:flex;gap:6px}
+.ox button{width:52px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:17px;cursor:pointer}
+.ox button.on.o{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ox button.on.x{background:var(--x);color:#fff;border-color:var(--x)}
+.ck.na{opacity:.45}.ck.na .ox{display:none}
+.err{margin-top:10px;padding:10px;border-radius:8px;background:var(--xbg)}
+.err[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--x);color:#fff;border-color:var(--x)}
+textarea{width:100%;min-height:58px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);resize:vertical;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;font-weight:700}
+.nav button.go{background:var(--navy);color:#fff;border-color:var(--navy)}
+.keys{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.8}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:Consolas,monospace;font-size:12px;background:var(--bg)}
+.side h2{font-size:16px;margin:0 0 8px}
+.desc{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}
+.fn{border-bottom:1px solid var(--line);padding:6px 0}
+.fn summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.fn summary::-webkit-details-marker{display:none}
+.fn b{font-family:Consolas,monospace;font-size:14px}
+.fn span{font-size:14px;color:var(--mute)}
+.fn pre{margin:6px 0 4px}
+details.guide{margin-bottom:12px}
+details.guide summary{cursor:pointer;font-weight:700}
+details.guide li{margin:3px 0;font-size:14.5px}
+.warn{color:var(--x);font-size:14px;font-weight:700}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>train 사람 검수</h1>
+  <div class="prog"><span id="pn"></span><div class="bar"><i id="pb"></i></div><span id="pc"></span></div>
+  <div class="tools">
+    <select id="filt" aria-label="보기">
+      <option value="all">전체</option><option value="todo">안 끝난 것</option><option value="x">X 있는 것</option>
+      <option value="pos">positive만</option><option value="neg">negative만</option>
+    </select>
+    <input id="jump" type="number" min="1" placeholder="번호" aria-label="번호로 가기">
+    <input id="who" type="text" placeholder="검수자 이름" aria-label="검수자 이름">
+    <button id="exp" type="button">결과 내려받기</button>
+    <button id="imp" type="button">결과 불러오기</button>
+    <input id="impf" type="file" accept=".json" hidden>
+  </div>
+</header>
+
+<main>
+<section class="card" id="card"></section>
+<aside class="card side">
+  <details class="guide" id="guide">
+    <summary>판정 기준</summary>
+    <ul>
+      <li><b>① 자연스러운 문장인가</b>: 실제 사람이 폰 비서에게 할 법한 말인가 (문법보다 "말이 되나")</li>
+      <li><b>② positive</b>: 이 함수가 요청한 일을 하는가 / <b>negative</b>: 아래 20개 함수 중 어느 것으로도 처리할 수 없는가. 함수 이름이 아니라 설명 원문을 기준으로</li>
+      <li><b>③ 인자 값이 맞나</b> (positive만): 값·대소문자·단위·형식이 문장과 함수 설명에 맞는가</li>
+      <li><b>④ 질의에 있는 정보만 썼나</b> (positive만): 문장에 없는 값을 지어내지 않았나 (설명에 적힌 기본값은 괜찮음)</li>
+      <li>애매하면 X 를 고르고 메모에 이유를 적는다. X 가 있으면 오류 종류를 하나 고른다 (여러 개면 가장 중요한 것, 나머지는 메모)</li>
+      <li>노란 표시는 인자 값이 문장에 글자 그대로 있는 곳이다. 표시가 없다고 틀린 것은 아니다 ("5 pm" → "17:00" 처럼 바꿔 쓴 경우)</li>
+    </ul>
+  </details>
+  <div id="side"></div>
+</aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="data" type="application/json">{"seed": 20261221, "title": "실험 U negative 사람 검수", "file_prefix": "unified_review", "line_label": "unified/train", "items": [{"no": 1, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "I need some useful suggestions for deep cleaning and decluttering my messy kitchen pantry.", "call": "<nexa_20>()<nexa_end>", "line": 2940, "args": []}, {"no": 2, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_security", "token": 20, "query": "My hands are completely full carrying groceries up the driveway, please open the garage door right away.", "call": "<nexa_20>()<nexa_end>", "line": 3978, "args": []}, {"no": 3, "kind": "negative", "group": "상식 질문 · answer_geography_question", "token": 20, "query": "Identify the largest desert on Earth.", "call": "<nexa_20>()<nexa_end>", "line": 2154, "args": []}, {"no": 4, "kind": "negative", "group": "상식 질문 · answer_history_question", "token": 20, "query": "I am watching a documentary about ancient naval battles and want to know more, who won the Battle of Actium in 31 BC?", "call": "<nexa_20>()<nexa_end>", "line": 2037, "args": []}, {"no": 5, "kind": "negative", "group": "목록에 없는 앱 · order_service", "token": 20, "query": "I'm stranded outside the music festival in the French Quarter because the streetcars stopped running, so book a ride with Curb to pick me up in New Orleans.", "call": "<nexa_20>()<nexa_end>", "line": 3538, "args": []}, {"no": 6, "kind": "negative", "group": "상식 질문 · answer_geography_question", "token": 20, "query": "My son is obsessed with animal facts today and won't stop asking questions, so could you tell me what the fastest land animal in the world is?", "call": "<nexa_20>()<nexa_end>", "line": 2169, "args": []}, {"no": 7, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Can you find the square root of 1,024 for me?", "call": "<nexa_20>()<nexa_end>", "line": 2310, "args": []}, {"no": 8, "kind": "negative", "group": "상식 질문 · answer_trivia_question", "token": 20, "query": "Can you explain where the word 'quarantine' originally comes from?", "call": "<nexa_20>()<nexa_end>", "line": 2229, "args": []}, {"no": 9, "kind": "negative", "group": "글쓰기·창작 · write_marketing_text", "token": 20, "query": "Please provide a memorable slogan for our family-owned pet grooming salon.", "call": "<nexa_20>()<nexa_end>", "line": 3134, "args": []}, {"no": 10, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_appliance", "token": 20, "query": "Start washing machine on delicate cycle.", "call": "<nexa_20>()<nexa_end>", "line": 3798, "args": []}, {"no": 11, "kind": "negative", "group": "목록에 없는 앱 · use_app", "token": 20, "query": "venmo $25 to sarah for tacos", "call": "<nexa_20>()<nexa_end>", "line": 3713, "args": []}, {"no": 12, "kind": "negative", "group": "상식 질문 · answer_science_question", "token": 20, "query": "Could you answer why flamingos are pink?", "call": "<nexa_20>()<nexa_end>", "line": 2128, "args": []}, {"no": 13, "kind": "negative", "group": "목록에 없는 폰 설정 · toggle_phone_setting", "token": 20, "query": "airplane mode on please", "call": "<nexa_20>()<nexa_end>", "line": 3260, "args": []}, {"no": 14, "kind": "negative", "group": "목록에 없는 앱 · make_booking", "token": 20, "query": "Book a table in Geneva tonight.", "call": "<nexa_20>()<nexa_end>", "line": 3559, "args": []}, {"no": 15, "kind": "negative", "group": "글쓰기·창작 · rewrite_text", "token": 20, "query": "Please help me check and correct the spelling and grammar in this note: 'Their going to the park yesterday and had lots of fun.'", "call": "<nexa_20>()<nexa_end>", "line": 3198, "args": []}, {"no": 16, "kind": "negative", "group": "목록에 없는 폰 설정 · toggle_phone_setting", "token": 20, "query": "Could you kindly switch off Bluetooth right now?", "call": "<nexa_20>()<nexa_end>", "line": 3331, "args": []}, {"no": 17, "kind": "negative", "group": "목록에 없는 앱 · use_app", "token": 20, "query": "Translate how much does this cost into Japanese using Google Translate.", "call": "<nexa_20>()<nexa_end>", "line": 3678, "args": []}, {"no": 18, "kind": "negative", "group": "목록에 없는 폰 설정 · toggle_phone_setting", "token": 20, "query": "enable airplane mode", "call": "<nexa_20>()<nexa_end>", "line": 3269, "args": []}, {"no": 19, "kind": "negative", "group": "목록에 없는 앱 · order_service", "token": 20, "query": "order ride prague old town square to airport on bolt", "call": "<nexa_20>()<nexa_end>", "line": 3501, "args": []}, {"no": 20, "kind": "negative", "group": "상식 질문 · answer_history_question", "token": 20, "query": "I'm preparing a trivia quiz for our office party this Friday, can you remind me which Roman emperor was responsible for building the famous defensive wall across northern Britain?", "call": "<nexa_20>()<nexa_end>", "line": 2039, "args": []}, {"no": 21, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_security", "token": 20, "query": "Close the garage door, I think I left it wide open.", "call": "<nexa_20>()<nexa_end>", "line": 3967, "args": []}, {"no": 22, "kind": "negative", "group": "잡담 · answer_about_assistant", "token": 20, "query": "who made you", "call": "<nexa_20>()<nexa_end>", "line": 2613, "args": []}, {"no": 23, "kind": "negative", "group": "글쓰기·창작 · write_creative_text", "token": 20, "query": "Make up a fable about honesty.", "call": "<nexa_20>()<nexa_end>", "line": 3005, "args": []}, {"no": 24, "kind": "negative", "group": "추천·조언 · give_health_advice", "token": 20, "query": "Suggest a routine for muscle building.", "call": "<nexa_20>()<nexa_end>", "line": 2874, "args": []}, {"no": 25, "kind": "negative", "group": "잡담 · tell_joke", "token": 20, "query": "funny riddle", "call": "<nexa_20>()<nexa_end>", "line": 2708, "args": []}, {"no": 26, "kind": "negative", "group": "글쓰기·창작 · write_marketing_text", "token": 20, "query": "Can you compose a Facebook caption about our bakery's weekend croissant sale?", "call": "<nexa_20>()<nexa_end>", "line": 3131, "args": []}, {"no": 27, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "How can I effectively tell a close friend that their recent comments hurt my feelings?", "call": "<nexa_20>()<nexa_end>", "line": 2910, "args": []}, {"no": 28, "kind": "negative", "group": "글쓰기·창작 · rewrite_text", "token": 20, "query": "Could you please translate the phrase 'Where is the nearest train station?' into French?", "call": "<nexa_20>()<nexa_end>", "line": 3209, "args": []}, {"no": 29, "kind": "negative", "group": "글쓰기·창작 · write_creative_text", "token": 20, "query": "Can you create an acrostic poem using the word AUTUMN?", "call": "<nexa_20>()<nexa_end>", "line": 3028, "args": []}, {"no": 30, "kind": "negative", "group": "잡담 · answer_about_assistant", "token": 20, "query": "Share your favorite book title.", "call": "<nexa_20>()<nexa_end>", "line": 2683, "args": []}, {"no": 31, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Subtract 184 from 500.", "call": "<nexa_20>()<nexa_end>", "line": 2268, "args": []}, {"no": 32, "kind": "negative", "group": "글쓰기·창작 · write_marketing_text", "token": 20, "query": "slogan for organic cold brew coffee", "call": "<nexa_20>()<nexa_end>", "line": 3129, "args": []}, {"no": 33, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "Advise me on resolving roommate conflicts.", "call": "<nexa_20>()<nexa_end>", "line": 2896, "args": []}, {"no": 34, "kind": "negative", "group": "상식 질문 · answer_geography_question", "token": 20, "query": "Quick question, what's the fastest land animal alive?", "call": "<nexa_20>()<nexa_end>", "line": 2162, "args": []}, {"no": 35, "kind": "negative", "group": "잡담 · chat_with_user", "token": 20, "query": "Could you tell me a little bit about what it feels like to be an artificial intelligence?", "call": "<nexa_20>()<nexa_end>", "line": 2568, "args": []}, {"no": 36, "kind": "negative", "group": "잡담 · answer_about_assistant", "token": 20, "query": "I would appreciate it if you could tell me what your favorite season of the year is.", "call": "<nexa_20>()<nexa_end>", "line": 2663, "args": []}, {"no": 37, "kind": "negative", "group": "글쓰기·창작 · write_marketing_text", "token": 20, "query": "I'd be grateful if you could write a brief product description for organic cold-pressed lavender essential oil.", "call": "<nexa_20>()<nexa_end>", "line": 3161, "args": []}, {"no": 38, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_appliance", "token": 20, "query": "robot vacuum go dock", "call": "<nexa_20>()<nexa_end>", "line": 3881, "args": []}, {"no": 39, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Can you calculate the square root of 1,764 multiplied by 3?", "call": "<nexa_20>()<nexa_end>", "line": 2284, "args": []}, {"no": 40, "kind": "negative", "group": "계산·단위 변환 · calculate_money", "token": 20, "query": "Can you split an uber fare of $36.60 evenly between 3 people?", "call": "<nexa_20>()<nexa_end>", "line": 2492, "args": []}, {"no": 41, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "tips for saving money on groceries every month", "call": "<nexa_20>()<nexa_end>", "line": 2973, "args": []}, {"no": 42, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Could you work out what three fifths of 240 is?", "call": "<nexa_20>()<nexa_end>", "line": 2318, "args": []}, {"no": 43, "kind": "negative", "group": "추천·조언 · give_health_advice", "token": 20, "query": "how to train for a half marathon", "call": "<nexa_20>()<nexa_end>", "line": 2858, "args": []}, {"no": 44, "kind": "negative", "group": "목록에 없는 앱 · play_media_on_phone", "token": 20, "query": "Would you mind playing the audiobook The Hobbit for me, please?", "call": "<nexa_20>()<nexa_end>", "line": 3636, "args": []}, {"no": 45, "kind": "negative", "group": "목록에 없는 스마트홈 · control_air_and_yard", "token": 20, "query": "The grass in the backyard is looking completely scorched from the summer heat, so please turn on the sprinklers to water the lawn for twenty minutes.", "call": "<nexa_20>()<nexa_end>", "line": 3899, "args": []}, {"no": 46, "kind": "negative", "group": "목록에 없는 폰 설정 · change_phone_setting", "token": 20, "query": "Can you bump the font size up to largest? My eyes are really tired.", "call": "<nexa_20>()<nexa_end>", "line": 3419, "args": []}, {"no": 47, "kind": "negative", "group": "목록에 없는 앱 · use_app", "token": 20, "query": "instagram share my latest photo with caption sunset vibes", "call": "<nexa_20>()<nexa_end>", "line": 3746, "args": []}, {"no": 48, "kind": "negative", "group": "글쓰기·창작 · write_creative_text", "token": 20, "query": "Compose a limerick about bad coffee.", "call": "<nexa_20>()<nexa_end>", "line": 3056, "args": []}, {"no": 49, "kind": "negative", "group": "상식 질문 · answer_trivia_question", "token": 20, "query": "most home runs in single mlb season", "call": "<nexa_20>()<nexa_end>", "line": 2207, "args": []}, {"no": 50, "kind": "negative", "group": "잡담 · tell_joke", "token": 20, "query": "tell a joke about space", "call": "<nexa_20>()<nexa_end>", "line": 2692, "args": []}, {"no": 51, "kind": "negative", "group": "목록에 없는 폰 설정 · manage_clock", "token": 20, "query": "The presentation practice session is complete and the speaker finished talking, please stop the stopwatch.", "call": "<nexa_20>()<nexa_end>", "line": 3456, "args": []}, {"no": 52, "kind": "negative", "group": "목록에 없는 앱 · play_media_on_phone", "token": 20, "query": "Could you put on my e-book Atomic Habits on the phone?", "call": "<nexa_20>()<nexa_end>", "line": 3648, "args": []}, {"no": 53, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_appliance", "token": 20, "query": "change tv channel to 7", "call": "<nexa_20>()<nexa_end>", "line": 3796, "args": []}, {"no": 54, "kind": "negative", "group": "목록에 없는 앱 · play_media_on_phone", "token": 20, "query": "play song hotel california", "call": "<nexa_20>()<nexa_end>", "line": 3605, "args": []}, {"no": 55, "kind": "negative", "group": "상식 질문 · answer_geography_question", "token": 20, "query": "I'm writing a research paper on natural world records for my earth science class and need to know what the deepest recorded ocean trench on Earth is called.", "call": "<nexa_20>()<nexa_end>", "line": 2186, "args": []}, {"no": 56, "kind": "negative", "group": "추천·조언 · give_health_advice", "token": 20, "query": "advice for weight loss plateau", "call": "<nexa_20>()<nexa_end>", "line": 2889, "args": []}, {"no": 57, "kind": "negative", "group": "계산·단위 변환 · convert_units", "token": 20, "query": "The weather forecast here in London says it's going to be 28 degrees Celsius this afternoon, and I want to explain how hot that is to my family back in the US, so convert 28 Celsius to Fahrenheit.", "call": "<nexa_20>()<nexa_end>", "line": 2394, "args": []}, {"no": 58, "kind": "negative", "group": "계산·단위 변환 · convert_units", "token": 20, "query": "Could you convert 500 grams of sugar to cups?", "call": "<nexa_20>()<nexa_end>", "line": 2415, "args": []}, {"no": 59, "kind": "negative", "group": "목록에 없는 폰 설정 · change_phone_setting", "token": 20, "query": "Run the storage cleanup tool.", "call": "<nexa_20>()<nexa_end>", "line": 3396, "args": []}, {"no": 60, "kind": "negative", "group": "목록에 없는 앱 · use_app", "token": 20, "query": "add oat milk to trader joes list on keep", "call": "<nexa_20>()<nexa_end>", "line": 3672, "args": []}, {"no": 61, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "Advise me on resolving conflicts with friends.", "call": "<nexa_20>()<nexa_end>", "line": 2929, "args": []}, {"no": 62, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Compute 450 divided by 12.", "call": "<nexa_20>()<nexa_end>", "line": 2264, "args": []}, {"no": 63, "kind": "negative", "group": "목록에 없는 폰 설정 · toggle_phone_setting", "token": 20, "query": "switch on dark mode", "call": "<nexa_20>()<nexa_end>", "line": 3307, "args": []}, {"no": 64, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_appliance", "token": 20, "query": "turn off kitchen smart plug", "call": "<nexa_20>()<nexa_end>", "line": 3861, "args": []}, {"no": 65, "kind": "negative", "group": "목록에 없는 앱 · use_app", "token": 20, "query": "Could you check the current stock price of Apple on Robinhood for me?", "call": "<nexa_20>()<nexa_end>", "line": 3688, "args": []}, {"no": 66, "kind": "negative", "group": "목록에 없는 앱 · play_media_on_phone", "token": 20, "query": "audiobook born a crime", "call": "<nexa_20>()<nexa_end>", "line": 3635, "args": []}, {"no": 67, "kind": "negative", "group": "목록에 없는 스마트홈 · control_air_and_yard", "token": 20, "query": "air purifier switch to auto mode", "call": "<nexa_20>()<nexa_end>", "line": 3921, "args": []}, {"no": 68, "kind": "negative", "group": "목록에 없는 폰 설정 · manage_clock", "token": 20, "query": "I would be grateful if you could delete my eight fifteen am wake-up call.", "call": "<nexa_20>()<nexa_end>", "line": 3455, "args": []}, {"no": 69, "kind": "negative", "group": "추천·조언 · recommend_item", "token": 20, "query": "bingeable tv shows comedy lighthearted", "call": "<nexa_20>()<nexa_end>", "line": 2830, "args": []}, {"no": 70, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_appliance", "token": 20, "query": "I'm finally out of bed and desperately need a caffeine boost before my first morning meeting, so please start brewing a fresh cup on the coffee maker.", "call": "<nexa_20>()<nexa_end>", "line": 3821, "args": []}, {"no": 71, "kind": "negative", "group": "추천·조언 · recommend_item", "token": 20, "query": "Suggest a comedy series to watch tonight since I'm in the mood for something lighthearted like Ted Lasso.", "call": "<nexa_20>()<nexa_end>", "line": 2849, "args": []}, {"no": 72, "kind": "negative", "group": "목록에 없는 스마트홈 · control_lights_and_blinds", "token": 20, "query": "Please shut the motorized blinds in the basement family room.", "call": "<nexa_20>()<nexa_end>", "line": 3769, "args": []}, {"no": 73, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Could you calculate what 18 percent of 85 dollars is?", "call": "<nexa_20>()<nexa_end>", "line": 2311, "args": []}, {"no": 74, "kind": "negative", "group": "글쓰기·창작 · write_creative_text", "token": 20, "query": "Write a sonnet about city rain.", "call": "<nexa_20>()<nexa_end>", "line": 3039, "args": []}, {"no": 75, "kind": "negative", "group": "글쓰기·창작 · write_marketing_text", "token": 20, "query": "write an ig caption for my latte art picture", "call": "<nexa_20>()<nexa_end>", "line": 3158, "args": []}, {"no": 76, "kind": "negative", "group": "목록에 없는 폰 설정 · toggle_phone_setting", "token": 20, "query": "kill location", "call": "<nexa_20>()<nexa_end>", "line": 3293, "args": []}, {"no": 77, "kind": "negative", "group": "목록에 없는 스마트홈 · control_home_appliance", "token": 20, "query": "I am worried I left my hair straightener plugged in before rushing out of the house, could you turn off the bathroom smart plug immediately?", "call": "<nexa_20>()<nexa_end>", "line": 3851, "args": []}, {"no": 78, "kind": "negative", "group": "목록에 없는 폰 설정 · change_phone_setting", "token": 20, "query": "Can you stop the current screen recording?", "call": "<nexa_20>()<nexa_end>", "line": 3415, "args": []}, {"no": 79, "kind": "negative", "group": "상식 질문 · answer_trivia_question", "token": 20, "query": "I'm arguing with my brother while watching the playoffs, so could you settle this and tell me which country won the very first FIFA World Cup in 1930?", "call": "<nexa_20>()<nexa_end>", "line": 2230, "args": []}, {"no": 80, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "How often should I be watering my indoor snake plant during the winter?", "call": "<nexa_20>()<nexa_end>", "line": 2977, "args": []}, {"no": 81, "kind": "negative", "group": "잡담 · chat_with_user", "token": 20, "query": "You are really awesome at answering my questions.", "call": "<nexa_20>()<nexa_end>", "line": 2573, "args": []}, {"no": 82, "kind": "negative", "group": "잡담 · answer_about_assistant", "token": 20, "query": "what do you eat", "call": "<nexa_20>()<nexa_end>", "line": 2596, "args": []}, {"no": 83, "kind": "negative", "group": "상식 질문 · answer_history_question", "token": 20, "query": "how did the tradition of birthday candles start anyway?", "call": "<nexa_20>()<nexa_end>", "line": 2076, "args": []}, {"no": 84, "kind": "negative", "group": "잡담 · tell_joke", "token": 20, "query": "We are having a casual family trivia night and want a fun brain teaser before we start, please give us a riddle about space.", "call": "<nexa_20>()<nexa_end>", "line": 2716, "args": []}, {"no": 85, "kind": "negative", "group": "계산·단위 변환 · calculate_money", "token": 20, "query": "Split $250 evenly among 5 roommates.", "call": "<nexa_20>()<nexa_end>", "line": 2490, "args": []}, {"no": 86, "kind": "negative", "group": "목록에 없는 스마트홈 · control_air_and_yard", "token": 20, "query": "air purifier max speed", "call": "<nexa_20>()<nexa_end>", "line": 3922, "args": []}, {"no": 87, "kind": "negative", "group": "목록에 없는 폰 설정 · toggle_phone_setting", "token": 20, "query": "shut off location", "call": "<nexa_20>()<nexa_end>", "line": 3330, "args": []}, {"no": 88, "kind": "negative", "group": "잡담 · tell_joke", "token": 20, "query": "Could you tell me a joke about winter and snow?", "call": "<nexa_20>()<nexa_end>", "line": 2710, "args": []}, {"no": 89, "kind": "negative", "group": "잡담 · chat_with_user", "token": 20, "query": "I'm super bored right now, talk to me.", "call": "<nexa_20>()<nexa_end>", "line": 2546, "args": []}, {"no": 90, "kind": "negative", "group": "계산·단위 변환 · calculate", "token": 20, "query": "Multiply 48 by 19.", "call": "<nexa_20>()<nexa_end>", "line": 2300, "args": []}, {"no": 91, "kind": "negative", "group": "계산·단위 변환 · calculate_money", "token": 20, "query": "Find 25% off an $80 jacket.", "call": "<nexa_20>()<nexa_end>", "line": 2442, "args": []}, {"no": 92, "kind": "negative", "group": "계산·단위 변환 · convert_currency", "token": 20, "query": "Could you find out how much 80 euros is in Canadian dollars?", "call": "<nexa_20>()<nexa_end>", "line": 2419, "args": []}, {"no": 93, "kind": "negative", "group": "상식 질문 · answer_history_question", "token": 20, "query": "can you explain who Joan of Arc was and what she did?", "call": "<nexa_20>()<nexa_end>", "line": 2021, "args": []}, {"no": 94, "kind": "negative", "group": "잡담 · chat_with_user", "token": 20, "query": "Could we have a casual conversation about what makes a good weekend?", "call": "<nexa_20>()<nexa_end>", "line": 2571, "args": []}, {"no": 95, "kind": "negative", "group": "상식 질문 · answer_history_question", "token": 20, "query": "Could you find out who was responsible for inventing penicillin?", "call": "<nexa_20>()<nexa_end>", "line": 2027, "args": []}, {"no": 96, "kind": "negative", "group": "목록에 없는 앱 · make_booking", "token": 20, "query": "book a room in prague 2 guests check in this friday", "call": "<nexa_20>()<nexa_end>", "line": 3560, "args": []}, {"no": 97, "kind": "negative", "group": "목록에 없는 폰 설정 · change_phone_setting", "token": 20, "query": "Would you switch my incoming ringtone to Chimes?", "call": "<nexa_20>()<nexa_end>", "line": 3434, "args": []}, {"no": 98, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "how to handle awkward silence on a first date", "call": "<nexa_20>()<nexa_end>", "line": 2905, "args": []}, {"no": 99, "kind": "negative", "group": "추천·조언 · give_life_advice", "token": 20, "query": "Give me some quick pointers on the best way to clean burnt pots and pans.", "call": "<nexa_20>()<nexa_end>", "line": 2960, "args": []}, {"no": 100, "kind": "negative", "group": "글쓰기·창작 · write_document", "token": 20, "query": "Can you create a cover letter for a junior web developer position emphasizing my recent computer science degree and React portfolio?", "call": "<nexa_20>()<nexa_end>", "line": 3112, "args": []}], "functions": [{"name": "take_a_photo", "summary": "Captures a photo using the specified camera and resolution settings.", "desc": "def take_a_photo(camera):\n    \"\"\"\n    Captures a photo using the specified camera and resolution settings.\n\n    Parameters:\n    - camera (str): Specifies the camera to use. Can be 'front' or 'back'. The default is 'back'.\n\n    Returns:\n    - str: The string contains the file path of the captured photo if successful, or an error message if not. Example: '/storage/emulated/0/Pictures/MyApp/IMG_20240310_123456.jpg'\n    \"\"\""}, {"name": "get_trending_news", "summary": "Retrieves a collection of trending news articles relevant to a specified query and language.", "desc": "def get_trending_news(query, language):\n    \"\"\"\n    Retrieves a collection of trending news articles relevant to a specified query and language.\n\n    Parameters:\n    - query (str): Topic for news articles.\n    - language (str): ISO 639-1 language code. The default language is English ('en'), but it can be set to any valid ISO 639-1 code to accommodate different language preferences (e.g., 'es' for Spanish, 'fr' for French).\n\n    Returns:\n    - list[str]: A list of strings, where each string represents a single news article. Each article representation includes the article's title and its URL, allowing users to easily access the full article for detailed information.\n    \"\"\""}, {"name": "get_weather_forecast", "summary": "Provides a weather forecast for a specified location over a given number of days. Each day's forecast includes a brief description of the expected weather conditions.", "desc": "def get_weather_forecast(location):\n    \"\"\"\n    Provides a weather forecast for a specified location over a given number of days. Each day's forecast includes a brief description of the expected weather conditions.\n\n    Parameters:\n    - location (str): The location for which the weather forecast is desired. Can be a city name, ZIP code, or other location identifiers.\n\n    Returns:\n    - list[str]: A list of strings, each representing the weather forecast for one day. Each string includes the date and a brief description of the weather conditions. Formatted in 'YYYY-MM-DD: Description' format.\n    \"\"\""}, {"name": "send_email", "summary": "Sends an email to a specified recipient with a given title and content.", "desc": "def send_email(recipient, title, content):\n    \"\"\"\n    Sends an email to a specified recipient with a given title and content.\n\n    Parameters:\n    - recipient (str): The email address of the recipient.\n    - title (str): The subject line of the email. This is a brief summary or title of the email's purpose or content.\n    - content (str): The main body text of the email. It contains the primary message, information, or content that is intended to be communicated to the recipient.\n\n    Returns:\n    \"\"\""}, {"name": "search_youtube_videos", "summary": "Searches YouTube for videos matching a query.", "desc": "def search_youtube_videos(query):\n    \"\"\"\n    Searches YouTube for videos matching a query.\n\n    Parameters:\n    - query (str): Search query.\n\n    Returns:\n    - list[str]: A list of strings, each string includes video names and URLs.\n    \"\"\""}, {"name": "find_route_google_maps", "summary": "Computes a route using Google Maps from an origin to a destination.", "desc": "def find_route_google_maps(origin, destination, mode):\n    \"\"\"\n    Computes a route using Google Maps from an origin to a destination.\n\n    Parameters:\n    - origin (str): Starting location.\n    - destination (str): Target location.\n    - mode (enum): Mode of transportation, options include 'driving', 'walking', 'bicycling', and 'transit'. The default mode is 'driving'.\n\n    Returns:\n    - List[str]:  The string provides the route details.\n    \"\"\""}, {"name": "check_nest_smoke_detector_status", "summary": "Check the current status of a Nest Smoke Detector.", "desc": "def check_nest_smoke_detector_status():\n    \"\"\"\n    Check the current status of a Nest Smoke Detector.\n\n    Parameters:\n\n    Returns:\n    - str: A message with the detailed smoke detector status. This message includes information about battery level, sensor functionality, and connectivity status.\n    \"\"\""}, {"name": "send_text_message", "summary": "Sends a text message to the specified contact.", "desc": "def send_text_message(contact_name, message):\n    \"\"\"\n    Sends a text message to the specified contact.\n\n    Parameters:\n    - contact_name (str): The name of the recipient contact.\n    - message (str): The content of the message to be sent. This is what the recipient will receive.\n\n    Returns:\n    \"\"\""}, {"name": "make_phone_call", "summary": "Initiates a phone call to the given phone number. It can handle both international and domestic numbers.", "desc": "def make_phone_call(phone_number):\n    \"\"\"\n    Initiates a phone call to the given phone number. It can handle both international and domestic numbers.\n\n    Parameters:\n    - phone_number (str): phone number of the contact. The phone number should be provided in a standard format, preferably in E.164 format (e.g., +12345678900 for an international format).\n\n    Returns:\n    \"\"\""}, {"name": "create_contact", "summary": "Creates a new contact entry in the device's address book.", "desc": "def create_contact(name, phone_number):\n    \"\"\"\n    Creates a new contact entry in the device's address book.\n\n    Parameters:\n    - name (str): Full name of the contact. This should include first and last name.\n    - phone_number (str): phone number of the contact. The phone number should be provided in a standard format, preferably in E.164 format (e.g., +12345678900 for an international format).\n\n    Returns:\n    \"\"\""}, {"name": "set_timer_alarm", "summary": "Sets a timer or alarm for a specified time.", "desc": "def set_timer_alarm(time, label):\n    \"\"\"\n    Sets a timer or alarm for a specified time.\n\n    Parameters:\n    - time (str): Alarm time in \"HH:MM\" 24-hour format. For example, \"07:12\" for 7:12 AM.\n    - label (str): Custom label for the alarm, default is \"alarm\".\n\n    Returns:\n    \"\"\""}, {"name": "change_screen_brightness", "summary": "Adjust the device's screen brightness level.", "desc": "def change_screen_brightness(level):\n    \"\"\"\n    Adjust the device's screen brightness level.\n\n    Parameters:\n    - level (int): Desired brightness level, on a scale from 0 (minimum) to 10 (maximum).\n\n    Returns:\n    \"\"\""}, {"name": "create_calendar_event", "summary": "Schedules a new event in the calendar.", "desc": "def create_calendar_event(title, start_time, end_time):\n    \"\"\"\n    Schedules a new event in the calendar.\n\n    Parameters:\n    - title (str): Event title.\n    - start_time (str): Event start time as a string in ISO 8601 format \"YYYY-MM-DD-HH-MM\". For example, \"2022-12-31-23-59\" for 11:59 PM on December 31, 2022.\n    - end_time (str): Event end time as a string in ISO 8601 format \"YYYY-MM-DD-HH-MM\". Must be after start_time. For example, \"2023-01-01-00-00\" for 12:00 AM on January 1, 2023.\n\n    Returns:\n    \"\"\""}, {"name": "set_volume", "summary": "Sets the volume level for a specified type : \"ring\" , \"media\" , \"alarm\".", "desc": "def set_volume(level, volume_type):\n    \"\"\"\n    Sets the volume level for a specified type : \"ring\" , \"media\" , \"alarm\".\n\n    Parameters:\n    - level (int): Target volume level, from 0 (mute) to 10 (maximum).\n    - volume_type (enum): The category of volume to adjust, select from \"ring\" , \"media\" , \"alarm\".\n\n    Returns:\n    \"\"\""}, {"name": "connect_to_bluetooth_device", "summary": "Attempts to connect to a specified Bluetooth device within a given timeout.", "desc": "def connect_to_bluetooth_device(device_name, timeout):\n    \"\"\"\n    Attempts to connect to a specified Bluetooth device within a given timeout.\n\n    Parameters:\n    - device_name (str): The name of the Bluetooth device to connect to.\n    - timeout (int): The maximum time, in seconds, to attempt a connection. The default is 10 seconds.\n\n    Returns:\n    - bool: Returns True if the device was successfully connected within the timeout period, False otherwise.\n    \"\"\""}, {"name": "enable_do_not_disturb", "summary": "Toggles the Do Not Disturb mode on or off.", "desc": "def enable_do_not_disturb(enabled):\n    \"\"\"\n    Toggles the Do Not Disturb mode on or off.\n\n    Parameters:\n    - enabled (bool): True to enable, False to disable Do Not Disturb mode.\n\n    Returns:\n    \"\"\""}, {"name": "set_nest_temperature", "summary": "Sets a Nest Thermostat to a desired temperature.", "desc": "def set_nest_temperature(target_temperature):\n    \"\"\"\n    Sets a Nest Thermostat to a desired temperature.\n\n    Parameters:\n    - target_temperature (float): Target temperature in degrees Fahrenheit, ranging from 50 to 90.\n\n    Returns:\n    \"\"\""}, {"name": "play_music_on_nest_hub", "summary": "Streams music on a Google Nest Audio device from a specified service.", "desc": "def play_music_on_nest_hub(music_service, music_name):\n    \"\"\"\n    Streams music on a Google Nest Audio device from a specified service.\n\n    Parameters:\n    - music_service (str): Music streaming service name.\n    - music_name (str): Playlist name to play.\n\n    Returns:\n    \"\"\""}, {"name": "play_video_on_nest_hub", "summary": "Streams video on a Google Nest Hub device from a specified service.", "desc": "def play_video_on_nest_hub(video_service, video_name):\n    \"\"\"\n    Streams video on a Google Nest Hub device from a specified service.\n\n    Parameters:\n    - video_service (str): Video streaming service name.\n    - video_name (str): Video playlist name to play.\n\n    Returns:\n    \"\"\""}, {"name": "open_or_lock_door", "summary": "Opens or locks a door using a Google-compatible smart lock.", "desc": "def open_or_lock_door(status):\n    \"\"\"\n    Opens or locks a door using a Google-compatible smart lock.\n\n    Parameters:\n    - status (enum): Desired action, chosen from 'open' or 'lock'.\n\n    Returns:\n    \"\"\""}, {"name": "irrelevant_function", "summary": "If user query is not related to any of the predefined functions, this function will be called.", "desc": "def irrelevant_function():\n  \"\"\"\n  If user query is not related to any of the predefined functions, this function will be called.\n  \n  Args:\n  \n  Returns:\n  \"\"\""}], "error_types": ["함수 틀림", "인자 값 틀림", "대소문자·표기", "질의에 없는 정보", "형식 위반", "처리 가능한데 negative", "부자연스러움", "기타"], "checks": ["① 자연스러운 문장인가", "② 정답 함수(또는 거절)가 맞나", "③ 인자 값이 맞나", "④ 질의에 있는 정보만 썼나"], "pos_only": ["③ 인자 값이 맞나", "④ 질의에 있는 정보만 썼나"]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const ITEMS = D.items, FUNCS = D.functions, ERR = D.error_types, CHECKS = D.checks, POS_ONLY = new Set(D.pos_only);
+const KEY = 'octo_train_review_' + D.seed;
+const TITLE = D.title || 'train 사람 검수', PREFIX = D.file_prefix || 'train_review', LINE = D.line_label || 'train';
+document.title = TITLE; document.querySelector('header h1').textContent = TITLE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S = {who: '', ans: {}};             // ans[번호] = {c: ['O'|'X'|'',...4], e: '', m: ''}
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ans) S = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+let idx = 0, cur = 0;                    // 보고 있는 문항(ITEMS 위치), 고르는 칸
+const applicable = it => CHECKS.map((c, i) => it.kind === 'positive' || !POS_ONLY.has(c));
+const A = it => (S.ans[it.no] ||= {c: ['', '', '', ''], e: '', m: ''});
+const isDone = it => { const a = S.ans[it.no]; if (!a) return false; return applicable(it).every((ok, i) => !ok || a.c[i]); };
+const hasX = it => { const a = S.ans[it.no]; return !!a && a.c.some((v, i) => v === 'X' && applicable(it)[i]); };
+
+function visible() {
+  const f = $('filt').value;
+  return ITEMS.map((it, i) => i).filter(i => {
+    const it = ITEMS[i];
+    return f === 'all' || (f === 'todo' && !isDone(it)) || (f === 'x' && hasX(it)) ||
+           (f === 'pos' && it.kind === 'positive') || (f === 'neg' && it.kind === 'negative');
+  });
+}
+
+// 인자 값이 문장에 글자 그대로(대소문자 무시, 단어 단위) 나오는 위치. "trending" 안의 "en" 같은 단어 일부는 세지 않는다
+function findWord(q, v) {
+  const lq = q.toLowerCase(), lv = v.toLowerCase(), w = /[\p{L}\p{N}]/u, out = [];
+  let p = lq.indexOf(lv);
+  while (p >= 0) {
+    const e = p + lv.length;
+    if (!(p > 0 && w.test(lq[p - 1]) && w.test(lv[0])) && !(e < lq.length && w.test(lq[e]) && w.test(lv[lv.length - 1]))) out.push([p, e]);
+    p = lq.indexOf(lv, p + 1);
+  }
+  return out;
+}
+function highlight(q, args) {
+  const spans = [];
+  for (const [, , raw] of args) {
+    if (typeof raw !== 'string' || raw.length < 2) continue;
+    spans.push(...findWord(q, raw));
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = '', at = 0;
+  for (const [s, e] of spans) { if (s < at) continue; out += esc(q.slice(at, s)) + '<mark>' + esc(q.slice(s, e)) + '</mark>'; at = e; }
+  return out + esc(q.slice(at));
+}
+
+function render() {
+  const it = ITEMS[idx], a = A(it), ap = applicable(it);
+  if (!ap[cur]) cur = ap.indexOf(true);
+  const pos = it.kind === 'positive';
+  const lit = v => typeof v !== 'string' || findWord(it.query, v).length > 0;
+  $('card').innerHTML = `
+    <div class="meta"><b>${it.no} / ${ITEMS.length}</b>
+      <span class="tag ${pos ? 'pos' : 'neg'}">${it.kind}</span>
+      <span>${esc(it.group)}</span><span>${esc(LINE)} ${it.line}번째 줄</span></div>
+    <div class="q">${highlight(it.query, it.args)}</div>
+    <div class="lab">정답 호출</div><div class="call"><code>${esc(it.call)}</code></div>
+    ${pos ? `<div class="lab">인자</div><table class="args">${it.args.length ? it.args.map(([k, r, raw]) =>
+      `<tr><td>${esc(k)}</td><td><code>${esc(r)}</code>${lit(raw) ? '' : '<span class="nolit">문장에 글자 그대로는 없음</span>'}</td></tr>`).join('')
+      : '<tr><td colspan="2">(인자 없음)</td></tr>'}</table>` : ''}
+    <div class="checks">${CHECKS.map((c, i) => `
+      <div class="ck ${i === cur ? 'cur' : ''} ${ap[i] ? '' : 'na'}" data-i="${i}">
+        <div><div class="t">${esc(c)}</div>${ap[i] ? '' : '<div class="h">negative 는 해당 없음</div>'}</div>
+        <div class="ox"><button type="button" class="o ${a.c[i] === 'O' ? 'on' : ''}" data-i="${i}" data-v="O" aria-label="${esc(c)} O">O</button><button type="button" class="x ${a.c[i] === 'X' ? 'on' : ''}" data-i="${i}" data-v="X" aria-label="${esc(c)} X">X</button></div>
+      </div>`).join('')}
+      <div class="err" id="err" ${hasX(it) ? '' : 'hidden'}>
+        <b>오류 종류</b> ${hasX(it) && !a.e ? '<span class="warn">· 하나 고르기</span>' : ''}
+        <div class="chips">${ERR.map((e, i) => `<button type="button" data-e="${esc(e)}" class="${a.e === e ? 'on' : ''}">${i + 1}. ${esc(e)}</button>`).join('')}</div>
+      </div>
+      <div class="lab">메모</div><textarea id="memo" placeholder="애매한 이유, 고쳐야 할 값 등">${esc(a.m)}</textarea>
+    </div>
+    <div class="nav"><button type="button" id="prev">← 이전</button><button type="button" class="go" id="next">다음 →</button></div>
+    <div class="keys"><kbd>O</kbd> <kbd>X</kbd> 지금 칸 판정하고 다음 칸으로 · <kbd>A</kbd> 남은 칸 모두 O · <kbd>↑</kbd><kbd>↓</kbd> 칸 이동 ·
+      <kbd>1</kbd>~<kbd>8</kbd> 오류 종류 · <kbd>M</kbd> 메모 (<kbd>Esc</kbd> 로 나옴) · <kbd>Enter</kbd> <kbd>→</kbd> 다음 · <kbd>←</kbd> 이전</div>`;
+
+  $('side').innerHTML = pos
+    ? `<h2>함수 설명 (모델 카드 원문)</h2><pre class="desc">${esc(FUNCS[it.token].desc)}</pre>`
+    : `<h2>지원 함수 20개 — 어느 것으로도 안 되나?</h2><div>${FUNCS.slice(0, 20).map(f =>
+        `<details class="fn"><summary><b>${esc(f.name)}</b><span>${esc(f.summary)}</span></summary><pre class="desc">${esc(f.desc)}</pre></details>`).join('')}</div>`;
+
+  const done = ITEMS.filter(isDone).length;
+  $('pn').textContent = `끝남 ${done} / ${ITEMS.length}`;
+  $('pb').style.width = (done / ITEMS.length * 100) + '%';
+  $('pc').textContent = `X 있음 ${ITEMS.filter(hasX).length}`;
+}
+
+function setCheck(i, v) {
+  const it = ITEMS[idx], a = A(it);
+  if (!applicable(it)[i]) return;
+  a.c[i] = a.c[i] === v ? '' : v;
+  if (!hasX(it)) a.e = '';
+  const ap = applicable(it); let n = i + 1;
+  while (n < 4 && !ap[n]) n++;
+  if (a.c[i] && n < 4) cur = n; else cur = i;
+  save(); render();
+}
+function allO() {
+  const it = ITEMS[idx], a = A(it);
+  applicable(it).forEach((ok, i) => { if (ok && !a.c[i]) a.c[i] = 'O'; });
+  save(); render();
+}
+function go(step) {
+  const vis = visible(); if (!vis.length) { toast('이 보기에 해당하는 문항이 없습니다'); return; }
+  let p = vis.indexOf(idx);
+  if (p < 0) p = step > 0 ? vis.findIndex(i => i > idx) - 1 : vis.findIndex(i => i >= idx);
+  const np = Math.min(vis.length - 1, Math.max(0, p + step));
+  if (np === p && step > 0) toast('마지막 문항입니다');
+  idx = vis[np < 0 ? 0 : np]; cur = 0; render(); window.scrollTo(0, 0);
+}
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('show'), 1600); }
+
+$('card').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v) setCheck(+b.dataset.i, b.dataset.v);
+  else if (b.dataset.e !== undefined) { const a = A(ITEMS[idx]); a.e = a.e === b.dataset.e ? '' : b.dataset.e; save(); render(); }
+  else if (b.id === 'next') go(1);
+  else if (b.id === 'prev') go(-1);
+});
+$('card').addEventListener('input', e => { if (e.target.id === 'memo') { A(ITEMS[idx]).m = e.target.value; save(); } });
+
+document.addEventListener('keydown', e => {
+  const tag = e.target.tagName;
+  if (tag === 'TEXTAREA' || (tag === 'INPUT' && e.target.type !== 'file') || tag === 'SELECT') {
+    if (e.key === 'Escape') e.target.blur();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase(), it = ITEMS[idx], ap = applicable(it);
+  if (k === 'o' || k === 'x') setCheck(cur, k.toUpperCase());
+  else if (k === 'a') allO();
+  else if (e.key === 'ArrowDown') { let n = cur + 1; while (n < 4 && !ap[n]) n++; if (n < 4) { cur = n; render(); } }
+  else if (e.key === 'ArrowUp') { let n = cur - 1; while (n >= 0 && !ap[n]) n--; if (n >= 0) { cur = n; render(); } }
+  else if (e.key === 'Enter' || e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (k === 'm') { $('memo').focus(); }
+  else if (/^[1-8]$/.test(e.key) && hasX(it)) { const a = A(it), v = ERR[+e.key - 1]; a.e = a.e === v ? '' : v; save(); render(); }
+  else return;
+  e.preventDefault();
+});
+
+$('filt').addEventListener('change', () => { const vis = visible(); if (vis.length && !vis.includes(idx)) { idx = vis[0]; cur = 0; } render(); });
+$('jump').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const n = +e.target.value; const i = ITEMS.findIndex(it => it.no === n);
+  if (i >= 0) { idx = i; cur = 0; render(); e.target.value = ''; e.target.blur(); } else toast('없는 번호입니다');
+});
+$('who').value = S.who || '';
+$('who').addEventListener('input', e => { S.who = e.target.value.trim(); save(); });
+
+$('exp').addEventListener('click', () => {
+  const rows = ITEMS.map(it => {
+    const a = S.ans[it.no] || {c: ['', '', '', ''], e: '', m: ''}, ap = applicable(it), r = {
+      '번호': it.no, '종류': it.kind, '함수 / 범주': it.group, '질의': it.query, 'train 줄 번호': it.line};
+    CHECKS.forEach((c, i) => r[c] = ap[i] ? (a.c[i] || '') : '-');
+    r['오류 종류'] = a.e || ''; r['메모'] = a.m || '';
+    return r;
+  });
+  const out = {format: 'octo_train_review/1', seed: D.seed, reviewer: S.who, saved: new Date().toString(), rows};
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'});
+  const u = URL.createObjectURL(blob), l = document.createElement('a');
+  l.href = u; l.download = `${PREFIX}_${(S.who || '이름없음').replace(/[^\w가-힣-]/g, '_')}.json`;
+  document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  toast('내려받았습니다');
+});
+$('imp').addEventListener('click', () => $('impf').click());
+$('impf').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (j.format !== 'octo_train_review/1' || j.seed !== D.seed) throw new Error('다른 시트의 결과 파일입니다');
+    const ans = {};
+    for (const r of j.rows) ans[r['번호']] = {c: CHECKS.map(c => (r[c] === 'O' || r[c] === 'X') ? r[c] : ''), e: r['오류 종류'] || '', m: r['메모'] || ''};
+    S = {who: j.reviewer || '', ans}; save(); $('who').value = S.who; render(); toast('불러왔습니다');
+  } catch (err) { toast('불러오기 실패: ' + err.message); }
+  e.target.value = '';
+});
+
+const firstTodo = ITEMS.findIndex(it => !isDone(it));
+idx = firstTodo < 0 ? 0 : firstTodo;
+render();
+}
+</script>
+</body>
+</html>

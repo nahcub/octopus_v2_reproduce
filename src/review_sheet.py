@@ -7,6 +7,8 @@ Gemini 가 만들고 Gemini 가 검증한 train 의 라벨 오류율을 사람�
     python -m src.review_sheet stats                 # 채운 시트에서 오류율·95% 구간
     python -m src.review_sheet stats data/review/train_review_이름.json   # 검수 페이지에서 내려받은 결과
     python -m src.review_sheet stats --other 다른사람.xlsx   # 두 사람 판정 일치율 (같은 문항끼리)
+    python -m src.review_sheet html_u                # 실험 U 학습 전 확인 3: data/unified/train.jsonl 의 negative 100개
+    python -m src.review_sheet stats data/review/unified_review_이름.json
 
 뽑는 법 (seed 고정, 다시 만들어도 같은 200개):
 - positive 100 = 함수 20개 × 5
@@ -239,10 +241,45 @@ def func_summary(desc):
     return next((l.strip() for l in body.splitlines() if l.strip()), "")
 
 
-def make_html(out=HTML_OUT):
+# ---- 실험 U 학습 전 확인 3 (EXPERIMENT_DESIGN.md 4.8절) -------------------------------------
+U_SEED = 20261221
+U_HTML_OUT = Path("data/review/unified_review.html")
+U_CATEGORY_KO = {"knowledge": "상식 질문", "math": "계산·단위 변환", "smalltalk": "잡담", "advice": "추천·조언",
+                 "writing": "글쓰기·창작", "phone_settings": "목록에 없는 폰 설정", "other_apps": "목록에 없는 앱",
+                 "smart_home": "목록에 없는 스마트홈"}
+
+
+def sample_unified():
+    """data/unified/train.jsonl 의 negative 에서 100개 (범주 8개 × 12~13, 지난 train 검수와 같은 뽑는 법)."""
+    rng = random.Random(U_SEED)
+    train = load("data/unified/train.jsonl")
+    from src.datagen.fake_apis import FAKE_APIS
+    cat = {f["name"]: f["category"] for f in FAKE_APIS}
+    by_cat = defaultdict(list)
+    for i, r in enumerate(train):
+        if r["kind"] == "negative":
+            r["_line"] = i + 1
+            r["_cat"] = U_CATEGORY_KO[cat[r["fake_api"]]]
+            by_cat[r["_cat"]].append(r)
+    cats = sorted(by_cat)
+    quota = {c: N_NEG // len(cats) for c in cats}
+    for c in rng.sample(cats, N_NEG - sum(quota.values())):
+        quota[c] += 1
+    neg = [r for c in cats for r in rng.sample(by_cat[c], quota[c])]
+    rng.shuffle(neg)
+    return neg
+
+
+def make_html(out=HTML_OUT, unified=False):
     """make 와 같은 200문항(같은 seed, 같은 순서)을 브라우저 검수 페이지로 만든다.
-    판정은 브라우저(localStorage)에 저장되고, '결과 내려받기' 로 JSON 을 받아 stats 에 넣는다."""
-    pos, neg = sample()
+    판정은 브라우저(localStorage)에 저장되고, '결과 내려받기' 로 JSON 을 받아 stats 에 넣는다.
+    unified=True: 실험 U 의 negative 100개 (정답 노출 없음은 같음. 가짜 API 이름은 범주 옆에 보여 준다)"""
+    if unified:
+        pos, neg = [], sample_unified()
+        for r in neg:
+            r["_cat"] = f"{r['_cat']} · {r['fake_api']}"
+    else:
+        pos, neg = sample()
     items = []
     for i, r in enumerate(pos + neg, 1):
         is_pos = r["kind"] == "positive"
@@ -251,7 +288,9 @@ def make_html(out=HTML_OUT):
                       "args": [[k, repr(v), v] for k, v in (r["args"] or {}).items()]})
     funcs = [{"name": d.split("(")[0].replace("def ", "").strip(), "summary": func_summary(d), "desc": d}
              for d in toy_api.DESCRIPTIONS]
-    data = {"seed": SEED, "items": items, "functions": funcs, "error_types": ERROR_TYPES,
+    extra = ({"title": "실험 U negative 사람 검수", "file_prefix": "unified_review", "line_label": "unified/train"}
+             if unified else {})
+    data = {"seed": U_SEED if unified else SEED, **extra, "items": items, "functions": funcs, "error_types": ERROR_TYPES,
             "checks": CHECK_COLS, "pos_only": sorted(POS_ONLY)}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/", blob, 1)
@@ -273,8 +312,8 @@ def read(path):
     """엑셀 시트(.xlsx) 또는 검수 페이지에서 내려받은 결과(.json). 둘 다 같은 열 이름의 dict 목록으로 돌려준다."""
     if Path(path).suffix.lower() == ".json":
         j = json.loads(Path(path).read_text(encoding="utf-8"))
-        if j.get("format") != "octo_train_review/1" or j.get("seed") != SEED:
-            raise SystemExit(f"{path}: 이 검수 시트(seed {SEED})의 결과 파일이 아니다")
+        if j.get("format") != "octo_train_review/1" or j.get("seed") not in (SEED, U_SEED):
+            raise SystemExit(f"{path}: 이 검수 시트(seed {SEED} 또는 실험 U {U_SEED})의 결과 파일이 아니다")
         return j["rows"]
     ws = load_workbook(path, data_only=True)["검수"]
     head = [c.value for c in ws[1]]
@@ -349,10 +388,13 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("make"); m.add_argument("--out", type=Path, default=OUT)
     h = sub.add_parser("html"); h.add_argument("--out", type=Path, default=HTML_OUT)
+    hu = sub.add_parser("html_u"); hu.add_argument("--out", type=Path, default=U_HTML_OUT)
     s = sub.add_parser("stats"); s.add_argument("path", nargs="?", type=Path, default=OUT); s.add_argument("--other", type=Path)
     a = ap.parse_args()
     if a.cmd == "html":
-        make_html(a.out)  # 판정은 브라우저에 저장되므로 페이지를 다시 만들어도 지워지지 않는다
+        make_html(a.out)
+    elif a.cmd == "html_u":
+        make_html(a.out, unified=True)  # 판정은 브라우저에 저장되므로 페이지를 다시 만들어도 지워지지 않는다
     elif a.cmd == "make":
         if a.out.exists():
             raise SystemExit(f"{a.out} 가 이미 있다. 채운 내용을 덮어쓰지 않도록 멈춤 (다른 --out 을 주거나 직접 지울 것)")

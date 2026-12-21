@@ -116,6 +116,8 @@ details.guide li{margin:3px 0;font-size:14.5px}
 const D = JSON.parse(document.getElementById('data').textContent);
 const ITEMS = D.items, FUNCS = D.functions, ERR = D.error_types, CHECKS = D.checks, POS_ONLY = new Set(D.pos_only);
 const KEY = 'octo_train_review_' + D.seed;
+const TITLE = D.title || 'train 사람 검수', PREFIX = D.file_prefix || 'train_review', LINE = D.line_label || 'train';
+document.title = TITLE; document.querySelector('header h1').textContent = TITLE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -169,7 +171,7 @@ function render() {
   $('card').innerHTML = `
     <div class="meta"><b>${it.no} / ${ITEMS.length}</b>
       <span class="tag ${pos ? 'pos' : 'neg'}">${it.kind}</span>
-      <span>${esc(it.group)}</span><span>train ${it.line}번째 줄</span></div>
+      <span>${esc(it.group)}</span><span>${esc(LINE)} ${it.line}번째 줄</span></div>
     <div class="q">${highlight(it.query, it.args)}</div>
     <div class="lab">정답 호출</div><div class="call"><code>${esc(it.call)}</code></div>
     ${pos ? `<div class="lab">인자</div><table class="args">${it.args.length ? it.args.map(([k, r, raw]) =>
@@ -275,7 +277,7 @@ $('exp').addEventListener('click', () => {
   const out = {format: 'octo_train_review/1', seed: D.seed, reviewer: S.who, saved: new Date().toString(), rows};
   const blob = new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'});
   const u = URL.createObjectURL(blob), l = document.createElement('a');
-  l.href = u; l.download = `train_review_${(S.who || '이름없음').replace(/[^\w가-힣-]/g, '_')}.json`;
+  l.href = u; l.download = `${PREFIX}_${(S.who || '이름없음').replace(/[^\w가-힣-]/g, '_')}.json`;
   document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
   toast('내려받았습니다');
 });
