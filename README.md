@@ -479,6 +479,12 @@ CLAUDE.md 기준(공개 모델을 따른다)이면 정수가 맞지만, 바꾸�
   - **결과를 본 뒤 찾은 것** (`src/unified_analysis.py`): ours train negative 는 **소문자로 시작하는 문장이 0개** (positive 16.9%, U negative 17.1%). ours 는 "소문자 = 호출" 을 배웠다: 새 test 에서 소문자 negative 는 84.1% 만 거절 (대문자 99.4%), "good morning" → 알람.
     MASSIVE 는 100% 소문자라, ours 의 MASSIVE 성적 일부가 이 지름길 덕일 수 있다. 인과는 대소문자만 바꾼 셋으로 다시 채점해서 확인할 예정
   - 공식 210 (보조, 판정 밖): 노트북 15 의 5절. 위 셀(학습·채점)은 결과가 Drive 에 있으면 건너뛰므로 전체 실행해도 5절만 새로 돈다
+    - 결과 (`cf71cb7`): U 는 **무너지지 않았다**. positive greedy 거절 ours 17/200 → U 13/200, 엄격 정확도 69.0% → 71.4%, AUROC 0.994 → 0.981. 차이는 모두 우연 범위 안 (negative 10개라 AUROC 비교는 약함). Claude 예측(U ≤ ours, 0~10%) 맞음
+    - MASSIVE(전부 소문자)에서는 U 가 positive 를 52.1% 거절했는데, 대문자로 쓴 공식 210 에서는 6.5% 만 거절했다. 대소문자 지름길 설명과 같은 방향이지만 두 셋은 다른 점이 많아 인과는 대소문자 실험으로 확인해야 한다
+- **대소문자 인과 확인** (`notebooks/16_exp_U_recase.ipynb`, 설계 문서 4.8.1절, 돌리기 전): 학습 없이 ours·U 를 **겉모양만 바꾼 시험지**로 다시 채점한다
+  - `src/recase.py` → `data/recase/`: MASSIVE 를 첫 글자 대문자·끝 부호 붙임(cap·punct·both), BFCL 을 전체 소문자·끝 부호 뺌(lower·nopunct·both). 문장 내용과 정답은 그대로
+  - `src/recase_verdict.py`: 모델마다 "바꾼 뒤 − 원래" 거절률 변화와 차이의 차이 (ours 변화 − U 변화, U 가 대조군). 주 변형 both 둘이 모두 예상 방향이면 "지지"
+  - Claude 예측: 지지. 대문자 MASSIVE 에서 ours positive 거절 20.5% → 30~45%, U 는 거의 그대로
 
 ## 이후 연구 (2부, 별도 저장소)
 2026-11-19 부터 함수 목록을 바꾼 통제 실험은 `../tool_calling_project` 에서 한다 (코드는 이 저장소 커밋 `8a00257` 에서 복사).
