@@ -609,6 +609,119 @@ AUROC(irr) 는 ours form 0.994 를 빼면 모든 모델·말투에서 1.000. `*`
   - Claude (확신 중간): **T1·T2 모두 예측 방향 → "지름길 있음"**. 다만 우리 test negative 는 거절 확신이 커서 greedy 뒤집힘은 거의 없다 (2% 이하), 효과는 점수에서만 보인다.
     사람 질문에서 효과가 더 크다 (원래 거절 경계 가까이 있는 문장이 많아서). S_all 효과는 ours 의 절반 이하. A00 은 예측하지 않음
 
+### 4.8 실험 U: positive·negative 를 같은 프롬프트로 생성 — 생성 파이프라인의 비대칭이 거절 문제를 만드나 (2026-12-21 설계, 돌리기 전, 논문에 없는 추가)
+
+> 대화에서 "실험 1 (1b)" 로 부른 것. 그림: 아티팩트 "데이터 생성 파이프라인 그래프" (원본 `data/raw/report/pipeline_graph.html`, git X).
+> 이 절의 실험 U 는 그 그림의 "새 파이프라인" 중 **생성 방식만** 가져온다. 그림에 같이 있는 사람 검수 반영(경계 문장 빼기, 인자 표기 규칙, 정답 숨긴 라벨 판정, 사람 검수 더미)과 test 전용 가짜 API 는 U 에 넣지 않는다 (아래 "U 에 넣지 않는 것").
+
+- **배경**
+  - 지금 train 은 positive 와 negative 를 **다른 프롬프트**로 만들었다 (논문 그림 3 도 두 경로가 따로다. 공개 모델의 생성 프롬프트는 공개되지 않아 모름)
+    - positive: `positive_queries` (API 설명 하나 + 배치마다 말투 조건 `STYLES` 하나)
+    - negative: `negative_queries` (지원 함수 요약 + 범주·세부 주제 + "CANNOT be handled", 말투 조건 없음)
+  - 그 결과 문체만으로 positive/negative 가 갈린다 (`style_features`, 내용 특징을 빼고 교차검증 AUC 0.889). 공손 표현 positive 48.6% vs negative 10.7% (4.7절 배경, 탐색 분석)
+  - 사람 질문에서 ours 는 놓친 호출이 많다: MASSIVE positive 233개 중 49개, BFCL positive 117개 중 45개 (MASSIVE_TEST.md·BFCL_TEST.md 결과, 검수 전 정답지).
+    사람 검수 확정 정답지(MASSIVE 463·BFCL 231)에서는 과잉 거절 20.5%·38.9% (팀원 보고, 4.6절 실험 P 표)
+  - `STYLES` 6개는 실제 사용자 데이터가 아니라 추측으로 정한 목록이다. 이 실험은 목록은 그대로 두고 **비대칭만** 없앤다. 목록을 사람 데이터에서 가져오는 것은 다음 실험(대화의 "실험 2")
+- **가설 H-pipe**: positive 와 negative 를 다른 절차로 만들면 내용과 무관한 표면 단서(말투·문장 모양)가 라벨과 같이 다니고, 모델이 그 단서로 거절한다. 같은 절차로 만들면 단서가 사라져 사람 질문에서 과잉 거절이 줄고 가르는 능력(AUROC)이 오른다
+  - H-pipe 가 틀리면: 사람 질문의 과잉 거절은 생성 절차가 아니라 다른 것 때문이다 (예: positive 쪽 표현 범위. MASSIVE 의 놓친 호출은 서비스 이름 없는 음악 25/30, 음소거 볼륨 11개에 몰렸다)
+- **바꾸는 것 하나: negative 생성 방식**
+  - 지원하지 않는 요청을 **가짜 API 설명문**(모델 카드 형식 docstring)으로 적고, positive 와 **같은 `positive_queries` 프롬프트를 글자 그대로** 써서 "이 API 로 처리할 수 있는 요청" 을 만들게 한다. Gemini 입장에서 진짜 API 와 가짜 API 의 차이가 없다
+  - 말투 조건: positive 와 같은 코드로 배치마다 `STYLES` 6개 중 하나를 균등하게 무작위 (seed 고정). 지금 train positive 의 말투는 429~525개로 고르게 퍼져 있다 (`data/raw/train/positives.jsonl` 의 `variant`)
+  - 배치 크기 10, overgen 1.5, 모델 `gemini-3.8-flash`, thinking low, workers 4: positive 를 만든 설정과 같게
+  - 이름·도시 후보: 가짜 API 에 사람 이름·장소 인자가 있으면 positive 와 같은 후보 목록 (train 은 train 후보, test 는 test 후보)
+  - 가짜 API 는 인자를 만들지 않는다 (정답이 `<nexa_20>()` 이라 필요 없음). 인자 생성은 질의 문장을 바꾸지 않으므로 positive 와 문장 모양 차이를 만들지 않는다
+- **고정하는 것** (2절 원칙대로)
+  - **positive: `data/train.jsonl` 의 positive 2,000개, `data/test.jsonl` 의 positive 400개를 같은 파일로 재사용.** 새 파이프라인에서도 진짜 API 질의는 같은 `positive_queries` 프롬프트로 만들므로 다시 만들 이유가 없고, 비용 대부분(인자 생성·검증·재시도)이 사라진다
+  - negative 수와 범주 구성: train 2,000 / test 400, 범주 8개 같은 수 (train 범주당 약 250, test 범주당 50. ours 는 train 236~258, test 50)
+  - negative 검증: ours 와 같은 `verify_negative` 한 번 (지원 함수 20개를 보여 주고 처리할 함수가 있으면 탈락). 프롬프트도 ours 와 같게 둔다 (차고 문 예시 포함. 빼는 것은 검수 반영 실험의 몫)
+  - 중복·호출어 제거: ours 와 같은 규칙. 추가로 기존 positive 문장과 같은 negative 는 뺀다
+  - 학습 설정·모델·비율 50%: ours 와 같음
+- **가짜 API 목록** (생성 전에 확정해 `src/datagen/fake_apis.py` 에 기록. `toy_api.DESCRIPTIONS` 는 건드리지 않는다)
+  - 범주 8개를 모두 덮고, **범주마다 같은 수**의 가짜 API (범주당 4개, 총 32). ours 의 세부 주제(`NEGATIVE_SUBTOPICS`) 107개를 빠짐없이·겹치지 않게 API 설명에 나눠 넣어 ours negative 의 주제 범위를 따라간다
+    - 예: knowledge 하나에 `answer_general_question` 만 두면 250개가 한 API 에서 나와 주제가 좁아진다 → 역사·과학·지리·단어 뜻처럼 나눈다
+  - 지원 함수 바로 옆 요청(알람 목록·삭제, 메일 답장, 조명, 차고 문, TV 등)도 ours 범주에 있던 만큼 넣는다. 경계가 애매한 것을 빼는 건 U 에서 하지 않는다
+  - 선택: 범주별 같은 수, 범주 안에서는 **API 가 덮는 세부 주제 수에 비례** (seed 0). ours 는 세부 주제를 돌려 가며 고르게 만들었으므로 이렇게 해야 세부 주제 비율이 비슷해진다. API 별 수는 train 21~118, test 4~24 (`python -m src.datagen.fake_apis`)
+  - 가짜 API 설명에 "~는 하지 않는다" 같은 문장을 넣지 않는다 (사용자 결정). 진짜 함수 설명(모델 카드 원문)에는 그런 문장이 없어서, 가짜 쪽에만 넣으면 **생성기 입력이 라벨에 따라 달라진다** (STYLES 비대칭과 같은 종류의 문제).
+    그 대가로 지원 함수 쪽으로 샌 질의(예: 알람 목록 API 에서 "Set an alarm for 7")가 더 생긴다 → 생성 뒤 `verify_negative` 로 떨어뜨리고 (ours 와 같은 장치), 학습 전 확인 3 의 사람 검수로 남은 것을 본다. 떨어지는 비율을 API 별로 기록한다 (overgen 1.5 가 모자라면 늘림)
+  - 초안 목록: `src/datagen/fake_apis.py` (2026-12-21). 아티팩트 그림의 30개 표는 그 전 초안이라 다르다. 소규모 실행 뒤 고치면 변경 기록에 남긴다
+- **U 에 넣지 않는 것** (각각 따로 실험해야 원인을 가를 수 있다)
+  - 말투 목록을 사람 데이터에서 가져오기 (대화의 "실험 2")
+  - 사람 검수 반영: 경계 문장 train 제외, 인자 표기 규칙, 정답 숨긴 라벨 판정·사람 검수 더미 (대화의 "실험 3")
+    - 검수에서 모인 후보 (train 검수 2026-12-21 + U 검수 2026-12-21, README "train 사람 검수"·"실험 U negative 사람 검수"). 실험 3 설계 때 하나씩 정한다
+      - 차고 문: 함수 설명에 빼는 근거가 없는데 우리 verify 프롬프트 규칙으로 negative (train 검수 2개, U 검수 2개)
+      - 서비스 이름 없는 음악·영상 요청: `play_music/video_on_nest_hub` 의 서비스 인자에 기본값이 없다. 거절인지 애매 (U 검수 1개, MASSIVE 놓친 호출 25/30)
+      - 제목 없는 영상 추천: Nest Hub 영상·YouTube 검색과의 경계 (U 검수 2개). positive 에 "nest hub" 를 꼭 넣을지
+      - 번호를 말한 택시·가게 전화: `make_phone_call` 로 처리 가능 (검수 중 질문)
+      - 인자 표기: 영상 이름의 playlist (57개 중 7개만 남김), 장소의 "in" → 쉼표, "my car" 의 my
+      - 사람이 잘 안 하는 긴 사정 문장 (`STYLES` "longer requests…") → 말투 출처 실험(대화의 "실험 2")과 겹침
+  - test 전용 가짜 API (처음 보는 종류의 negative). U 의 train 과 test negative 는 같은 가짜 API 에서 나온다 (ours 가 같은 범주에서 나온 것과 같음)
+  - 같은 프롬프트 효과와 말투 대칭 효과를 가르는 중간 실험 (지금 negative 프롬프트에 말투 한 줄만 추가). U 결과에 따라 필요하면 추가
+- **학습 전 확인** (모델 결과를 보기 전, 하나라도 못 넘으면 학습하지 않고 원인을 고친다)
+  1. **조작 확인**: 새 train 의 공손 표현 비율 차이 |positive − negative| ≤ **5%p** (지금 37.9%p). `style_features` 와 같은 정의
+  2. **생성기 변화 확인**: 지금 Gemini 로 positive 를 소규모(함수 5개 × 20개, 같은 프롬프트·설정)로 새로 만들어, 기존 positive 와 문체 특징만으로 가르는 교차검증 AUC ≤ **0.65**.
+     넘으면 positive 를 만든 때(2026-11)와 지금 생성기가 달라진 것이라 positive 재사용의 전제가 깨진다 → positive 도 새로 만들지 다시 정한다 (이 경우 기록)
+  3. **사람 검수**: 새 train negative 100개를 검수 페이지(`src/review_sheet.py` 방식)로 "지원 함수로 처리할 수 없는 요청이 맞나" 를 본다. 틀린 것 ≤ **10%** (ours train 검수는 2%, 99개 중 2개)
+  - 보고만 하는 것: 문체만으로 positive/negative 를 가르는 AUC (ours 0.889), 새 negative 의 임베딩 퍼짐과 주제 범위를 ours negative 와 비교 (`style_map` 방식)
+- **모델**: U (seed 0). 비교 대상 ours (seed 0, 기존 체크포인트)
+  - 판정은 seed 0 으로 낸다. 예산이 되면 seed 1·2 를 더해 범위로 보고 (판정은 바꾸지 않음). 팀원 재학습에서 같은 ours 도 seed 에 따라 크게 움직였다 (4.4절 S_minus_form "조심할 점")
+- **채점**
+  - dev (자유롭게 봄): 옛 test 800 (ours 의 negative) 과 새 test 800 (같은 positive 400 + U 방식 negative 400). **ours 와 U 를 둘 다 양쪽에서** 채점한다. 모델마다 자기 test 에서만 재면 비교가 안 된다
+  - 최종 (3절 규칙): **MASSIVE 463, BFCL 231 (사람 검수 확정 정답지)**. U 를 확정한 뒤 **한 번만** 채점하고, 그 결과로 U 데이터를 고치지 않는다
+    - (2026-12-21 고침) 처음에 적은 465·234 는 검수 전 정답지였다. 확정 정답지는 문항이 달라 ours 의 기존 결과와 짝지을 수 없으므로, 노트북 15 에서 ours 도 확정 정답지로 다시 생성해 U 와 짝짓는다 (ours 는 이미 확정된 모델이라 3절 규칙 위반 아님)
+  - 절차는 ours 와 같다: greedy 생성 → 채점 → `<nexa_20>` 확률(irr) → `refusal_metrics`
+- **지표** (최종 test 에서, MASSIVE·BFCL 따로)
+  - 주 지표 1 (과잉 거절): positive greedy 거절률 (첫 함수 토큰이 `<nexa_20>`). ours 확정 정답지 MASSIVE 20.5% (positive 234), BFCL 38.9% (positive 113) (팀원 보고. 노트북 15 에서 다시 잰 값을 기준으로 쓴다). 검수 전 정답지에서는 49/233, 45/117
+  - 주 지표 2 (가르는 능력): AUROC (irr). ours 확정 정답지 MASSIVE 0.904, BFCL 0.876 (4.6.1절 표. 노트북 15 에서 다시 잰 값을 기준으로 쓴다). 검수 전 정답지에서는 0.901, 0.884
+  - 차이 U − ours 와 95% 구간: 같은 문항끼리 짝지은 bootstrap 1,000회 (seed 0)
+  - 보조: negative greedy 거절률, near-miss 거절률, dev 문턱값(positive recall 90%) 적용 거절 정확도 (6절), positive 함수 선택 정확도
+- **판정** (돌리기 전에 정함)
+  - **"경계 개선"**: AUROC 차이 구간이 MASSIVE·BFCL 중 하나 이상에서 0 위, 그리고 다른 하나에서 0 아래가 아님
+  - **"기준선만 이동"**: AUROC 차이 구간이 둘 다 0 을 포함하고, positive greedy 거절률 차이 구간이 하나 이상에서 0 아래 (과잉 거절은 줄었지만 가르는 능력은 그대로. negative 거절이 같이 줄었는지 함께 보고)
+  - **"효과 없음"**: 주 지표 네 개(2 지표 × 2 셋)의 구간이 모두 0 을 포함
+  - **"나빠짐"**: AUROC 차이 구간이 하나라도 0 아래, 또는 positive 거절률 차이 구간이 0 위. 그대로 보고
+  - 크기 기준은 미리 정하지 않는다 (판정은 방향과 구간). MASSIVE·BFCL 은 positive 가 234·113개라 구간이 넓다는 점을 같이 적는다
+  - 규칙끼리 겹칠 때는 위에서부터 (나빠짐 → 경계 개선 → 기준선만 이동 → 효과 없음) 처음 맞는 것. 어디에도 안 맞으면 "규칙 밖" 으로 기록하고 따로 판단 (2026-12-21, 결과 보기 전에 정함. `src/unified_verdict.py`)
+- **dev 확인** (판정 밖, H-pipe 의 다른 쪽 예측)
+  - ours 를 새 test negative 에서 채점: 말투가 positive 와 같아진 negative 를 ours 가 덜 거절하면, 지름길이 있다는 쪽의 증거 (4.7절 실험 PL 과 같은 질문을 데이터로 묻는 것)
+  - U 의 옛 test positive 정확도가 ours 와 ±3%p 안인지 (positive 를 고정했으므로 크게 바뀌면 negative 가 positive 경계까지 흔든 것)
+- **코드** (2026-12-21 만듦)
+  - `src/datagen/fake_apis.py`: 가짜 API 목록 (이름·범주·docstring)
+  - `src/datagen/unified.py`: 가짜 API 를 positive 프롬프트로 생성 (말투 뽑기·후보·배치는 positive 와 같은 모양), `process_negatives` (`verify_negative`) 로 검증, API 별 선택·보충, 기존 positive 와 합쳐 `data/unified/{train,test}.jsonl` (논문 데이터 `data/train.jsonl` 은 그대로)
+  - `src/unified_checks.py`: 학습 전 확인 1·2. `src/review_sheet.py html_u`: 확인 3 검수 페이지
+  - `notebooks/15_exp_U_unified.ipynb`: U 학습 (seed 0) → 옛·새 test (ours·U) → MASSIVE·BFCL 확정 정답지 (ours·U, 한 번) → `src/unified_verdict.py` 판정
+- **비용**
+  - Gemini: 예전 negative 생성(train 2,000 + test 400, 424번 호출)이 $1.20 (`data/raw/negatives_v2/usage.jsonl`). U 는 비슷한 규모 + 생성기 변화 확인용 positive 100개라 수 달러 수준 (dry-run 후 추정치 기록).
+    `gemini-3.8-flash` 는 2027-01-01 부터 가격이 두 배 (`src/datagen/llm.py` 주석)
+  - Colab A100: 학습 1번 (같은 4,000개를 쓴 OE 학습이 447초) + 채점 4세트 (옛·새 test, MASSIVE, BFCL) × 2모델 (ours 는 새 test 만 추가)
+- **한계**
+  - positive 를 만든 때와 negative 를 만드는 때가 다르다. 같은 이름의 Gemini 도 바뀌었을 수 있어 "학습 전 확인 2" 로 본다
+  - 가짜 API 목록은 우리가 정한다. 범주는 ours 와 같게 맞추지만 주제 범위가 완전히 같지는 않다 → 임베딩 퍼짐·주제를 보고한다
+  - 같은 프롬프트와 말투 대칭이 함께 바뀌어, U 의 효과를 둘 중 하나로 나누지 못한다 ("U 에 넣지 않는 것" 마지막 항목)
+  - 최종 판정은 seed 하나
+- **예측** (돌리기 전에 적음)
+  - 사용자: (적는다)
+  - Claude (확신 낮음): 학습 전 확인 1 은 넘는다 (공손 차이 5%p 이하). 문체만으로 가르는 AUC 는 0.889 에서 0.70 안팎으로 내려가지만 0.5 까지는 안 간다 (질문 형태·길이는 내용에 따라 달라서).
+    ours 는 새 test negative 를 옛 test 보다 덜 거절한다 (99.8% → 95~98%).
+    최종 판정은 **"효과 없음" 또는 "기준선만 이동"** 쪽: MASSIVE 의 놓친 호출은 positive 쪽 표현 범위(서비스 없는 음악, 음소거)에 몰려 있어 positive 를 고정한 U 로는 잘 안 바뀐다. 실험 S 에서 말투를 양쪽에 넓힌 S_all 도 공식 210 의 AUROC 를 바꾸지 못했다 (4.4절)
+- **생성 결과** (2026-12-21, `src/datagen/unified.py`, 원자료 `data/raw/u_full/`, 결과 `data/unified/{train,test}.jsonl`)
+  - 소규모 (가짜 API 5개 × 30, `data/raw/u_small/`): `verify_negative` 탈락 0/150, 지원 함수 쪽으로 샌 질의 없음 (알람 삭제·차고 문 같은 바로 옆 요청은 negative 로 맞게 나옴). $0.05
+  - 전체: 생성 호출 388번 → 질의 3,880개, 중복 296개 제외 3,584개. **`verify_negative` 탈락 0/3,584 (32개 API 모두 0%)**. train 말투 304~383개로 고름. $1.08
+  - test 에서 train 과 같은 문장을 빼는 규칙 때문에 3개 API 가 모자라(394/400) 그 API 만 배치 1번씩 보충 (`--topup`, $0.008) → train 2,000 / test 400 (positive 는 data/train·test.jsonl 그대로). test 의 seen_in_train: negative 0, 전체 32/800
+  - 보충하면서 선택을 API 마다 따로 섞도록 바꿨다 (보충이 다른 API 선택을 바꾸지 않게). 이 때문에 train 에서 뽑힌 negative 도 일부 바뀌었다
+  - 같은 API 안 거의 같은 문장 (단어 겹침 ≥ 0.6 쌍) 비율: U 소규모 0.37%, 기존 positive 0.34~0.66%, **ours negative 0.03~0.09%**. ours 는 negative 생성에만 "이미 만든 문장을 보여 주고 다른 것을 써라"(avoid 목록)를 넣어서, positive 와 negative 의 **다양성도 달랐다** (탐색 분석, 같은 종류의 비대칭)
+- **학습 전 확인 결과** (`python -m src.unified_checks` → `data/raw/u_full/checks.txt`)
+  1. 공손 표현 차이: **5.4%p → 실패** (기준 5%p. 보충 전 선택에서는 6.7%p. 선택만 바뀌어도 1%p 넘게 움직임). 문체 특징만으로 가르는 AUC 0.889 → 0.683
+     - **벗어난 점 (사용자 결정 2026-12-21): 데이터는 그대로 두고 진행한다.** 기준 5%p 는 바꾸지 않고 실패로 기록한다
+     - 근거: 말투 지시·배분은 양쪽이 같다. 남은 차이는 ① 판정 규칙이 `please`·`could/would/can/will you` 만 세서 "I would appreciate it if you could…" 같은 공손 문장을 놓치고, ② 요청 종류에 따라 자연스러운 말투가 달라서다 (지리 질문·계산은 "What's…?" 로 바로 묻는다). 같은 말투 지시 안에서도 negative 가 낮다 (공손한 문장 86.6% vs 75.2%). 함수·API 별 공손 비율은 positive 30~65%, negative 17~58% 로 크게 겹친다. 우리가 negative 에 덜 공손하게 쓰라고 시킨 것이 아니므로 생성 절차의 비대칭이 아니라 내용 차이로 본다 (추정)
+     - 참고 (판정에 안 씀): 판정 규칙을 넓히면 (`kindly`, `can/could/may I·we`, `would it be possible`, `I'd like/love/appreciate`, `thank`) ours 36.6%p, U 5.5%p (보충 전 선택 기준)
+     - 선택 단계에서 공손한 negative 를 골라 맞추는 방법은 쓰지 않는다: 라벨에 따라 선택 절차가 달라져 "모든 단계를 라벨 대칭으로" 원칙을 깬다
+  2. 생성기 변화: 새 positive 100개 (take_a_photo, get_weather_forecast, send_text_message, set_timer_alarm, play_music_on_nest_hub × 20, `data/raw/drift_check/`, $0.08) vs 기존 같은 함수 500개 → AUC **0.623, 통과**. 기존을 함수당 같은 수로 맞춘 10번 0.599 (0.539~0.647). 새 쪽이 조금 길다 (13.5 → 17.5 단어)
+  3. 사람 검수 100개 (사용자, `src/review_sheet.py html_u` → `data/review/unified_review_result.json`, 범주 8개 × 12~13, seed 20261221): ② X **5/100 = 5.0% (95% 구간 2.2~11.2%) → 통과** (기준 ≤ 10%, ours train 검수 negative 2.0%). ① 부자연스러움 0/100
+     - 차고 문 2개 (#2, #21): ours 검수와 같은 경계. 함수 설명("Opens or locks a door using a Google-compatible smart lock")에 차고 문을 빼는 근거가 없다. U 는 ours 와 같게 두기로 했으므로 그대로 (train 에 차고 문 negative ours 16개, U 21개). 경계 문장 정리는 검수 반영 실험(대화의 "실험 3")
+     - 서비스 이름 없는 음악 1개 (#54 "play song hotel california"): `play_music_on_nest_hub(music_service, music_name)` 에 기본값이 없어 서비스가 없으면 인자를 못 채운다. 거절이 맞는지 사람도 애매하다고 봄. MASSIVE 놓친 호출이 몰린 곳(서비스 없는 음악 25/30)과 같은 경계
+     - 영상 추천 2개 (#69, #71 "comedy series to watch"): 제목 없이 추천을 묻는 문장인데 Nest Hub 영상·YouTube 검색으로 볼 여지가 있다고 봄
+     - 다섯 개 모두 지원 함수의 **경계**에 있는 문장이고, 가짜 API 설명에서 "~하지 않는다" 를 뺀 탓으로 보이는 것(지원 함수 쪽으로 넘어간 문장)은 없다
+
 ## 5. 실험 B: 내용 (Q2)
 
 negative 개수 2,000, 비율 50%, positive 고정. **바뀌는 건 negative 의 절반(1,000개)의 내용뿐**이다.
@@ -722,3 +835,6 @@ negative 개수 2,000, 비율 50%, positive 고정. **바뀌는 건 negative 의
 | 2026-12-07 | 실험 P 추가 (4.6절): 학습 안 한 `google/gemma-2b-it` + 프롬프트(함수 21개 목록 + 예시 8개, 예시 묶음 3개). 코드 `src/prompt_only.py`, 노트북 14. 팀원의 `src/general.py` 를 브랜치 `exp/general-json` 에서 그대로 가져옴. 판정 규칙·예측을 돌리기 전에 기록 | 실험 G·ND 가 모두 같은 합성 데이터로 학습해서 "학습 때문인가" 를 답하지 못함. 발표 피드백(일반 에이전트와 비교) 대응 |
 | 2026-12-20 | 실험 P 결과 기록 (4.6.2절): 예시 묶음 3개 모두 우리 test 형식 실패 21~25% (> 10%) → 규칙 1 대로 **"비교 불가"**. P 는 대조군으로 쓰지 않고 논문에서 뺌. 틀리는 모양(명세 베끼기, 없는 이름, 쏠림)은 결과를 본 뒤 눈으로 본 것 | 미리 정한 규칙대로. 4.6.1절 초안을 확정했든 안 했든 규칙 1 이 먼저라 결론이 같음. AUROC 0.80 기준도 못 넘음. D·AUROC·확신도는 참고로만 기록 |
 | 2026-12-20 | 탐색 분석 두 개 추가 (결과를 본 뒤): 임베딩 지도 `src/style_map.py`, 문체 특징 `src/style_features.py` (결과 `data/raw/style_{map,features}/`). 실험 PL 초안 추가 (4.7절): 공손 표현만 규칙으로 넣고 빼서 거절 점수 변화를 봄. 판정 규칙·예측을 돌리기 전에 기록 | 랩미팅 조언 (말투 차이로 결과를 설명). 문체 특징 분석에서 학습 데이터의 공손 표현이 positive 에만 몰려 있음 (48.6% vs 10.7%, 생성 프롬프트 때문) → 지름길인지 인과로 확인 |
+| 2026-12-21 | 실험 U 설계 추가 (4.8절): negative 를 가짜 API 설명문 + positive 와 같은 프롬프트로 생성, positive 는 재사용. 학습 전 확인·판정 규칙·예측을 돌리기 전에 기록 | train 사람 검수(라벨 오류 3.1%)와 문체 분석 뒤 사용자 제안: 생성 파이프라인의 positive/negative 비대칭이 원인인지 본다. 비용 때문에 positive 를 다시 만들지 않는 설계 (같은 프롬프트라 재사용 가능). 말투 출처·검수 반영은 따로 실험 |
+| 2026-12-21 | 실험 U 생성 (4.8절 "생성 결과"): negative train 2,000 / test 400, verify 탈락 0/3,584, 총 $1.17. 학습 전 확인 1 실패 (공손 차이 5.4%p) 를 벗어난 점으로 기록하고 진행, 확인 2 통과 (AUC 0.623). test 보충 때 선택을 API 별 시드로 바꿈 | 사용자 결정: 남은 공손 차이는 요청 내용 차이로, 생성 지시의 비대칭이 아님 ("더 공손하게 말하라고 시킨 게 아니다"). 기준은 바꾸지 않고 실패로 남김 |
+| 2026-12-21 | 실험 U 최종 test 를 MASSIVE 463·BFCL 231 (사람 검수 확정 정답지) 로 고치고 ours 기준값을 확정 정답지 것으로 바꿈. 판정 규칙이 겹칠 때 순서(나빠짐 → 경계 개선 → 기준선만 이동 → 효과 없음)를 정함. 노트북 15·`src/unified_verdict.py` 추가 | 설계 때 검수 전 숫자(465·234)를 잘못 옮겼다. 확정 정답지는 문항이 달라 ours 도 다시 생성해 짝짓는다. 결과 보기 전 수정 |

@@ -125,6 +125,27 @@ python -m src.datagen.build_dataset --train-run train --test-run test --negative
     날씨 함수에 일수 인자가 없다 → 모델 카드 원문 그대로 (설명에는 "over a given number of days", 인자는 location 하나)
 - 검수 페이지 버그 수정: 인자 값을 단어 일부에서도 찾아 "trending" 안의 `en` 을 표시했다 → 단어 단위로만 찾게 고침 (데이터 문제 아님)
 
+### 실험 U negative 사람 검수 (논문에 없는 추가, `python -m src.review_sheet html_u`)
+실험 U (설계 문서 4.8절) 의 "학습 전 확인 3". `data/unified/train.jsonl` negative 2,000개 중 범주 8개 × 12~13 = 100개 (seed 20261221).
+같은 검수 페이지 (`data/review/unified_review.html`) 에서 negative 만, 가짜 API 이름은 범주 옆에 보여 줌. 판정 기준은 위와 같다
+
+**결과 (검수자 1명, 2026-12-21, `data/review/unified_review_result.json`)**: 100개 모두 끝남
+
+| 항목 | X | 비율 | 95% 구간 |
+|---|---|---|---|
+| ② 지원 함수로 처리할 수 없는 게 맞나 (라벨 오류) | 5 / 100 | 5.0% | 2.2% ~ 11.2% |
+| ① 자연스러운 문장인가 | 0 / 100 | 0% | 0% ~ 3.7% |
+
+- 기준 ≤ 10% 통과 (ours train negative 검수 2.0%, 99개 중 2개). 95% 구간 위끝은 10% 를 넘는다
+- 틀린 5개는 모두 지원 함수 **경계**의 문장. 가짜 API 설명에서 "~하지 않는다" 를 뺀 탓으로 보이는 것(지원 함수 쪽으로 넘어간 문장)은 없었다
+  - **차고 문** 2개 (#2 "please open the garage door right away", #21 "Close the garage door…"): ours 검수와 같은 경계. U 는 ours 와 같게 두기로 해서 그대로 (train 에 차고 문 negative ours 16개, U 21개)
+  - **서비스 이름 없는 음악** 1개 (#54 "play song hotel california"): `play_music_on_nest_hub(music_service, music_name)` 은 서비스에 기본값이 없다. 서비스를 안 말했다고 거절할지 검수자도 애매하다고 봄.
+    MASSIVE 에서 ours 가 놓친 호출이 몰린 곳(서비스 없는 음악 25/30)과 같은 경계
+  - **제목 없는 영상 추천** 2개 (#69 "bingeable tv shows comedy lighthearted", #71 "Suggest a comedy series to watch tonight…"): Nest Hub 영상이나 YouTube 검색으로 볼 여지.
+    검수 메모: positive 에서 "nest hub" 단어를 꼭 넣어야 하나, 정확한 제목을 안 말하면 안 틀어 줄 건가
+- 검수 중 나온 질문: 택시 부르기는 20개 함수에 없다 (negative 가 맞음). 다만 문장에 택시 회사 전화번호가 있으면 `make_phone_call` 로 처리할 수 있다
+- 이 경계들은 U 에서는 고치지 않고 검수 반영 실험(설계 문서 4.8절 "U 에 넣지 않는 것")의 후보로 모아 둔다
+
 ## 전처리에서 정한 것 (3단계, `src/preprocess/`)
 **토큰 추가** (`tokens.py`, 확인: `python -m src.preprocess.tokens`)
 - `<nexa_0>`~`<nexa_20>`, `<nexa_end>` 22개를 공개 모델과 같은 방식(`special=True`, `normalized=False` 인 특수 토큰)으로 원래 사전 뒤에 붙인다
@@ -434,6 +455,15 @@ CLAUDE.md 기준(공개 모델을 따른다)이면 정수가 맞지만, 바꾸�
   - 틀리는 모양: 값 대신 함수 명세를 베껴 씀, 목록에 없는 함수 이름, 인자를 다 준 요청도 거절, YouTube 검색으로 쏠림. 예시 묶음만 바꿔도 공식 210 과잉 거절이 15~69개로 흔들림
   - 4.6.1절이 더한 유효성 기준(우리 test AUROC ≥ 0.80)도 못 넘음: 0.789 / 0.788 / 0.743
   - 참고 (판정 밖, 탐색적): P 도 form 말투에서 가장 덜 거절함 (D = +9.5~+12.6%p, 재학습한 ours 와 비슷). P 도 과잉 거절은 확신해서 틀림 (공식 210 과잉 거절 확률 중앙값 0.90~0.98). P 의 AUROC 는 우리 test → BFCL 에서 오히려 오름 (ours 는 0.12 하락). 자세한 표는 설계 문서 4.6.2절
+
+## 실험 U: positive·negative 를 같은 프롬프트로 생성 (논문에 없는 추가, `notebooks/15_exp_U_unified.ipynb`)
+- **묻는 것**: positive 와 negative 를 다른 프롬프트로 만든 생성 파이프라인의 비대칭(말투 지시가 positive 에만 있음 등)이 사람 질문에서의 과잉 거절을 만드나 (설계 문서 4.8절)
+- **데이터** (`src/datagen/unified.py`, `data/unified/{train,test}.jsonl`): positive 는 ours 와 같은 문장 그대로. negative 만 지원하지 않는 요청을 가짜 API 설명문 32개(`src/datagen/fake_apis.py`)로 적고 positive 와 같은 프롬프트·말투 지시로 생성.
+  train 2,000 / test 400, `verify_negative` 탈락 0/3,584, Gemini $1.17
+- **학습 전 확인**: 공손 표현 차이 5.4%p (기준 5%p, **실패**를 벗어난 점으로 기록하고 진행: 요청 내용 차이로 판단), 생성기 변화 AUC 0.623 (통과), 사람 검수 negative 오류 5/100 (통과, 위 "실험 U negative 사람 검수")
+- **노트북**: U 학습 (ours 와 같은 설정, seed 0) → 옛 test 800·새 test 800 에서 ours·U → MASSIVE 463·BFCL 231 확정 정답지에서 ours·U 한 번 → `src/unified_verdict.py` (positive greedy 거절률·AUROC 의 U − ours, 짝지은 bootstrap) 로 판정
+- **런타임**: A100 80GB, 학습 약 7~8분 (OE 447초) + 채점 약 25분 (추정)
+- **결과**: 아직
 
 ## 이후 연구 (2부, 별도 저장소)
 2026-11-19 부터 함수 목록을 바꾼 통제 실험은 `../tool_calling_project` 에서 한다 (코드는 이 저장소 커밋 `8a00257` 에서 복사).
