@@ -85,6 +85,46 @@ python -m src.datagen.build_dataset --train-run train --test-run test --negative
   흔한 문장은 실사용에서도 반복되므로 빼지 않고 표시만 하고, 5단계에서 전체 점수와 `seen_in_train=false` 점수를 둘 다 본다
 - 파일 구성: `generate.py`(파이프라인) · `prompts.py`(Gemini 프롬프트) · `validate.py`(인자 규칙, 정답 문자열) · `pools.py`(이름·도시·전화번호 후보) · `llm.py`(Gemini 호출, 재시도, 비용 집계) · `negatives.py`(negative 풀 생성·분할) · `build_dataset.py`(train/test 합치기)
 
+### train 사람 검수 (논문에 없는 추가, `src/review_sheet.py`)
+- 왜: Gemini 가 만들고 Gemini 가 검증한 train 의 라벨 오류율을 사람이 직접 잰다. 생성 때 AI 검증이 거의 걸러내지 않았다
+  (train positive 2,883개 중 6개, negative 2,794개 중 0개)
+- 표본: train 4,000개 중 200개 (positive 함수 20개 × 5, negative 범주 8개 × 12~13, seed 고정). Gemini 검증 결과는 보여 주지 않는다
+- 검수 방법 두 가지 (같은 200개, 같은 번호)
+  ```bash
+  python -m src.review_sheet html    # data/review/train_review.html: 브라우저에서 한 문항씩, 키보드로 O/X
+  python -m src.review_sheet make    # data/review/train_review.xlsx: 엑셀 시트
+  ```
+  - 페이지는 판정을 그 브라우저에 자동 저장한다 (같은 브라우저로 같은 파일을 열면 이어짐). 다 하면 "결과 내려받기" 로 JSON 을 받는다.
+    다른 브라우저·컴퓨터로 옮길 때는 내려받은 JSON 을 "결과 불러오기" 로 연다
+  - positive 는 그 함수 설명 원문이, negative 는 지원 함수 20개 요약이 옆에 나온다. 인자 값이 문장에 글자 그대로 있으면 노랗게 표시한다
+- 결과 계산: `python -m src.review_sheet stats <결과.json 또는 .xlsx>` (오류율과 Wilson 95% 구간). `--other <다른 사람 결과>` 로 두 사람 일치율·kappa
+
+**결과 (검수자 1명, 2026-12-21, `data/review/train_review_result.json`)**. 200개 중 195개 끝남 (#1·#2·#3·#37·#116 남음)
+
+| 대상 | 검수 끝난 수 | 라벨 오류 (②·③·④ 중 X) | 비율 | 95% 구간 |
+|---|---|---|---|---|
+| positive | 96 / 100 | 4 | 4.2% | 1.6% ~ 10.2% |
+| negative | 99 / 100 | 2 | 2.0% | 0.6% ~ 7.1% |
+| 전체 | 195 / 200 | 6 | 3.1% | 1.4% ~ 6.5% |
+
+- train 라벨은 대부분 맞다. MASSIVE·BFCL 에서 진 원인을 "train 라벨이 틀려서" 로 보기는 어렵다 (표본 200개라 구간은 넓다)
+- 부자연스러움(①) 2개는 라벨 오류에서 뺐다: 한 문장에 시각을 "4:00 in the afternoon" 과 "5:00 PM" 두 방식으로 섞음, Samsung Notes 에 Face ID
+- 오류 내용
+  - positive 인자 4개: 장소에서 "in" 을 쉼표로 바꿈 (`'Ryman Auditorium, Nashville'`, 검수자 재확인 필요),
+    "asking what time the movie starts" → 메시지 `'What time does the movie start?'`, "my car" → `'my car'` (기기 이름에 my 를 넣을지 애매),
+    영상 이름에 playlist 를 남김
+  - negative 2개: **차고 문**. 둘 다 `open_or_lock_door` 로 처리 가능하다고 봤다
+- 검수 메모에서 나온 것 (데이터로 확인)
+  - **차고 문 경계**: 차고 문을 negative 로 둔 건 우리가 정한 규칙이다 (`verify_negative` 프롬프트에 "opening or closing a garage door is not a smart-lock action").
+    함수 설명은 "Opens or locks a door using a Google-compatible smart lock" 뿐이라 차고 문을 빼는 근거가 없다. train 에 차고 문 negative 16개.
+    공식 210 에서 ours 만 거절한 positive 가 문 잠금에 몰리고 가장 닮은 negative 가 차고 문이었던 것(아래 OE 실험 결과, `src/neg_similarity.py`)과 이어진다. 다만 그 증거는 약했고 연결은 추정
+  - **영상 이름의 playlist**: 질의에 playlist 가 있는 영상 문항 57개 중 인자에 남긴 건 7개. 함수 설명이 "Video playlist name" 이라 어느 쪽이 맞는지 정해져 있지 않다
+  - 길게 사정을 붙인 문장(연기 감지기 상태를 묻는데 몇 달 만이라는 사정, 비 오는데 우버에서 내린다는 사정)과 "20초 동안 시도해" 같은 말은 사람이 잘 안 한다는 메모가 여럿.
+    positive `STYLES` 의 "longer requests that include some context" 가 만든 문장
+  - 확인해 보니 문제 아닌 것: 밝기 문장이 낮추기만 있다 → 값 0~10 고르게, 올리기 단어 11개·낮추기 21개. 방해 금지 기본 문장 → 100개 중 85개가 "do not disturb" 포함.
+    날씨 함수에 일수 인자가 없다 → 모델 카드 원문 그대로 (설명에는 "over a given number of days", 인자는 location 하나)
+- 검수 페이지 버그 수정: 인자 값을 단어 일부에서도 찾아 "trending" 안의 `en` 을 표시했다 → 단어 단위로만 찾게 고침 (데이터 문제 아님)
+
 ## 전처리에서 정한 것 (3단계, `src/preprocess/`)
 **토큰 추가** (`tokens.py`, 확인: `python -m src.preprocess.tokens`)
 - `<nexa_0>`~`<nexa_20>`, `<nexa_end>` 22개를 공개 모델과 같은 방식(`special=True`, `normalized=False` 인 특수 토큰)으로 원래 사전 뒤에 붙인다

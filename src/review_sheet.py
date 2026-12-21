@@ -3,7 +3,9 @@
 Gemini 가 만들고 Gemini 가 검증한 train 의 라벨 오류율을 사람이 직접 재기 위한 도구.
 
     python -m src.review_sheet make                  # data/review/train_review.xlsx 만들기
+    python -m src.review_sheet html                  # 같은 200개를 한 문항씩 보는 data/review/train_review.html
     python -m src.review_sheet stats                 # 채운 시트에서 오류율·95% 구간
+    python -m src.review_sheet stats data/review/train_review_이름.json   # 검수 페이지에서 내려받은 결과
     python -m src.review_sheet stats --other 다른사람.xlsx   # 두 사람 판정 일치율 (같은 문항끼리)
 
 뽑는 법 (seed 고정, 다시 만들어도 같은 200개):
@@ -226,6 +228,38 @@ def make(out=OUT):
     print(f"saved {out}: positive {len(pos)} (함수 {len(pos) // N_POS_PER_FUNC}개 × {N_POS_PER_FUNC}), negative {len(neg)} {dict(Counter(r['_cat'] for r in neg))}")
 
 
+# ---- html (한 문항씩 보는 검수 페이지) --------------------------------------------------------
+HTML_OUT = Path("data/review/train_review.html")
+TEMPLATE = Path(__file__).with_name("review_page_template.html")
+
+
+def func_summary(desc):
+    """함수 설명 원문에서 첫 설명 문장 한 줄."""
+    body = desc.split('"""')[1] if '"""' in desc else desc
+    return next((l.strip() for l in body.splitlines() if l.strip()), "")
+
+
+def make_html(out=HTML_OUT):
+    """make 와 같은 200문항(같은 seed, 같은 순서)을 브라우저 검수 페이지로 만든다.
+    판정은 브라우저(localStorage)에 저장되고, '결과 내려받기' 로 JSON 을 받아 stats 에 넣는다."""
+    pos, neg = sample()
+    items = []
+    for i, r in enumerate(pos + neg, 1):
+        is_pos = r["kind"] == "positive"
+        items.append({"no": i, "kind": r["kind"], "group": r["function"] if is_pos else r["_cat"],
+                      "token": r["token_id"], "query": r["query"], "call": r["call"], "line": r["_line"],
+                      "args": [[k, repr(v), v] for k, v in (r["args"] or {}).items()]})
+    funcs = [{"name": d.split("(")[0].replace("def ", "").strip(), "summary": func_summary(d), "desc": d}
+             for d in toy_api.DESCRIPTIONS]
+    data = {"seed": SEED, "items": items, "functions": funcs, "error_types": ERROR_TYPES,
+            "checks": CHECK_COLS, "pos_only": sorted(POS_ONLY)}
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/", blob, 1)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(f"saved {out}: {len(items)}문항 (positive {len(pos)}, negative {len(neg)}). 브라우저로 열어서 검수")
+
+
 # ---- stats ------------------------------------------------------------------------------
 def wilson(k, n, z=1.96):
     if n == 0:
@@ -236,6 +270,12 @@ def wilson(k, n, z=1.96):
 
 
 def read(path):
+    """엑셀 시트(.xlsx) 또는 검수 페이지에서 내려받은 결과(.json). 둘 다 같은 열 이름의 dict 목록으로 돌려준다."""
+    if Path(path).suffix.lower() == ".json":
+        j = json.loads(Path(path).read_text(encoding="utf-8"))
+        if j.get("format") != "octo_train_review/1" or j.get("seed") != SEED:
+            raise SystemExit(f"{path}: 이 검수 시트(seed {SEED})의 결과 파일이 아니다")
+        return j["rows"]
     ws = load_workbook(path, data_only=True)["검수"]
     head = [c.value for c in ws[1]]
     out = []
@@ -308,9 +348,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("make"); m.add_argument("--out", type=Path, default=OUT)
+    h = sub.add_parser("html"); h.add_argument("--out", type=Path, default=HTML_OUT)
     s = sub.add_parser("stats"); s.add_argument("path", nargs="?", type=Path, default=OUT); s.add_argument("--other", type=Path)
     a = ap.parse_args()
-    if a.cmd == "make":
+    if a.cmd == "html":
+        make_html(a.out)  # 판정은 브라우저에 저장되므로 페이지를 다시 만들어도 지워지지 않는다
+    elif a.cmd == "make":
         if a.out.exists():
             raise SystemExit(f"{a.out} 가 이미 있다. 채운 내용을 덮어쓰지 않도록 멈춤 (다른 --out 을 주거나 직접 지울 것)")
         make(a.out)
