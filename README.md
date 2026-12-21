@@ -19,7 +19,7 @@
 | 3 | 전처리: 특수 토큰 추가, 프롬프트 포맷, loss masking (`src/preprocess/`) | 랩탑 | ✅ |
 | 4 | 학습 (Gemma-2B full fine-tuning, `src/train.py`) | Colab A100 80GB | ✅ |
 | 5 | 평가 (함수 선택/인자 정확도, latency, `src/evaluate.py`) + 공식 평가셋 교차 평가 (`src/official_bench.py`) | Colab + 랩탑 | ✅ |
-| 6 | Ablation. 실험 A00 negative 없이 학습 + softmax 거절 (`notebooks/09_exp_A00.ipynb`, 결과 있음), 실험 OE negative 를 "어느 함수도 아님"으로 학습 (`notebooks/10_exp_OE.ipynb`, 결과 있음), 실험 X negative 범주 하나 빼고 학습 = 매핑 가설 (`notebooks/11_exp_X_mapping.ipynb`, 결과 있음), 실험 S 같은 문장을 말투만 바꿔 학습 (`notebooks/12_exp_S_style.ipynb`, 결과 있음), 실험 S 추가 form 말투 빼고 학습 (`notebooks/13_exp_S_form.ipynb`, 결과 있음), 실험 P 학습 안 한 gemma-2b-it + 프롬프트만 (`notebooks/14_exp_P_prompt_only.ipynb`, 실행 전) | Colab | 🔄 |
+| 6 | Ablation. 실험 A00 negative 없이 학습 + softmax 거절 (`notebooks/09_exp_A00.ipynb`, 결과 있음), 실험 OE negative 를 "어느 함수도 아님"으로 학습 (`notebooks/10_exp_OE.ipynb`, 결과 있음), 실험 X negative 범주 하나 빼고 학습 = 매핑 가설 (`notebooks/11_exp_X_mapping.ipynb`, 결과 있음), 실험 S 같은 문장을 말투만 바꿔 학습 (`notebooks/12_exp_S_style.ipynb`, 결과 있음), 실험 S 추가 form 말투 빼고 학습 (`notebooks/13_exp_S_form.ipynb`, 결과 있음), 실험 P 학습 안 한 gemma-2b-it + 프롬프트만 (`notebooks/14_exp_P_prompt_only.ipynb`, 결과 있음: 비교 불가) | Colab | 🔄 |
 
 ## 0단계에서 확인한 것 (공개 모델)
 - 구조는 `GemmaForCausalLM`, vocab 256,022 = Gemma 256,000 + 특수 토큰 22개 (`<nexa_0>`~`<nexa_20>` = ID 256000~256020, `<nexa_end>` = 256021)
@@ -388,7 +388,12 @@ CLAUDE.md 기준(공개 모델을 따른다)이면 정수가 맞지만, 바꾸�
 - **런타임**: bf16 되는 GPU (A100·L4), 학습 없음, 메모리 약 6GB. 예시 묶음당 약 15분 (추정)
 - **랩탑 확인**: 대화 형식이 공식 chat template 과 같음, 후보 21개 토큰, 정답 변환 4,000개 일치, 예시와 test 겹침 없음, 작은 무작위 모델로 생성 → 채점 → 거절 점수, 가짜 결과로 분석 셀 전체
 - **결과 위치**: Drive `runs/eval{,_official,/style,_massive_final,_bfcl_final}/P_fs{0,1,2}/`
-- **결과**: 아직 없음
+- **결과** (2026-12-20, 설계 문서 4.6.2절): **"비교 불가"**. 예시 묶음 3개 모두 우리 test 형식 실패 21~25% 로 유효성 기준(10% 이하)을 못 넘었다
+  - 우리 test 정답률 31~40% (ours 94.3%), 공식 210 정답률 14~25% (ours 69.0%). 학습하지 않은 2B 대화 모델은 함수 목록 + 예시 8개만으로는 이 과제를 못 한다 → 피드백 "일반 에이전트와 비교" 의 답
+  - 미리 정한 대로 P 는 대조군으로 쓰지 않고 논문에서 뺀다. 외부 test 하락은 "크게 떨어진다" 로만 쓰고 원인(부풀림 vs 난이도)은 주장하지 않는다
+  - 틀리는 모양: 값 대신 함수 명세를 베껴 씀, 목록에 없는 함수 이름, 인자를 다 준 요청도 거절, YouTube 검색으로 쏠림. 예시 묶음만 바꿔도 공식 210 과잉 거절이 15~69개로 흔들림
+  - 4.6.1절이 더한 유효성 기준(우리 test AUROC ≥ 0.80)도 못 넘음: 0.789 / 0.788 / 0.743
+  - 참고 (판정 밖, 탐색적): P 도 form 말투에서 가장 덜 거절함 (D = +9.5~+12.6%p, 재학습한 ours 와 비슷). P 도 과잉 거절은 확신해서 틀림 (공식 210 과잉 거절 확률 중앙값 0.90~0.98). P 의 AUROC 는 우리 test → BFCL 에서 오히려 오름 (ours 는 0.12 하락). 자세한 표는 설계 문서 4.6.2절
 
 ## 이후 연구 (2부, 별도 저장소)
 2026-11-19 부터 함수 목록을 바꾼 통제 실험은 `../tool_calling_project` 에서 한다 (코드는 이 저장소 커밋 `8a00257` 에서 복사).
