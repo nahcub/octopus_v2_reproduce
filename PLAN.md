@@ -99,9 +99,9 @@
   - [x] MASSIVE 463·BFCL 231 (확정 정답지) 한 번 채점 (ours 도 다시) → 판정 **나빠짐**, README·4.8절에 정리
   - [x] 문항별 분석 (`src/unified_analysis.py`): 짧은 명령·가까운 near-miss 후보는 약함. **ours 의 대소문자 지름길** 발견 (ours negative 소문자 0%, MASSIVE 소문자 100%)
   - [x] (탐색, 결과를 본 뒤) Biber 문체 지도 (`src/biber_map.py`, Biber 특징 67개): 문체만으로 pos/neg 가르는 AUC ours 0.835 → U 0.712. Biber 차원 1 에서는 U negative 가 반대쪽으로 멀어짐 (설계 문서 4.8절)
-  - [ ] 대소문자 인과 확인: 대문자로 바꾼 MASSIVE, 소문자로 바꾼 BFCL 로 ours·U 다시 채점 (Colab, probs 만)
+  - [x] 대소문자 인과 확인: 대문자로 바꾼 MASSIVE, 소문자로 바꾼 BFCL 로 ours·U 다시 채점 (Colab, probs 만) → **지지** (4.8.1절)
     - [x] 설계·판정 규칙·예측 (설계 문서 4.8.1절), `src/recase.py`·`src/recase_verdict.py`, 노트북 `notebooks/16_exp_U_recase.ipynb` (2026-12-21, 랩탑에서 노트북 15 결과로 판정 경로 확인)
-    - [ ] Colab 에서 노트북 16 실행 (학습 없음, 확률 생성 12번 약 30분 추정) → 결과 분석
+    - [x] Colab 에서 노트북 16 실행 (2026-12-21, `369732c`, A100 40GB 20분). ours positive 거절 MASSIVE 20.5% → 38.5%, BFCL 38.9% → 23.9%, U 는 거의 그대로. 겉모양을 맞춰도 U 의 AUROC 는 낮음
   - [x] (보조) 공식 210 에서 U 채점: 노트북 15 의 5절 (2026-12-21, `cf71cb7`). U positive 거절 13/200 (ours 17), 정확도 71.4% (ours 69.0%), 차이 유의하지 않음 → 무너지지 않음
 - [ ] (논문에 없는 추가) 실험 2: 말투 목록을 실제 사람 대화 데이터에서 가져오기 (U 다음, 설계 전)
 - [ ] (논문에 없는 추가) 실험 3: 사람 검수 반영 (U·실험 2 다음, 설계 전). 후보는 `EXPERIMENT_DESIGN.md` 4.8절 "U 에 넣지 않는 것" 의 검수 후보 목록
